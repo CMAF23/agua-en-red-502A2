@@ -121,3 +121,11 @@ function sembrar(db, ahora) {
     }
   }
 }
+
+// Acceso a SQLite con tres operaciones; el resto del sistema no ve SQL de conexión.
+export class BaseDatos {
+  constructor(archivo, ahora) { this.db = abrirBase(archivo, ahora); }
+  uno(sql, ...p) { return this.db.prepare(sql).get(...p); }
+  todos(sql, ...p) { return this.db.prepare(sql).all(...p); }
+  ej(sql, ...p) { return this.db.prepare(sql).run(...p); }
+}
