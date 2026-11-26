@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agua en Red</title>
+  <link rel="icon" href="gota.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><img src="gota.svg" alt="" width="22" height="22"> <strong>Agua en Red</strong> <span class="etapa">Etapa 1 · simulación</span></div>
+    <nav class="pestanas" aria-label="Secciones">
+      <a href="#instalaciones" data-tab="instalaciones">Instalaciones</a>
+      <a href="#alarmas" data-tab="alarmas">Alarmas</a>
+      <a href="#ordenes" data-tab="ordenes">Órdenes</a>
+      <a href="#limites" data-tab="limites">Límites</a>
+      <a href="#bitacora" data-tab="bitacora">Bitácora</a>
+      <a href="#fallas" data-tab="fallas" class="demo">Fallas (demo)</a>
+    </nav>
+    <div class="sesion">
+      <button id="btn-avisos" class="avisos-btn" aria-expanded="false" aria-controls="avisos">Avisos <span id="n-avisos" class="cuenta">0</span></button>
+      <label class="usuario">Usuario
+        <select id="usuario"></select>
+      </label>
+    </div>
+  </header>
+  <section id="avisos" class="avisos" hidden aria-label="Avisos internos"></section>
+  <main id="vista" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
