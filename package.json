@@ -8,6 +8,6 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/servidor.js",
     "demo:rapida": "TICK_MS=2000 COM_PERDIDA_MS=6000 ESC_SUP_RECONOCER_MS=20000 ESC_SUP_RESOLVER_MS=50000 ESC_DN_RECONOCER_MS=20000 ESC_DN_RESOLVER_MS=50000 node --disable-warning=ExperimentalWarning src/servidor.js",
-    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 pruebas/"
+    "test": "node --disable-warning=ExperimentalWarning --test pruebas/*.test.js"
   }
 }
