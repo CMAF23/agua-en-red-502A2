@@ -8,7 +8,7 @@ export class Simulador {
     this.respuestaMs = respuestaMs;
     this.n = 0;
     this.equipos = new Map();
-    for (const e of sistema.todos('SELECT id, tipo, ultima_secuencia FROM equipos ORDER BY id')) {
+    for (const e of sistema.base.todos('SELECT id, tipo, ultima_secuencia FROM equipos ORDER BY id')) {
       const k = this.equipos.size;
       this.equipos.set(e.id, {
         id: e.id, tipo: e.tipo, sec: e.ultima_secuencia,
