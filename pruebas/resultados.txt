@@ -1,0 +1,176 @@
+
+> agua-en-red@0.1.0 test
+> node --disable-warning=ExperimentalWarning --test pruebas/*.test.js
+
+TAP version 13
+# Subtest: CD-01: bitácora en el orden exacto de la minuta y criterios (a) a (e)
+ok 1 - CD-01: bitácora en el orden exacto de la minuta y criterios (a) a (e)
+  ---
+  duration_ms: 116.296551
+  type: 'test'
+  ...
+# Subtest: CD-01 (c) variante: reconocida pero sin resolver, el aviso a Dirección Nacional sale en el minuto 5
+ok 2 - CD-01 (c) variante: reconocida pero sin resolver, el aviso a Dirección Nacional sale en el minuto 5
+  ---
+  duration_ms: 130.300496
+  type: 'test'
+  ...
+# Subtest: CD-01 regla: la alarma no se cierra a mano mientras la condición sigue activa
+ok 3 - CD-01 regla: la alarma no se cierra a mano mientras la condición sigue activa
+  ---
+  duration_ms: 5.236847
+  type: 'test'
+  ...
+# Subtest: CD-02: SOLICITADA (operador) -> APROBADA (supervisor) -> RECHAZADA "bomba en modo manual"
+ok 4 - CD-02: SOLICITADA (operador) -> APROBADA (supervisor) -> RECHAZADA "bomba en modo manual"
+  ---
+  duration_ms: 48.538251
+  type: 'test'
+  ...
+# Subtest: CD-02 variante: si la bomba pasa a manual cuando la orden ya va en camino, el simulador la rechaza igual
+ok 5 - CD-02 variante: si la bomba pasa a manual cuando la orden ya va en camino, el simulador la rechaza igual
+  ---
+  duration_ms: 6.131248
+  type: 'test'
+  ...
+# Subtest: CD-03: ENVIADA (t) -> SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA
+ok 6 - CD-03: ENVIADA (t) -> SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA
+  ---
+  duration_ms: 78.228223
+  type: 'test'
+  ...
+# Subtest: CD-03 / PEN-008: el supervisor reintenta una sola vez o cancela; la orden nunca queda EJECUTADA
+ok 7 - CD-03 / PEN-008: el supervisor reintenta una sola vez o cancela; la orden nunca queda EJECUTADA
+  ---
+  duration_ms: 22.744153
+  type: 'test'
+  ...
+# Subtest: CD-03 contraste: sin la falla, la orden se confirma y queda EJECUTADA
+ok 8 - CD-03 contraste: sin la falla, la orden se confirma y queda EJECUTADA
+  ---
+  duration_ms: 2.744105
+  type: 'test'
+  ...
+# Subtest: CD-04 (1): solo el supervisor regional aprueba la orden del operador
+ok 9 - CD-04 (1): solo el supervisor regional aprueba la orden del operador
+  ---
+  duration_ms: 7.752637
+  type: 'test'
+  ...
+# Subtest: CD-04 (2): solo Dirección Nacional aprueba la detención programada del supervisor regional
+ok 10 - CD-04 (2): solo Dirección Nacional aprueba la detención programada del supervisor regional
+  ---
+  duration_ms: 4.162323
+  type: 'test'
+  ...
+# Subtest: CD-04 (3): el intento de aprobar lo propio se rechaza con mensaje y queda en la bitácora
+ok 11 - CD-04 (3): el intento de aprobar lo propio se rechaza con mensaje y queda en la bitácora
+  ---
+  duration_ms: 4.970609
+  type: 'test'
+  ...
+# Subtest: CD-04 (4): ninguna orden aparece como PROGRAMADA antes de estar APROBADA
+ok 12 - CD-04 (4): ninguna orden aparece como PROGRAMADA antes de estar APROBADA
+  ---
+  duration_ms: 25.878607
+  type: 'test'
+  ...
+# Subtest: PEN-007 (supuesto): la orden de Dirección Nacional la aprueba otra persona de Dirección Nacional
+ok 13 - PEN-007 (supuesto): la orden de Dirección Nacional la aprueba otra persona de Dirección Nacional
+  ---
+  duration_ms: 3.319396
+  type: 'test'
+  ...
+# Subtest: CD-05: lectura fuera de límite no abre alarma antes de la aprobación y sí después
+ok 14 - CD-05: lectura fuera de límite no abre alarma antes de la aprobación y sí después
+  ---
+  duration_ms: 47.358195
+  type: 'test'
+  ...
+# Subtest: CD-05 reglas: solo el supervisor de la región propone y solo Dirección Nacional aprueba
+ok 15 - CD-05 reglas: solo el supervisor de la región propone y solo Dirección Nacional aprueba
+  ---
+  duration_ms: 6.126708
+  type: 'test'
+  ...
+# Subtest: CD-05 cambio de un límite vigente: guarda anterior y nuevo, y el nuevo manda al aprobarse
+ok 16 - CD-05 cambio de un límite vigente: guarda anterior y nuevo, y el nuevo manda al aprobarse
+  ---
+  duration_ms: 4.780777
+  type: 'test'
+  ...
+# Subtest: CD-06: la depuración de 30 días borra lecturas ordinarias pero la alarma conserva su lectura de cierre
+ok 17 - CD-06: la depuración de 30 días borra lecturas ordinarias pero la alarma conserva su lectura de cierre
+  ---
+  duration_ms: 125.014898
+  type: 'test'
+  ...
+# Subtest: CD-06: la copia se conserva hasta cumplir un año
+ok 18 - CD-06: la copia se conserva hasta cumplir un año
+  ---
+  duration_ms: 94.817661
+  type: 'test'
+  ...
+# Subtest: HTTP + SSE: CD-03 con SIN_CONFIRMACION_MS corto y permisos validados en el servidor
+ok 19 - HTTP + SSE: CD-03 con SIN_CONFIRMACION_MS corto y permisos validados en el servidor
+  ---
+  duration_ms: 2668.896702
+  type: 'test'
+  ...
+# Subtest: Tabla de aprobación por rol (RN-A2, PEN-007) en la clase Orden
+ok 20 - Tabla de aprobación por rol (RN-A2, PEN-007) en la clase Orden
+  ---
+  duration_ms: 1.47039
+  type: 'test'
+  ...
+# Subtest: Usuario inexistente: acceso no autorizado (ERR-001)
+ok 21 - Usuario inexistente: acceso no autorizado (ERR-001)
+  ---
+  duration_ms: 9.659263
+  type: 'test'
+  ...
+# Subtest: Cada rol solo ve sus instalaciones (PER-001)
+ok 22 - Cada rol solo ve sus instalaciones (PER-001)
+  ---
+  duration_ms: 7.505466
+  type: 'test'
+  ...
+# Subtest: Rechazar una orden exige motivo y solo la rechaza quien podría aprobarla
+ok 23 - Rechazar una orden exige motivo y solo la rechaza quien podría aprobarla
+  ---
+  duration_ms: 4.956779
+  type: 'test'
+  ...
+# Subtest: Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)
+ok 24 - Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)
+  ---
+  duration_ms: 5.330157
+  type: 'test'
+  ...
+# Subtest: RN-004: sin comunicación la orden queda NO EJECUTADA y no se ejecuta al reconectar
+ok 25 - RN-004: sin comunicación la orden queda NO EJECUTADA y no se ejecuta al reconectar
+  ---
+  duration_ms: 17.847438
+  type: 'test'
+  ...
+# Subtest: RN-004 paso 4: nivel fuera de rango para arrancar
+ok 26 - RN-004 paso 4: nivel fuera de rango para arrancar
+  ---
+  duration_ms: 14.610526
+  type: 'test'
+  ...
+# Subtest: Bomba encendida que pierde comunicación se muestra en ESTADO DESCONOCIDO (RF-020)
+ok 27 - Bomba encendida que pierde comunicación se muestra en ESTADO DESCONOCIDO (RF-020)
+  ---
+  duration_ms: 21.866934
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2773.410574
