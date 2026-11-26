@@ -54,8 +54,8 @@ function vInstalaciones() {
   <div class="rejilla">${estado.instalaciones.map((i) => `
     <section class="panel inst" aria-label="${esc(i.nombre)}">
       <h2><span>${esc(i.id)} · ${esc(i.nombre)}</span><span class="fila">${i.sin_comunicacion ? '<span class="chip mal">Instalación sin comunicación</span>' : ''}<span class="chip">Región ${esc(i.region)}</span></span></h2>
-      <p class="meta">Operador responsable: ${esc(nombre(i.operador))} · zona ${esc(i.zona)}</p>
-      <div class="equipos">${i.equipos.map(tarjetaEquipo).join('')}</div>
+      <p class="meta">Operador responsable: ${esc(nombre(i.operador))} · hora local ${esc(i.zona)}, sellos en UTC</p>
+      <div class="equipos">${[...i.equipos].sort((a, b) => b.tipo.localeCompare(a.tipo) || a.id.localeCompare(b.id)).map(tarjetaEquipo).join('')}</div>
     </section>`).join('')}</div>`;
 }
 
@@ -65,7 +65,7 @@ function tarjetaEquipo(e) {
   if (e.rechazadas) banderas.push(`<span class="chip alerta">Lecturas rechazadas: ${e.rechazadas}</span>`);
   const alarma = estado.alarmas.find((a) => a.deposito === e.id && a.estado !== 'CERRADA');
   if (alarma) banderas.push(`<a class="chip mal" href="#alarmas/${alarma.id}">Alarma ${esc(alarma.tipo)}${alarma.sin_verificar ? ' · sin verificar' : ''}</a>`);
-  const pie = `<div class="meta">Última lectura válida: ${local(e.ultima_valida_en)} (${ZONA})<br>UTC ${esc(e.sello_ultima ?? 'sin dato')} · hace ${seg(e.antiguedad_ms)}</div>`;
+  const pie = `<div class="meta">Última lectura válida: ${hora(e.ultima_valida_en) || 'sin dato'} hora local<br>${esc(e.sello_ultima ?? '')} · hace ${seg(e.antiguedad_ms)}</div>`;
   if (e.tipo === 'deposito') {
     const L = e.limite;
     const fuera = L && e.nivel != null && (e.nivel < L.bajo || e.nivel > L.alto);
@@ -87,9 +87,9 @@ function vAlarmas(id) {
   return `<h1>Alarmas</h1><p class="sub">Se abren con una lectura válida fuera del límite aprobado y solo se cierran con una lectura válida dentro del límite.</p>
   <div class="dos"><div class="panel"><div class="tabla"><table><thead><tr><th>#</th><th>Depósito</th><th>Tipo</th><th>Valor</th><th>Estado</th><th>Banderas</th><th>Abierta</th></tr></thead><tbody>
   ${estado.alarmas.map((x) => `<tr class="clic ${x.id === sel.alarma ? 'sel' : ''}" data-ir="#alarmas/${x.id}"><td>${x.id}</td><td>${esc(x.deposito)}</td><td>${esc(x.tipo)}</td><td class="num">${x.valor} %</td><td>${chipEstado(x.estado)}</td>
-    <td class="fila">${x.sin_verificar ? '<span class="chip alerta">Sin verificar</span>' : ''}${x.escalada_en ? '<span class="chip info">Escalada</span>' : ''}${x.aviso_dn_en ? '<span class="chip mal">Aviso a DN</span>' : ''}</td><td>${hora(x.abierta_en)}</td></tr>`).join('') || '<tr><td colspan="7" class="vacio">Sin alarmas. Use el panel de fallas para provocar un nivel fuera de límite.</td></tr>'}
-  </tbody></table></div></div>
-  <div class="panel" id="detalle-alarma">${a ? detalleAlarma(a) : '<p class="vacio">Seleccione una alarma para ver su detalle y su bitácora.</p>'}</div></div>`;
+    <td><div class="fila">${x.sin_verificar ? '<span class="chip alerta">Sin verificar</span>' : ''}${x.escalada_en ? '<span class="chip info">Escalada</span>' : ''}${x.aviso_dn_en ? '<span class="chip mal">Aviso a DN</span>' : ''}</div></td><td>${hora(x.abierta_en)}</td></tr>`).join('') || '<tr><td colspan="7" class="vacio">Sin alarmas. Use el panel de fallas para provocar un nivel fuera de límite.</td></tr>'}
+  </tbody></table></div>${a ? `<div id="detalle-alarma" style="margin-top:16px">${detalleAlarma(a)}</div>` : ''}</div>
+  <div class="panel"><h2>Bitácora de esta alarma</h2>${a ? '<ol class="linea-tiempo" id="bit-alarma"><li class="meta">Cargando…</li></ol>' : '<p class="vacio">Seleccione una alarma para ver su detalle y la secuencia de eventos.</p>'}</div></div>`;
 }
 
 function detalleAlarma(a) {
@@ -105,12 +105,11 @@ function detalleAlarma(a) {
     <dt>Aviso a Dirección Nacional</dt><dd>${a.aviso_dn_en ? `${local(a.aviso_dn_en)} · ${esc(a.aviso_dn_a)}<br><span class="meta">${esc(a.aviso_dn_motivo)}</span>` : 'No'}</dd>
   </dl>
   ${c ? `<div class="caja ok"><b>Copia de la lectura de cierre</b> (se conserva un año): ${esc(c.equipo)} · ${c.valor} % · ${esc(c.sello_utc)}</div>` : ''}
-  ${a.estado !== 'CERRADA' ? `<form class="formulario" data-form="reconocer" data-id="${a.id}">
+  ${a.estado !== 'CERRADA' && estado.usuario.rol !== 'direccion' ? `<form class="formulario" data-form="reconocer" data-id="${a.id}">
       <label>Hallazgo<input name="hallazgo" placeholder="Qué se encontró"></label>
       <label>Acción<input name="accion" placeholder="Qué se hizo"></label>
       <button class="btn prim">Reconocer</button>
-      <button class="btn" type="button" data-accion="/api/alarmas/${a.id}/cerrar">Solicitar cierre</button></form>` : ''}
-  <h2 style="margin-top:16px">Bitácora de esta alarma</h2><ol class="linea-tiempo" id="bit-alarma"><li class="meta">Cargando…</li></ol>`;
+      <button class="btn" type="button" data-accion="/api/alarmas/${a.id}/cerrar">Solicitar cierre</button></form>` : ''}`;
 }
 
 async function cargarBitacoraAlarma(a) {
@@ -136,10 +135,10 @@ function vOrdenes(id) {
       <label>Programar dentro de (s)<input name="en_s" type="number" min="0" value="0"></label>
       <button class="btn prim">Solicitar</button>
     </form></section>
-  <div class="dos"><div class="panel"><div class="tabla"><table><thead><tr><th>Creada</th><th>Bomba</th><th>Acción</th><th>Solicitó</th><th>Estado</th><th>Aprueba</th><th>Acciones</th></tr></thead><tbody>
-  ${estado.ordenes.map((x) => `<tr class="clic ${x.id === sel.orden ? 'sel' : ''}" data-ir="#ordenes/${x.id}"><td>${hora(x.creada_en)}</td><td>${esc(x.bomba)}</td><td>${esc(x.accion)}</td><td>${esc(nombre(x.solicitante))}</td>
+  <div class="dos ancho"><div class="panel"><div class="tabla"><table><thead><tr><th>Creada</th><th>Bomba</th><th>Acción</th><th>Solicitó</th><th>Estado</th><th>Aprueba</th><th>Acciones</th></tr></thead><tbody>
+  ${estado.ordenes.map((x) => `<tr class="clic ${x.id === sel.orden ? 'sel' : ''}" data-ir="#ordenes/${x.id}"><td>${hora(x.creada_en)}</td><td class="nw">${esc(x.bomba)}</td><td>${esc(x.accion)}</td><td>${esc(nombre(x.solicitante))}</td>
     <td>${chipEstado(x.estado)}${x.motivo ? `<div class="meta">${esc(x.motivo)}</div>` : ''}${x.confirmacion_tardia_en ? '<div class="meta">Confirmación tardía registrada</div>' : ''}</td>
-    <td>${x.aprobador ? esc(nombre(x.aprobador)) : esc(x.quien_aprueba)}</td><td class="fila">${botonesOrden(x)}</td></tr>`).join('') || '<tr><td colspan="7" class="vacio">Sin órdenes.</td></tr>'}
+    <td>${x.aprobador ? esc(nombre(x.aprobador)) : esc(x.quien_aprueba)}</td><td><div class="fila">${botonesOrden(x)}</div></td></tr>`).join('') || '<tr><td colspan="7" class="vacio">Sin órdenes.</td></tr>'}
   </tbody></table></div></div>
   <div class="panel">${o ? detalleOrden(o) : '<p class="vacio">Seleccione una orden para ver su secuencia en la bitácora.</p>'}</div></div>`;
 }
@@ -181,7 +180,7 @@ function vLimites() {
   ${estado.limites.map((l) => `<tr><td>${esc(l.deposito)}</td><td>${chipEstado(l.estado)}</td><td class="num">&lt; ${l.bajo} %</td><td class="num">${l.arranque_min} a ${l.arranque_max} %</td><td class="num">&gt; ${l.alto} %</td>
     <td class="num">${(l.bajo * 100).toLocaleString('es-MX')} a ${(l.alto * 100).toLocaleString('es-MX')} L</td>
     <td>${esc(nombre(l.propuesto_por))}<div class="meta">${local(l.propuesto_en)}</div></td><td>${l.aprobado_por ? `${esc(nombre(l.aprobado_por))}<div class="meta">${local(l.aprobado_en)}</div>` : ''}</td>
-    <td class="fila">${l.estado === 'PROPUESTO' ? `<button class="btn pequeno prim" data-accion="/api/limites/${l.id}/aprobar">Aprobar</button><button class="btn pequeno peligro" data-rechazar="/api/limites/${l.id}/rechazar">Rechazar</button>` : ''}</td></tr>`).join('')}
+    <td><div class="fila">${l.estado === 'PROPUESTO' ? `<button class="btn pequeno prim" data-accion="/api/limites/${l.id}/aprobar">Aprobar</button><button class="btn pequeno peligro" data-rechazar="/api/limites/${l.id}/rechazar">Rechazar</button>` : ''}</div></td></tr>`).join('')}
   ${deps.filter((d) => !estado.limites.some((l) => l.deposito === d.id)).map((d) => `<tr><td>${esc(d.id)}</td><td><span class="chip">SIN LÍMITE</span></td><td colspan="7" class="meta">Depósito nuevo: no genera alarmas hasta tener un límite aprobado.</td></tr>`).join('')}
   </tbody></table></div></div>`;
 }
