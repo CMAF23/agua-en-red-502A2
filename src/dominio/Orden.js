@@ -25,6 +25,20 @@ export class Orden {
 
   // PEN-008 (supuesto): un solo reintento
   get puedeReintentar() { return this.estado === 'SIN CONFIRMACIÓN' && this.intento < 2; }
+  // CD-03: el reintento solo se habilita si la comprobación dijo que la orden NO se ejecutó
+  // y la bomba admite órdenes remotas. Sin comprobar, no se reintenta.
+  get comprobada() { return this.comprobacion_resultado != null; }
+  get seguimientoCerrado() { return this.seguimiento_cerrado_en != null; }
+  get motivoNoReintento() {
+    if (this.estado !== 'SIN CONFIRMACIÓN') return `la orden está ${this.estado}`;
+    if (this.seguimientoCerrado) return 'el seguimiento ya se cerró sin confirmación';
+    if (!this.comprobada) return 'primero hay que comprobar con el simulador qué pasó con la orden original';
+    if (this.comprobacion_resultado === 'ejecutada') return 'la comprobación mostró que la orden sí se ejecutó';
+    if (this.comprobacion_resultado === 'desconocido') return 'la comprobación no pudo determinar el resultado';
+    if (!this.reintento_habilitado) return 'la bomba no admite órdenes remotas';
+    if (this.intento >= 2) return 'solo se permite un reintento';
+    return null;
+  }
 
   get texto() {
     return this.accion === 'arrancar' ? `arrancar ${this.bomba} por ${this.duracion_s} s` : `detener ${this.bomba}`;

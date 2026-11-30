@@ -137,11 +137,74 @@ export class GestorOrdenes {
     if (o.estado !== 'SIN CONFIRMACIÓN') throw new ErrorNegocio(`La orden no está SIN CONFIRMACIÓN (está ${o.estado})`, 409);
   }
 
+  // CD-03 (acuerdo con Dirección de Operación, 29 nov 2026): ANTES de reintentar, el supervisor
+  // comprueba con el simulador qué pasó con la orden original. Sin esa comprobación no hay reintento.
+  // La comprobación queda en la bitácora con la orden, la hora, el usuario y el resultado.
+  comprobar(u, id) {
+    const { s } = this;
+    const o = s.catalogo.orden(id);
+    this.autorizarAtencion(u, o);
+    if (!s.simulador) throw new ErrorNegocio('Simulador no conectado', 409);
+    if (o.comprobada) throw new ErrorNegocio('Esa orden ya se comprobó', 409);
+    const r = s.simulador.comprobar(o.id);
+    const ahora = s.ahora();
+    const habilita = r.resultado === 'no_ejecutada' && r.admite_remoto ? 1 : 0;
+    s.base.ej(`UPDATE ordenes SET comprobada_en=?, comprobacion_resultado=?, comprobacion_por=?,
+      comprobacion_detalle=?, reintento_habilitado=? WHERE id=?`,
+      ahora, r.resultado, u.id, r.detalle ?? null, habilita, o.id);
+    s.bitacora.registrar(u, o.bomba, 'COMPROBACIÓN CON EL SIMULADOR',
+      `resultado ${r.resultado}: ${r.detalle}; la bomba ${r.admite_remoto ? 'sí' : 'no'} admite órdenes remotas`, { orden: o.id });
+
+    if (r.resultado === 'ejecutada') {
+      // La orden sí se ejecutó: queda EJECUTADA con la hora REAL, y la hora en que lo supimos
+      // se guarda por separado. El reintento queda bloqueado. El aviso de los 20 s se conserva.
+      const sinHora = r.hora_ejecucion == null;
+      s.base.ej(`UPDATE ordenes SET estado='EJECUTADA', ejecutada_en=?, ejecucion_hora_desconocida=?,
+        confirmacion_tardia_en=?, ultimo_estado='EJECUTADA', ultimo_estado_en=? WHERE id=?`,
+        r.hora_ejecucion ?? null, sinHora ? 1 : 0, ahora, ahora, o.id);
+      s.avisos.cerrar('orden', o.id, u.id);
+      s.bitacora.registrar(u, o.bomba, 'ORDEN EJECUTADA',
+        sinHora
+          ? `la bomba ejecutó la orden (estado ${r.estado_resultante}); la hora exacta se desconoce. Se supo a las ${iso(ahora)}`
+          : `la bomba ejecutó la orden a las ${iso(r.hora_ejecucion)} (estado ${r.estado_resultante}); la confirmación llegó a las ${iso(ahora)}`,
+        { orden: o.id });
+    } else if (r.resultado === 'no_ejecutada' && !r.admite_remoto) {
+      s.bitacora.registrar(u, o.bomba, 'REINTENTO BLOQUEADO',
+        'la orden no se ejecutó, pero la bomba no admite órdenes remotas', { orden: o.id });
+    } else if (r.resultado === 'no_ejecutada') {
+      s.bitacora.registrar(u, o.bomba, 'REINTENTO HABILITADO',
+        'la orden no se ejecutó y la bomba admite órdenes remotas: se permite un reintento', { orden: o.id });
+    }
+    return { orden: s.catalogo.orden(id), comprobacion: r };
+  }
+
+  // CD-03, tercer caso: el resultado sigue sin saberse. El supervisor cierra el seguimiento
+  // con un motivo; la orden conserva SIN CONFIRMACIÓN y nunca se marca EJECUTADA.
+  cerrarSeguimiento(u, id, motivo) {
+    const { s } = this;
+    const o = s.catalogo.orden(id);
+    this.autorizarAtencion(u, o);
+    if (!o.comprobada) throw new ErrorNegocio('Primero hay que comprobar con el simulador qué pasó con la orden', 409);
+    if (o.comprobacion_resultado !== 'desconocido') {
+      throw new ErrorNegocio(`El seguimiento solo se cierra cuando el resultado es desconocido (fue ${o.comprobacion_resultado})`, 409);
+    }
+    if (o.seguimientoCerrado) throw new ErrorNegocio('El seguimiento de esa orden ya estaba cerrado', 409);
+    const txt = String(motivo ?? '').trim();
+    if (!txt) throw new ErrorNegocio('El cierre de seguimiento necesita un motivo');
+    s.base.ej('UPDATE ordenes SET seguimiento_cerrado_en=?, seguimiento_motivo=? WHERE id=?', s.ahora(), txt, o.id);
+    s.avisos.cerrar('orden', o.id, u.id);
+    s.bitacora.registrar(u, o.bomba, 'SEGUIMIENTO CERRADO',
+      `motivo: ${txt}; la orden conserva SIN CONFIRMACIÓN y no se reintenta`, { orden: o.id });
+    return s.catalogo.orden(id);
+  }
+
   // PEN-008: un reintento con el mismo orden_id y el intento incrementado (RN-010)
   reintentar(u, id) {
     const { s } = this;
     const o = s.catalogo.orden(id);
     this.autorizarAtencion(u, o);
+    const no = o.motivoNoReintento;
+    if (no) throw new ErrorNegocio(`No se puede reintentar: ${no}`, 409);
     if (!o.puedeReintentar) throw new ErrorNegocio('Solo se permite un reintento; ahora solo puede cancelarla', 409);
     s.avisos.cerrar('orden', o.id, u.id);
     s.bitacora.registrar(u, o.bomba, 'ORDEN REINTENTADA', `intento ${o.intento + 1} con el mismo orden_id`, { orden: o.id });

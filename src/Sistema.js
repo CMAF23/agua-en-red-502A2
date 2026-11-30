@@ -55,6 +55,8 @@ export class Sistema extends EventEmitter {
   solicitarOrden(uid, datos) { return this.ordenes.solicitar(this.usuario(uid), datos); }
   aprobarOrden(uid, id) { return this.ordenes.aprobar(this.usuario(uid), id); }
   rechazarOrden(uid, id, motivo) { return this.ordenes.rechazar(this.usuario(uid), id, motivo); }
+  comprobarOrden(uid, id) { return this.ordenes.comprobar(this.usuario(uid), id); }
+  cerrarSeguimiento(uid, id, motivo) { return this.ordenes.cerrarSeguimiento(this.usuario(uid), id, motivo); }
   reintentarOrden(uid, id) { return this.ordenes.reintentar(this.usuario(uid), id); }
   cancelarOrden(uid, id) { return this.ordenes.cancelar(this.usuario(uid), id); }
   proponerLimite(uid, datos) { return this.limites.proponer(this.usuario(uid), datos); }

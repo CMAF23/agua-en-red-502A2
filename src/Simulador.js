@@ -16,8 +16,15 @@ export class Simulador {
       });
     }
     // Fallas provocables desde el panel de la demo
-    this.fallas = { nivel: new Map(), incomunicado: new Set(), noConfirma: new Set() };
+    this.fallas = {
+      nivel: new Map(), incomunicado: new Set(), noConfirma: new Set(),
+      // CD-03: la bomba SÍ ejecuta pero nunca avisa (el caso que más confunde al supervisor)
+      ejecutaSinAvisar: new Set(),
+      // CD-03: la bomba ejecutó pero no sabe a qué hora (su reloj se perdió)
+      sinReloj: new Set(),
+    };
     this.ejecutadas = new Map(); // orden_id -> estado resultante (idempotencia)
+    this.ejecutadasEn = new Map(); // orden_id -> hora real en que la bomba ejecutó
     this.sinConfirmar = new Map(); // orden_id -> comando que se recibió pero no se confirmó
   }
 
@@ -59,6 +66,13 @@ export class Simulador {
     });
     if (this.ejecutadas.has(cmd.orden_id)) return this.responder([conf('estado_confirmado', this.ejecutadas.get(cmd.orden_id))]);
     if (e.modo === 'manual') return this.responder([conf('modo_manual')]);
+    if (this.fallas.ejecutaSinAvisar.has(e.id)) {
+      // acusa recibo, ejecuta de verdad y se queda callada: el sistema nunca sabrá que se ejecutó
+      this.sinConfirmar.set(cmd.orden_id, cmd);
+      this.responder([conf('recibida')]);
+      this.ejecutarSilencioso(cmd);
+      return;
+    }
     if (this.fallas.noConfirma.has(e.id)) {
       this.sinConfirmar.set(cmd.orden_id, cmd);
       return this.responder([conf('recibida')]);
@@ -70,8 +84,48 @@ export class Simulador {
     const e = this.equipos.get(cmd.equipo_id);
     e.estado = cmd.accion === 'arrancar' ? 'encendida' : 'apagada';
     this.ejecutadas.set(cmd.orden_id, e.estado);
+    this.ejecutadasEn.set(cmd.orden_id, this.sistema.ahora());
     this.sinConfirmar.delete(cmd.orden_id);
     return conf('estado_confirmado', e.estado);
+  }
+
+  // La bomba cambia de estado sin mandar la confirmación (queda en sinConfirmar a propósito)
+  ejecutarSilencioso(cmd) {
+    const e = this.equipos.get(cmd.equipo_id);
+    e.estado = cmd.accion === 'arrancar' ? 'encendida' : 'apagada';
+    this.ejecutadas.set(cmd.orden_id, e.estado);
+    this.ejecutadasEn.set(cmd.orden_id, this.sistema.ahora());
+  }
+
+  // CD-03: qué pasó de verdad con una orden. Es lo que el supervisor consulta ANTES de reintentar.
+  //   ejecutada     la bomba sí la ejecutó (con su hora, o sin ella si la bomba no la sabe)
+  //   no_ejecutada  la bomba la recibió y no la ejecutó
+  //   desconocido   la bomba no contesta: no se puede saber
+  comprobar(ordenId) {
+    const cmd = this.sinConfirmar.get(ordenId);
+    const equipoId = cmd?.equipo_id ?? null;
+    const e = equipoId ? this.equipos.get(equipoId) : null;
+    if (e && this.fallas.incomunicado.has(e.id)) {
+      return { resultado: 'desconocido', detalle: 'la bomba no contesta la consulta', admite_remoto: false };
+    }
+    if (this.ejecutadas.has(ordenId)) {
+      const sinReloj = e ? this.fallas.sinReloj.has(e.id) : false;
+      return {
+        resultado: 'ejecutada',
+        hora_ejecucion: sinReloj ? null : (this.ejecutadasEn.get(ordenId) ?? null),
+        estado_resultante: this.ejecutadas.get(ordenId),
+        detalle: sinReloj ? 'la bomba confirma que ejecutó, pero no sabe a qué hora' : 'la bomba confirma la ejecución y su hora',
+        admite_remoto: e ? e.modo === 'remoto' : true,
+      };
+    }
+    if (cmd) {
+      return {
+        resultado: 'no_ejecutada',
+        detalle: 'la bomba recibió la orden y no la ejecutó',
+        admite_remoto: e ? e.modo === 'remoto' : false,
+      };
+    }
+    return { resultado: 'desconocido', detalle: 'el simulador no tiene registro de esa orden', admite_remoto: false };
   }
 
   // Falla de la demo: la bomba sí cambia, pero la confirmación llega tarde
@@ -116,6 +170,14 @@ export class Simulador {
         if (e.tipo !== 'bomba') throw new Error('Solo aplica a bombas');
         on ? this.fallas.noConfirma.add(e.id) : this.fallas.noConfirma.delete(e.id);
         return on ? 'el simulador no confirmará órdenes de esta bomba' : 'el simulador vuelve a confirmar órdenes';
+      case 'ejecuta_sin_avisar':
+        if (e.tipo !== 'bomba') throw new Error('Solo aplica a bombas');
+        on ? this.fallas.ejecutaSinAvisar.add(e.id) : this.fallas.ejecutaSinAvisar.delete(e.id);
+        return on ? 'la bomba ejecutará la orden sin avisar al sistema' : 'la bomba vuelve a avisar lo que ejecuta';
+      case 'sin_reloj':
+        if (e.tipo !== 'bomba') throw new Error('Solo aplica a bombas');
+        on ? this.fallas.sinReloj.add(e.id) : this.fallas.sinReloj.delete(e.id);
+        return on ? 'la bomba ya no sabe a qué hora ejecuta' : 'la bomba vuelve a reportar la hora de ejecución';
       case 'lectura_invalida': {
         const m = { ...this.lectura(e), nivel_pct: 104 };
         if (e.tipo === 'bomba') m.estado_bomba = 'rota';
@@ -134,6 +196,8 @@ export class Simulador {
       incomunicado: this.fallas.incomunicado.has(e.id),
       manual: e.modo === 'manual',
       no_confirma: this.fallas.noConfirma.has(e.id),
+      ejecuta_sin_avisar: this.fallas.ejecutaSinAvisar.has(e.id),
+      sin_reloj: this.fallas.sinReloj.has(e.id),
       pendientes: [...this.sinConfirmar.values()].filter((c) => c.equipo_id === e.id).map((c) => c.orden_id),
     }));
   }

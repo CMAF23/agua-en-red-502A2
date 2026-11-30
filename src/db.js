@@ -52,7 +52,13 @@ CREATE TABLE IF NOT EXISTS ordenes (
   estado TEXT NOT NULL, creada_en INTEGER NOT NULL,
   aprobador TEXT, aprobada_en INTEGER, motivo TEXT, intento INTEGER NOT NULL DEFAULT 0,
   enviada_en INTEGER, ultimo_estado TEXT, ultimo_estado_en INTEGER,
-  sin_conf_en INTEGER, confirmacion_tardia_en INTEGER
+  sin_conf_en INTEGER, confirmacion_tardia_en INTEGER,
+  -- CD-03 (acuerdo con Dirección de Operación): antes de reintentar hay que comprobar
+  -- con el simulador qué pasó con la orden original. El resultado manda.
+  comprobada_en INTEGER, comprobacion_resultado TEXT, comprobacion_por TEXT,
+  comprobacion_detalle TEXT, reintento_habilitado INTEGER NOT NULL DEFAULT 0,
+  ejecutada_en INTEGER, ejecucion_hora_desconocida INTEGER NOT NULL DEFAULT 0,
+  seguimiento_cerrado_en INTEGER, seguimiento_motivo TEXT
 );
 CREATE TABLE IF NOT EXISTS avisos (
   id INTEGER PRIMARY KEY, para TEXT NOT NULL, texto TEXT NOT NULL,

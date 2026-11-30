@@ -81,7 +81,7 @@ flowchart TB
 | `servicios/ReceptorLecturas` | Valida INT-001, actualiza la última lectura válida, detecta pérdida y regreso de comunicación. | RF-003, RF-019, RF-020, RN-007, RN-011 |
 | `servicios/GestorAlarmas` | Abre, marca "sin verificar", reconoce y cierra con copia de la lectura de cierre. | RF-004 a RF-008, RN-A5, RN-A7, PEN-005 |
 | `servicios/Escalador` | Escalamiento al supervisor (2 min sin reconocer o 5 min sin resolver) y aviso a Dirección Nacional (2 o 5 min tras escalar). | RN-002, RN-A6 |
-| `servicios/GestorOrdenes` | Solicitud, aprobación por rol, verificación al llegar la hora, envío, confirmación, SIN CONFIRMACIÓN, reintento y cancelación. | RF-010 a RF-018, RF-021, RN-A1 a RN-A4, PEN-007, PEN-008 |
+| `servicios/GestorOrdenes` | Solicitud, aprobación por rol, verificación al llegar la hora, envío, confirmación, SIN CONFIRMACIÓN, **comprobación previa con el simulador**, reintento condicionado, cierre de seguimiento y cancelación. | RF-010 a RF-018, RF-021, RN-A1 a RN-A4, PEN-007, PEN-008, CD-03 |
 | `servicios/GestorLimites` | Propuesta del supervisor y aprobación de Dirección Nacional. | RF-009, PEN-006, RN-A7 |
 | `Sistema` | Fachada: une los servicios, ejecuta el ciclo de vigilancia cada segundo y depura lecturas. | DAT-003, DAT-005 |
 | `Simulador` | Genera lecturas sin números aleatorios, contesta órdenes y permite provocar fallas. | RF-026, RF-027 |

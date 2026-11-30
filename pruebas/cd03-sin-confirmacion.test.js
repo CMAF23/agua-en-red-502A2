@@ -61,12 +61,17 @@ test('CD-03 / PEN-008: el supervisor reintenta una sola vez o cancela; la orden 
   assert.equal(error(() => env.s.reintentarOrden('oper1', id)).status, 403);
   assert.equal(error(() => env.s.atenderAviso('sup1', env.s.avisos.de(env.s.usuario('sup1')).find((a) => a.orden === id).id)).status, 409);
 
+  // Acuerdo del 29 nov 2026: antes de reintentar hay que comprobar con el simulador.
+  // El detalle de los tres resultados posibles se prueba en cd03-comprobacion.test.js.
+  assert.match(error(() => env.s.reintentarOrden('sup1', id)).message, /comprobar con el simulador/);
+  env.s.comprobarOrden('sup1', id);
+
   const r = env.s.reintentarOrden('sup1', id);
   assert.equal(r.intento, 2);
   assert.equal(r.id, id, 'el reintento conserva el orden_id');
   env.avanzar(20_000);
   assert.equal(env.orden(id).estado, 'SIN CONFIRMACIÓN');
-  assert.match(error(() => env.s.reintentarOrden('sup1', id)).message, /un reintento/);
+  assert.match(error(() => env.s.reintentarOrden('sup1', id)).message, /un reintento|ya se comprobó/);
 
   env.s.cancelarOrden('sup1', id);
   assert.equal(env.orden(id).estado, 'CANCELADA');

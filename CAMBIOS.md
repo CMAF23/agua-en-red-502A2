@@ -1,21 +1,38 @@
 # Registro de cambios respecto al alcance
 
-Base: SRS inicial (3 nov 2026) y minuta de aceptación (26 nov 2026). Cuando difieren, manda la minuta.
+Base: SRS inicial (3 nov 2026), minuta de aceptación (26 nov 2026) y el acuerdo por escrito con
+Dirección de Operación del 29 de noviembre de 2026. Cuando difieren, manda lo más reciente.
 
 ## Implementado según la minuta
 - PEN-001: arranque y detención programada nacen PENDIENTE DE APROBACIÓN (RN-A1).
-- PEN-002 y PEN-007 (supuesto): aprueba el supervisor (orden de operador), Dirección Nacional (orden de supervisor) u otra persona de Dirección Nacional (orden de DN). Nadie aprueba lo suyo; el intento queda en la bitácora.
+- PEN-002 y PEN-007 (**decisión acordada con Dirección de Operación**, no supuesto del equipo): aprueba el supervisor (orden de operador), Dirección Nacional (orden de supervisor) u otra persona de Dirección Nacional (orden de DN). Nadie aprueba lo suyo; el intento queda en la bitácora.
 - PEN-003: pérdida de comunicación como evento aparte; la alarma sigue abierta y "sin verificar".
 - PEN-004: aviso interno a Dirección Nacional a los 2 min sin reconocer o 5 min sin resolver tras el escalamiento, con destinatario y hora.
 - PEN-005: copia de la lectura de cierre guardada con la alarma; se conserva un año aunque se depuren las lecturas de 30 días.
 - PEN-006: el supervisor propone límites, Dirección Nacional los aprueba; sin aprobar no generan alarmas.
-- PEN-008 (supuesto): el supervisor regional atiende la orden SIN CONFIRMACIÓN: reintenta una vez o cancela.
+- PEN-008 (**decisión acordada con Dirección de Operación**, no supuesto del equipo): el supervisor regional atiende la orden SIN CONFIRMACIÓN. Desde el acuerdo del 29 nov 2026, antes de reintentar **tiene que comprobar con el simulador** qué pasó con la orden original (ver abajo).
+
+## CD-03 · Comprobación previa al reintento (acuerdo del 29 nov 2026)
+
+Dirección de Operación señaló que el supervisor podía reintentar sin comprobar antes qué había
+pasado con la orden original. Se corrigió: **sin comprobación no hay reintento**. La comprobación
+queda en la bitácora con la orden, la hora, el usuario y el resultado, y de ese resultado dependen
+tres caminos:
+
+| Resultado de la comprobación | Qué pasa con la orden | Reintento |
+|---|---|---|
+| **Sí se ejecutó** | Queda EJECUTADA con la **hora real** en que la bomba ejecutó. La hora en que llegó la confirmación se guarda **por separado**. Si la bomba no sabe la hora, se deja constancia de que se desconoce. El aviso de los 20 s se conserva. | Bloqueado |
+| **No se ejecutó** | Sigue SIN CONFIRMACIÓN. | Se habilita **uno**, y solo si la bomba admite órdenes remotas |
+| **Desconocido** | El supervisor cierra el seguimiento **con un motivo**; la orden conserva SIN CONFIRMACIÓN y nunca se marca EJECUTADA. | Bloqueado |
+
+Evidencia de bitácora de los tres casos: `entrega/cd03-evidencia-bitacora.md`, reproducible con
+`node herramientas/evidencia-cd03.mjs`. Pruebas: `pruebas/cd03-comprobacion.test.js`.
 
 ## Decisiones que cambian el SRS
 - La alarma se cierra sola con la primera lectura válida dentro del límite (minuta, CD-01 e). "Solicitar cierre" solo explica por qué aún no se puede. El estado final se llama CERRADA (el SRS decía RESUELTA).
 - Bomba en modo manual: la orden queda RECHAZADA con motivo "bomba en modo manual" (minuta CD-02), no NO EJECUTADA.
 - La detención inmediata también pide aprobación (lectura estricta de PEN-001).
-- SIN CONFIRMACIÓN es un estado de la orden (el SRS lo tenía como bandera). Una confirmación tardía se registra aparte y no cambia el estado.
+- SIN CONFIRMACIÓN es un estado de la orden (el SRS lo tenía como bandera). Una confirmación tardía se registra aparte y no cambia el estado por sí sola: solo la comprobación con el simulador puede llevar la orden a EJECUTADA, y entonces se guardan las dos horas.
 - Dirección Nacional puede solicitar órdenes (necesario para PEN-007; el SRS decía que no).
 - El primer escalamiento al supervisor ocurre una vez; no se repite la notificación al supervisor a los 5 min.
 
