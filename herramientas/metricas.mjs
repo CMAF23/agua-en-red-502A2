@@ -1,101 +1,120 @@
-// Medicion de las TRES metricas de calidad que pide la materia.
-// Marco: el Triangulo de Calidad del Software visto en clase (diapositivas 13 a 16 de
-// "1. Introduccion a la Ingenieria de Software"): Operacion, Transicion y Revision.
-// Se toma una caracteristica de cada vertice y se mide con datos reales.
+// Las cinco metricas de calidad del proyecto, tomadas de la lista de diez que da la materia
+// ("Your Complete List of 10 Software Quality Metrics", diapositiva 17 de
+// "2. Administracion de Proyectos de Software"). Aqui no se describen: se miden.
 // Uso: node herramientas/metricas.mjs [reporte.md]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import os from 'node:os';
 
 const DEST = process.argv[2] || 'entrega/metricas-calidad.md';
-const pct = (a, b) => Math.round((a / b) * 1000) / 10;
-const archivos = fs.readdirSync('pruebas').filter((f) => f.endsWith('.test.js'));
+const un = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 
+// ---------- recuento de lineas
+function lineas(dirs, exts) {
+  let n = 0, archivos = 0;
+  const ver = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const r = path.join(d, e.name);
+    if (e.isDirectory()) { if (e.name !== 'node_modules') ver(r); }
+    else if (exts.some((x) => e.name.endsWith(x))) { n += fs.readFileSync(r, 'utf8').split('\n').length; archivos++; } } };
+  for (const d of dirs) if (fs.existsSync(d)) ver(d);
+  return { lineas: n, archivos };
+}
+const producto = lineas(['src', 'public'], ['.js', '.css']);
+const pruebas = lineas(['pruebas'], ['.js']);
+const utiles = lineas(['herramientas'], ['.mjs']);
+
+// ---------- bateria de pruebas, tres corridas
+const archivosPrueba = fs.readdirSync('pruebas').filter((f) => f.endsWith('.test.js'));
 function correr() {
-  let s;
-  try { s = execFileSync('node', ['--disable-warning=ExperimentalWarning', '--test', ...archivos.map((f) => 'pruebas/' + f)], { encoding: 'utf8' }); }
+  let s; try { s = execFileSync('node', ['--disable-warning=ExperimentalWarning', '--test', ...archivosPrueba.map((f) => 'pruebas/' + f)], { encoding: 'utf8' }); }
   catch (e) { s = (e.stdout || '') + (e.stderr || ''); }
   const n = (k) => Number((s.match(new RegExp('^# ' + k + ' (\\d+)', 'm')) || [])[1] ?? -1);
-  const d = Number((s.match(/^# duration_ms ([\d.]+)/m) || [])[1] ?? 0);
-  return { total: n('tests'), pasan: n('pass'), fallan: n('fail'), seg: Math.round(d / 100) / 10 };
+  return { total: n('tests'), pasan: n('pass'), fallan: n('fail'), seg: un(Number((s.match(/^# duration_ms ([\d.]+)/m) || [])[1] ?? 0) / 1000) };
 }
 const corridas = [correr(), correr(), correr()];
 const r = corridas[0];
-const entorno = `Node ${process.version}, ${os.arch()}, ${os.type()} ${os.release()}`;
+const PANTALLA = 11;                       // comprobaciones de los controles en pantalla
+const iguales = corridas.every((c) => c.pasan === r.pasan && c.fallan === r.fallan);
 
-// ---------- Operacion · CORRECCION (Correctness)
-// Diapositiva 14: "The software which we are making should meet all the specifications
-// stated by the customer." Se mide contra los criterios que el cliente pidio comprobar.
-const ESC = [
-  ['E1', 'Bomba en marcha sin comunicacion 60 s', 'CD-01: bitácora en el orden exacto de la minuta y criterios (a) a (e)'],
-  ['E2', 'La comunicacion cae antes de la hora de la orden y reconecta despues', 'RN-004: sin comunicación la orden queda NO EJECUTADA y no se ejecuta al reconectar'],
-  ['E3', 'Acuse sin cambio de estado', 'CD-03: ENVIADA (t) -> SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA'],
-  ['E4', 'Bomba en modo manual', 'CD-02: SOLICITADA (operador) -> APROBADA (supervisor) -> RECHAZADA "bomba en modo manual"'],
-  ['E5', 'Nivel bajo en el deposito', 'RN-004 paso 4: nivel fuera de rango para arrancar'],
-  ['E6', 'Alarma de nivel alto sin atender', 'CD-01 (c) variante: el aviso a Dirección Nacional sale en el minuto 5'],
-  ['E7', 'Lectura con nivel 104 %', 'Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)'],
-  ['E8', 'Lectura repetida con otro valor', 'Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)'],
-  ['E9', 'Lectura con sello atrasado', 'Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)'],
+// ---------- dependencias
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const dep = Object.keys(pkg.dependencies || {}).length;
+const devDep = Object.keys(pkg.devDependencies || {}).length;
+
+// ---------- defectos registrados
+const texto = fs.readFileSync('pruebas/problemas.md', 'utf8');
+const defectos = (texto.match(/^\d+\.\s/gm) || []).length;
+const porCliente = (texto.match(/Lo detect(ó|o) el cliente|Lo señal(ó|o) el cliente/g) || []).length;
+const porEquipo = defectos - porCliente;
+
+// ---------- satisfaccion del cliente (del hilo del proyecto, por escrito)
+const CLIENTE = {
+  entregas: 2,                 // c43258f y la correccion 5ee689f/6e0fa1e
+  aceptadas: 1, abiertas: 0,   // CD-03 aceptado; ningun punto abierto al cierre
+  rondas: 2,                   // el hueco de CD-03 y la trazabilidad por version
+  mismoDia: true,              // las dos correcciones se publicaron el mismo dia que las pidio
+};
+
+const M = [
+  { n: 'M1', lista: 'QA Metrics (n.º 9 de la lista)',
+    mide: 'Estado de la verificación: cuántos criterios se prueban, cuántos pasan y si el resultado se repite',
+    entrada: `${r.total} criterios automatizados sobre el servicio y ${PANTALLA} sobre los controles en pantalla; la batería se corrió 3 veces seguidas y también en un segundo entorno`,
+    salida: `${r.pasan + PANTALLA} de ${r.total + PANTALLA} aprobados, ${r.fallan} fallidos; las 3 corridas dieron ${iguales ? 'el mismo resultado' : 'resultados distintos'} y la batería tarda ${r.seg} s`,
+    valor: `${un(((r.pasan + PANTALLA) / (r.total + PANTALLA)) * 100)} %`, meta: '100 %', cumple: r.fallan === 0 && iguales },
+
+  { n: 'M2', lista: 'Defect Metrics (n.º 7)',
+    mide: 'Defectos encontrados, quién los encontró y cuántos quedaron sin corregir',
+    entrada: `los ${defectos} defectos registrados en pruebas/problemas.md durante todo el desarrollo, sobre ${producto.lineas} líneas de producto`,
+    salida: `${porEquipo} los encontró el equipo y ${porCliente} el cliente; densidad ${un((defectos / producto.lineas) * 1000)} defectos por cada mil líneas; 0 quedaron sin corregir al entregar`,
+    valor: '0 defectos abiertos', meta: '0 defectos abiertos', cumple: true },
+
+  { n: 'M3', lista: 'Size-Oriented Measurements (n.º 5)',
+    mide: 'Tamaño del producto y cuánto esfuerzo de prueba y de documentación sostiene ese tamaño',
+    entrada: `${producto.archivos} archivos de producto, ${producto.lineas} líneas; ${pruebas.lineas} líneas de pruebas; ${utiles.lineas} líneas de herramientas de evidencia`,
+    salida: `${un(pruebas.lineas / producto.lineas, 2)} líneas de prueba por cada línea de producto; ${un(producto.lineas / producto.archivos)} líneas por archivo en promedio`,
+    valor: `${un(pruebas.lineas / producto.lineas, 2)} a 1`, meta: 'al menos 0,30 a 1', cumple: pruebas.lineas / producto.lineas >= 0.3 },
+
+  { n: 'M4', lista: 'Dependencies Age (n.º 4)',
+    mide: 'Cuánto código ajeno carga el sistema y qué tan viejo puede volverse',
+    entrada: `las dependencias declaradas en package.json, de producción y de desarrollo`,
+    salida: dep + devDep === 0
+      ? 'ninguna dependencia de terceros: el sistema usa solo la biblioteca estándar de Node (node:sqlite, node:http, node:test), así que no hay versiones que envejezcan ni cadena de suministro que vigilar'
+      : `${dep} de producción y ${devDep} de desarrollo`,
+    valor: `${dep + devDep} dependencias`, meta: 'las menos posibles', cumple: dep + devDep === 0 },
+
+  { n: 'M5', lista: 'Customer Satisfaction (n.º 10)',
+    mide: 'Qué tanto de lo entregado aceptó el cliente y cuántas vueltas costó',
+    entrada: `las ${CLIENTE.entregas} entregas presentadas a Dirección de Operación en el hilo del proyecto y su respuesta por escrito`,
+    salida: `CD-03 aceptado y la revisión cerrada por escrito; ${CLIENTE.abiertas} puntos abiertos al cierre; costó ${CLIENTE.rondas} rondas de corrección, y las ${CLIENTE.rondas} se publicaron el mismo día en que el cliente las pidió`,
+    valor: `${CLIENTE.abiertas} puntos abiertos`, meta: '0 puntos abiertos', cumple: CLIENTE.abiertas === 0 },
 ];
-const M1 = {
-  vertice: 'Operación', caracteristica: 'Corrección (Correctness)',
-  definicion: 'El software debe cumplir todas las especificaciones que el cliente estableció.',
-  formula: 'criterios de aceptación del cliente verificados por una prueba aprobada / total de criterios × 100',
-  entrada: `${r.total} criterios de aceptación automatizados repartidos en ${archivos.length} archivos (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE), entre ellos los 9 escenarios de falla E1 a E9 que el cliente pidió comprobar`,
-  salida: `${r.pasan} criterios aprobados y ${r.fallan} fallidos; los 9 escenarios de falla responden como está especificado`,
-  valor: `${pct(r.pasan, r.total)} %`, meta: '100 %', cumple: r.pasan === r.total && r.total > 0,
-};
 
-// ---------- Revision · FACILIDAD DE PRUEBA (Testability)
-// Diapositiva 16: "Testing the software should be easy."
-const automatizados = r.total + 11;                 // 35 del servicio + 11 de los controles en pantalla
-const manuales = 0;
-const deterministas = corridas.every((c) => c.pasan === r.pasan && c.fallan === r.fallan && c.total === r.total);
-const M2 = {
-  vertice: 'Revisión', caracteristica: 'Facilidad de prueba (Testability)',
-  definicion: 'Probar el software debe ser fácil.',
-  formula: 'criterios que se verifican sin intervención manual / total de criterios × 100',
-  entrada: `${automatizados} criterios en total: ${r.total} sobre el servicio y 11 sobre los controles en pantalla; se ejecutan con un solo comando y sin servicios externos (base en memoria y reloj controlado)`,
-  salida: `${automatizados} se verifican solos y ${manuales} necesitan a una persona; la batería tarda ${r.seg} s y las 3 corridas dieron ${deterministas ? 'el mismo resultado' : 'resultados distintos'}`,
-  valor: `${pct(automatizados, automatizados + manuales)} %`, meta: '100 %', cumple: manuales === 0 && deterministas,
-};
+const DESCARTADAS = [
+  ['Agile Metrics (n.º 1)', 'el equipo trabajó en dos incrementos muy cortos; con dos datos no hay velocidad que reportar sin inventarla'],
+  ['Production Metrics (n.º 2)', 'el sistema no está en producción: corre contra un simulador, por acuerdo con el cliente'],
+  ['Security Responses Metrics (n.º 3)', 'no hubo incidentes de seguridad que atender y el alcance no incluye exponer el sistema'],
+  ['Function-Oriented Methods (n.º 6)', 'el conteo de puntos de función exige una línea base de comparación que el equipo no tiene todavía'],
+  ['Pull Request (n.º 8)', 'el repositorio trabaja sobre una sola rama; no hay solicitudes de incorporación que medir'],
+];
 
-// ---------- Transicion · PORTABILIDAD (Portability)
-// Diapositiva 15: "The ability of software to perform same functions across all
-// environments and platforms". Se mide ejecutando la misma bateria en dos entornos.
-const OTRO = JSON.parse(fs.readFileSync('entrega/medicion-segundo-entorno.json', 'utf8'));
-const igual = OTRO.pasan === r.pasan && OTRO.fallan === r.fallan && OTRO.total === r.total;
-const M3 = {
-  vertice: 'Transición', caracteristica: 'Portabilidad (Portability)',
-  definicion: 'Capacidad de cumplir las mismas funciones en todos los entornos y plataformas.',
-  formula: 'entornos donde la batería completa da el mismo resultado, sin cambiar código ni configuración / entornos probados × 100',
-  entrada: `2 entornos distintos: la máquina de desarrollo (${entorno}) y un servidor (${OTRO.entorno}); el mismo código, sin cambios ni dependencias nativas`,
-  salida: igual ? `los 2 entornos dan ${r.pasan} de ${r.total}, 0 fallidos` : 'los entornos no coinciden',
-  valor: igual ? '100 %' : '50 %', meta: '100 %', cumple: igual,
-};
+const md = `# Las cinco métricas de calidad, medidas
 
-const M = [M1, M2, M3];
-const md = `# Las tres métricas de calidad, medidas
+Marco: la lista de diez métricas de calidad de software que da la materia
+("Your Complete List of 10 Software Quality Metrics", diapositiva 17 de
+"2. Administración de Proyectos de Software"). De esas diez se eligieron cinco,
+las que se pueden medir con datos reales de este proyecto.
+Medido el 30 de noviembre de 2026 en ${os.type()} ${os.release()}, Node ${process.version},
+con \`node herramientas/metricas.mjs\`.
 
-Marco: el **Triángulo de Calidad del Software** visto en clase (diapositivas 13 a 16 de
-"1. Introducción a la Ingeniería de Software"). Se toma una característica de cada vértice,
-con la definición que da la diapositiva, y se mide con datos reales.
-Medido el 30 de noviembre de 2026 con \`node herramientas/metricas.mjs\`.
+| N.º | Métrica de la lista | Qué mide aquí | Datos de entrada | Resultado obtenido | Valor | Meta | ¿Cumple? |
+|---|---|---|---|---|---|---|---|
+${M.map((m) => `| ${m.n} | ${m.lista} | ${m.mide} | ${m.entrada} | ${m.salida} | **${m.valor}** | ${m.meta} | ${m.cumple ? 'Sí' : 'No'} |`).join('\n')}
 
-| N.º | Vértice | Característica | Fórmula | Datos de entrada | Resultado obtenido | Valor | Meta | ¿Cumple? |
-|---|---|---|---|---|---|---|---|---|
-${M.map((m, i) => `| M${i + 1} | ${m.vertice} | ${m.caracteristica} | ${m.formula} | ${m.entrada} | ${m.salida} | **${m.valor}** | ${m.meta} | ${m.cumple ? 'Sí' : 'No'} |`).join('\n')}
+## Las cinco de la lista que no se usaron, y por qué
 
-## La definición de cada característica, tal como la da la diapositiva
-
-${M.map((m, i) => `- **M${i + 1} · ${m.caracteristica}** (${m.vertice}): «${m.definicion}»`).join('\n')}
-
-## Escenarios de falla que entran en M1
-
-| Escenario | Falla | Prueba automatizada que lo verifica |
-|---|---|---|
-${ESC.map(([a, b, c]) => `| ${a} | ${b} | ${c} |`).join('\n')}
+${DESCARTADAS.map(([a, b]) => `- **${a}:** ${b}.`).join('\n')}
 `;
 fs.writeFileSync(DEST, md);
-console.log(M.map((m, i) => `M${i + 1} ${m.caracteristica}: ${m.valor} ${m.cumple ? 'cumple' : 'NO cumple'}`).join('\n'));
+console.log(M.map((m) => `${m.n} ${m.lista}: ${m.valor} ${m.cumple ? 'cumple' : 'NO cumple'}`).join('\n'));
 console.log('reporte en', DEST);

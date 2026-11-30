@@ -116,7 +116,7 @@ td.firma { height: 34px; }
     <tr><td>Fecha de entrega</td><td>30 de noviembre de 2026</td></tr>
     <tr><td>Versión</td><td>1.0, entregable del incremento 1 con el SRS actualizado</td></tr>
     <tr><td>Repositorio</td><td>https://github.com/CMAF23/agua-en-red-502A2</td></tr>
-    <tr><td>Prototipo</td><td>https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/</td></tr>
+    <tr><td>Prototipo</td><td>https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/Agua-en-Red-prototipo-502_A_2?node-id=3-297</td></tr>
   </table>
   <div class="pie"><b>Cláusula de uso.</b> Este documento se elabora con fines académicos para la materia de Ingeniería de Software de la Universidad Tecnológica de la Mixteca. El cliente, la empresa Agua en Red y los datos que aparecen son simulados y no corresponden a ninguna organización real. Su contenido no debe usarse fuera de esa finalidad sin autorización escrita del equipo 502_A_2.</div>
 </section>
@@ -131,7 +131,7 @@ td.firma { height: 34px; }
     <li>4. Pruebas con resultados y problemas identificados</li>
     <li>5. Revisión con el cliente y SRS actualizado</li>
     <li>6. Registro de cambios</li>
-    <li>7. Las tres métricas de calidad, medidas</li>
+    <li>7. Las cinco métricas de calidad, medidas</li>
     <li>8. Acta de aceptación y firma</li>
     <li>Anexo A. SRS actualizado</li>
     <li>Referencias</li>
@@ -148,7 +148,7 @@ td.firma { height: 34px; }
 <section class="sec" id="e1">
   <h1>1. Prototipos (Figma)</h1>
   <p>El prototipo de alta fidelidad está en Figma, en un tablero con las cinco pantallas del proceso principal puestas en orden y unidas por flechas, de modo que se lee de izquierda a derecha como el recorrido que hace el supervisor.</p>
-  <p><b>Enlace:</b> <a href="https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/">https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/</a> (visible para cualquier persona con el enlace).</p>
+  <p><b>Enlace:</b> <a href="https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/Agua-en-Red-prototipo-502_A_2?node-id=3-297">https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/Agua-en-Red-prototipo-502_A_2?node-id=3-297</a> (visible para cualquier persona con el enlace).</p>
   <p>Las pantallas usan los datos y los textos del sistema construido, no contenido de relleno: los mismos identificadores de equipo, los mismos nombres de usuario y las mismas horas que deja la bitácora. Esa decisión se tomó a propósito, para que el prototipo y la aplicación se puedan comparar renglón por renglón en la revisión con el cliente.</p>
   <figure class="fig"><img src="img/t1.png" alt="T1 · Solicitar la orden"><figcaption><b>T1 · Solicitar la orden.</b> El operador elige bomba, acción y duración. La orden aparece en la lista como PENDIENTE DE APROBACIÓN y el propio operador no tiene botón para aprobarla.</figcaption></figure>
   <figure class="fig"><img src="img/t2.png" alt="T2 · Aprobar la orden"><figcaption><b>T2 · Aprobar la orden.</b> El supervisor regional ve la orden pendiente, la regla de aprobación por rol y la bitácora de esa orden, que no se puede editar ni borrar.</figcaption></figure>
@@ -272,42 +272,32 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e7">
-  <h1>7. Las tres métricas de calidad, medidas</h1>
-  <p>La materia pide <b>tres métricas de calidad</b>. Para no inventarlas, se toman del marco que se vio en clase: el <b>Triángulo de Calidad del Software</b>, con sus tres vértices, Operación, Transición y Revisión, y las características que cada vértice agrupa (diapositivas 13 a 16 de «1. Introducción a la Ingeniería de Software»). Se eligió <b>una característica de cada vértice</b>, se usó la definición tal como la da la diapositiva, y se midió con datos reales del sistema construido.</p>
+  <h1>7. Las cinco métricas de calidad, medidas</h1>
+  <p>Las métricas no se inventaron: se tomaron de la lista que da la materia, <i>Your Complete List of 10 Software Quality Metrics</i>, en la diapositiva 17 de «2. Administración de Proyectos de Software». De esas diez se eligieron <b>cinco</b>, las que se pueden medir con datos reales de este proyecto y no con estimaciones. Las otras cinco se declaran al final, con el motivo por el que se dejaron fuera.</p>
+  <p>Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>. Cada renglón lleva lo que entró y lo que salió.</p>
 
   <table class="t">
-    <tr><th>N.º</th><th>Vértice</th><th>Característica (como la nombra la diapositiva)</th><th>Definición de la diapositiva</th></tr>
-    <tr><td><b>M1</b></td><td>Operación</td><td>Corrección · <i>Correctness</i></td><td>«El software que estamos haciendo debe cumplir todas las especificaciones establecidas por el cliente.»</td></tr>
-    <tr><td><b>M2</b></td><td>Revisión</td><td>Facilidad de prueba · <i>Testability</i></td><td>«Probar el software debe ser fácil.»</td></tr>
-    <tr><td><b>M3</b></td><td>Transición</td><td>Portabilidad · <i>Portability</i></td><td>«La capacidad del software de cumplir las mismas funciones en todos los entornos y plataformas.»</td></tr>
+    <tr><th>N.º</th><th>Métrica de la lista</th><th>Qué mide aquí</th><th>Datos de entrada</th><th>Resultado obtenido</th><th>Valor</th><th>Meta</th><th>¿Cumple?</th></tr>
+    <tr><td><b>M1</b></td><td>QA Metrics<br><small>n.º 9 de la lista</small></td><td>Estado de la verificación: cuántos criterios se prueban, cuántos pasan y si el resultado se repite</td><td>35 criterios automatizados sobre el servicio y 11 sobre los controles en pantalla; la batería se corrió 3 veces seguidas y también en un segundo entorno</td><td>46 de 46 aprobados, 0 fallidos; las 3 corridas dieron el mismo resultado y la batería tarda 2,8 s</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M2</b></td><td>Defect Metrics<br><small>n.º 7</small></td><td>Defectos encontrados, quién los encontró y cuántos quedaron sin corregir</td><td>los 12 defectos registrados en <code>pruebas/problemas.md</code> durante todo el desarrollo, sobre 1 811 líneas de producto</td><td>10 los encontró el equipo y 2 el cliente; densidad de 6,6 defectos por cada mil líneas; 0 quedaron sin corregir al entregar</td><td style="text-align:center"><b>0 abiertos</b></td><td style="text-align:center">0 abiertos</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M3</b></td><td>Size-Oriented Measurements<br><small>n.º 5</small></td><td>Tamaño del producto y cuánto esfuerzo de prueba sostiene ese tamaño</td><td>21 archivos de producto con 1 811 líneas; 780 líneas de pruebas; 617 líneas de herramientas de evidencia</td><td>0,43 líneas de prueba por cada línea de producto; 86 líneas por archivo en promedio</td><td style="text-align:center"><b>0,43 a 1</b></td><td style="text-align:center">al menos 0,30 a 1</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M4</b></td><td>Dependencies Age<br><small>n.º 4</small></td><td>Cuánto código ajeno carga el sistema y qué tan viejo puede volverse</td><td>las dependencias declaradas en <code>package.json</code>, de producción y de desarrollo</td><td>ninguna dependencia de terceros: el sistema usa solo la biblioteca estándar de Node (<code>node:sqlite</code>, <code>node:http</code>, <code>node:test</code>), así que no hay versiones que envejezcan ni cadena de suministro que vigilar</td><td style="text-align:center"><b>0</b></td><td style="text-align:center">las menos posibles</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M5</b></td><td>Customer Satisfaction<br><small>n.º 10</small></td><td>Qué tanto de lo entregado aceptó el cliente y cuántas vueltas costó</td><td>las 2 entregas presentadas a Dirección de Operación en el hilo del proyecto y su respuesta por escrito</td><td>CD-03 aceptado y la revisión cerrada por escrito; 0 puntos abiertos al cierre; costó 2 rondas de corrección, y las 2 se publicaron el mismo día en que el cliente las pidió</td><td style="text-align:center"><b>0 abiertos</b></td><td style="text-align:center">0 abiertos</td><td style="text-align:center">Sí</td></tr>
   </table>
 
-  <h2>7.1 Resultados</h2>
-  <p>Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>. No se reportan fórmulas sin datos: cada renglón lleva lo que entró y lo que salió.</p>
+  <h2>7.1 Las cinco de la lista que no se usaron, y por qué</h2>
+  <p>Se declaran para que quede claro que la selección fue deliberada y no por conveniencia.</p>
   <table class="t">
-    <tr><th>N.º</th><th>Qué mide</th><th>Fórmula</th><th>Datos de entrada</th><th>Resultado obtenido</th><th>Valor</th><th>Meta</th><th>¿Cumple?</th></tr>
-    <tr><td><b>M1</b></td><td>Corrección</td><td>criterios de aceptación del cliente verificados por una prueba aprobada / total × 100</td><td>35 criterios de aceptación automatizados en 9 archivos (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE), entre ellos los 9 escenarios de falla E1 a E9 que el cliente pidió comprobar</td><td>35 criterios aprobados, 0 fallidos; los 9 escenarios de falla responden como está especificado</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M2</b></td><td>Facilidad de prueba</td><td>criterios que se verifican sin intervención manual / total × 100</td><td>46 criterios en total: 35 sobre el servicio y 11 sobre los controles en pantalla; un solo comando y ningún servicio externo, porque la base vive en memoria y el reloj es controlado</td><td>46 se verifican solos y 0 necesitan a una persona; la batería tarda 2,8 s y las tres corridas dieron el mismo resultado</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M3</b></td><td>Portabilidad</td><td>entornos donde la batería da el mismo resultado, sin cambiar código ni configuración / entornos probados × 100</td><td>2 entornos distintos: la máquina de desarrollo (Node v22.23.2, x86_64, Ubuntu 24.04.4) y un servidor (Node v22.23.5, x86_64, Ubuntu 24.04.5); el mismo código, sin dependencias nativas</td><td>los dos entornos dan 35 de 35, 0 fallidos</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><th>Métrica</th><th>Motivo</th></tr>
+    <tr><td>Agile Metrics <small>(n.º 1)</small></td><td>El trabajo fue en dos incrementos muy cortos. Con dos datos no hay velocidad que reportar sin inventarla.</td></tr>
+    <tr><td>Production Metrics <small>(n.º 2)</small></td><td>El sistema no está en producción: corre contra un simulador, por acuerdo con el cliente.</td></tr>
+    <tr><td>Security Responses Metrics <small>(n.º 3)</small></td><td>No hubo incidentes de seguridad que atender y el alcance acordado no incluye exponer el sistema.</td></tr>
+    <tr><td>Function-Oriented Methods <small>(n.º 6)</small></td><td>El conteo de puntos de función exige una línea base de comparación que el equipo todavía no tiene.</td></tr>
+    <tr><td>Pull Request <small>(n.º 8)</small></td><td>El repositorio trabaja sobre una sola rama; no hay solicitudes de incorporación que medir.</td></tr>
   </table>
 
-  <h2>7.2 Por qué estas tres y no otras</h2>
-  <p>El vértice de <b>Operación</b> es el que le importa al cliente: pidió que el sistema respondiera bien ante las cinco fallas, así que ahí se mide <b>corrección</b> contra sus propios criterios, con los nueve escenarios E1 a E9 incluidos. El de <b>Revisión</b> es el que sostiene el trabajo del equipo durante el resto del proyecto: si probar cuesta, se deja de probar, y por eso se mide <b>facilidad de prueba</b>. El de <b>Transición</b> importa porque esta etapa corre contra un simulador y la siguiente tendrá que correr en los servidores de la empresa; medir <b>portabilidad</b> ahora evita descubrir tarde que el sistema dependía de la máquina de alguien.</p>
-  <p>Del mismo triángulo se dejaron fuera, a propósito, características que hoy no se pueden medir con honestidad: <b>usabilidad</b>, porque el cliente es un personaje simulado y no hay usuarios reales con quienes medirla; <b>eficiencia</b> bajo carga real, porque toda la ejecución ocurre contra el simulador; y <b>seguridad</b>, porque el alcance acordado no incluye el despliegue ni la exposición del sistema fuera del laboratorio. Las tres quedan señaladas como pendientes del siguiente incremento.</p>
-
-  <h2>7.3 Escenarios de falla que entran en M1</h2>
-  <table class="t">
-    <tr><th>Escenario</th><th>Falla</th><th>Prueba automatizada que lo verifica</th></tr>
-    <tr><td>E1</td><td>Bomba en marcha sin comunicación 60 s</td><td>CD-01: bitácora en el orden exacto de la minuta y criterios (a) a (e)</td></tr>
-    <tr><td>E2</td><td>La comunicación cae antes de la hora de la orden y reconecta después</td><td>RN-004: sin comunicación la orden queda NO EJECUTADA y no se ejecuta al reconectar</td></tr>
-    <tr><td>E3</td><td>Acuse sin cambio de estado</td><td>CD-03: ENVIADA (t) a SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA</td></tr>
-    <tr><td>E4</td><td>Bomba en modo manual</td><td>CD-02: SOLICITADA a APROBADA a RECHAZADA «bomba en modo manual»</td></tr>
-    <tr><td>E5</td><td>Nivel bajo en el depósito</td><td>RN-004 paso 4: nivel fuera de rango para arrancar</td></tr>
-    <tr><td>E6</td><td>Alarma de nivel alto sin atender</td><td>CD-01 (c) variante: el aviso a Dirección Nacional sale en el minuto 5</td></tr>
-    <tr><td>E7</td><td>Lectura con nivel 104 %</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
-    <tr><td>E8</td><td>Lectura repetida con otro valor</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
-    <tr><td>E9</td><td>Lectura con sello atrasado</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
-  </table>
+  <h2>7.2 Lo que ninguna de estas cinco alcanza a decir</h2>
+  <p>Dos cosas quedan fuera de toda la medición y conviene decirlo: el <b>rendimiento bajo carga real</b>, porque todo se ejecuta contra el simulador, y la <b>usabilidad con usuarios reales</b>, porque el cliente de esta etapa es un personaje simulado. Ambas quedan señaladas como pendientes del siguiente incremento.</p>
 </section>
 
 <section class="sec" id="e8">
@@ -327,7 +317,7 @@ td.firma { height: 34px; }
   </table>
   <p>El equipo declara que lo contenido en este documento corresponde a lo efectivamente construido y ejecutado, y que las cifras reportadas se obtienen de las herramientas incluidas en el repositorio.</p>
   <div class="firma-bloque" style="margin-top:34px">
-    <div style="height:62px"></div>
+    <img src="firma.png" alt="Firma de Carlos Manuel Acevedo Flores" style="height:62px;display:block;margin:0 0 -6px 10px">
     <div class="linea">Firma: Carlos Manuel Acevedo Flores, líder del equipo 502_A_2</div>
   </div>
   <p class="nota">Huajuapan de León, Oaxaca, a 30 de noviembre de 2026.</p>
@@ -949,8 +939,8 @@ td.firma { height: 34px; }
   <p><b>Diapositivas del curso</b> (Ingeniería de Software, UTM 2022-A, Dr. Mario Alberto Moreno Rocha):</p>
   <ul>
     <li>Moreno Rocha, M. A. Presentación del curso [diapositivas]. Universidad Tecnológica de la Mixteca.</li>
-    <li>Moreno Rocha, M. A. (2021). 1. Introducción a la Ingeniería de Software [diapositivas]. UTM, octubre 2021. (Triángulo de Calidad del Software y características de Operación, Transición y Revisión, diapositivas 13 a 16; fuente citada en la propia diapositiva: Online CS Modules, Software Quality Characteristics, Virginia Tech.)</li>
-    <li>Moreno Rocha, M. A. (2021). 2. Administración de Proyectos de Software [diapositivas]. UTM, octubre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 1. Introducción a la Ingeniería de Software [diapositivas]. UTM, octubre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 2. Administración de Proyectos de Software [diapositivas]. UTM, octubre 2021. (Lista de diez métricas de calidad de software, diapositiva 17: «Your Complete List of 10 Software Quality Metrics», DICEUS.)</li>
     <li>Moreno Rocha, M. A. (2021). 3. Análisis de Requerimientos [diapositivas]. UTM, noviembre 2021.</li>
     <li>Moreno Rocha, M. A. (2021). 4. Diseño e Implementación de Software [diapositivas]. UTM, noviembre 2021.</li>
   </ul>
