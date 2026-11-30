@@ -133,7 +133,7 @@ td.firma { height: 34px; }
     <li>6. Revisión con el cliente y SRS actualizado</li>
     <li>7. Registro de cambios</li>
     <li>8. Las cinco métricas de calidad, medidas</li>
-    <li>9. Acta de aceptación y firma</li>
+    <li>9. Acta de entrega y aceptación</li>
     <li>Anexo A. SRS actualizado</li>
     <li>Referencias</li>
   </ol>
@@ -338,7 +338,7 @@ td.firma { height: 34px; }
     <tr><td>Production Metrics <small>(n.º 2)</small></td><td>El sistema no está en producción: corre contra un simulador, por acuerdo con el cliente.</td></tr>
     <tr><td>Security Responses Metrics <small>(n.º 3)</small></td><td>No hubo incidentes de seguridad que atender y el alcance acordado no incluye exponer el sistema.</td></tr>
     <tr><td>Function-Oriented Methods <small>(n.º 6)</small></td><td>El conteo de puntos de función exige una línea base de comparación que el equipo todavía no tiene.</td></tr>
-    <tr><td>Pull Request <small>(n.º 8)</small></td><td>El repositorio trabaja sobre una sola rama; no hay solicitudes de incorporación que medir.</td></tr>
+    <tr><td>Pull Request <small>(n.º 8)</small></td><td>El trabajo se integró por rama y solicitud de incorporación a partir de esta entrega. Con una sola solicitud todavía no hay serie de la cual sacar un tiempo de revisión o un tamaño promedio; se medirá en el siguiente incremento.</td></tr>
   </table>
 
   <h2>8.2 Lo que ninguna de estas cinco alcanza a decir</h2>
@@ -346,7 +346,32 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e8">
-  <h1>9. Acta de aceptación y firma</h1>
+  <h1>9. Acta de entrega y aceptación</h1>
+
+  <h2>9.1 Acta de entrega al cliente</h2>
+  <div style="border:1px solid #cfdbe2;border-radius:6px;padding:14px 16px;margin:10px 0 16px">
+    <p style="margin-top:0">Huajuapan de León, Oaxaca, a 30 de noviembre de 2026.</p>
+    <p><b>Ing. Patricia Ríos</b><br>Dirección de Operación · Agua en Red<br>Presente.</p>
+    <p><b>Estimado cliente, por medio de la presente se le envían los puntos del 1 al 4</b> que componen el incremento 1 del sistema Agua en Red, correspondientes al periodo del 2 al 30 de noviembre de 2026, para su revisión y aceptación:</p>
+    <ol class="lista">
+      <li><b>Prototipos de alta fidelidad</b> del proceso principal, con las cinco tareas que recorre el supervisor, de la solicitud de la orden al cierre del seguimiento (sección 1 de este documento y archivo de Figma).</li>
+      <li><b>Aplicación parcial funcionando</b>, con ese proceso principal completo y ejecutable, y el diseño de arquitectura y de alto nivel sobre el que está construida (secciones 2 y 3).</li>
+      <li><b>Pruebas con sus resultados y los problemas encontrados</b>: 35 de 35 criterios aprobados sobre el servicio, 11 de 11 comprobaciones de los controles en pantalla, y los 12 defectos registrados con la forma en que se corrigieron (sección 5).</li>
+      <li><b>SRS actualizado y registro de cambios</b>, con las decisiones que usted acordó, PEN-007 y PEN-008, y la resolución escrita sobre CD-03 (secciones 6, 7 y Anexo A).</li>
+    </ol>
+    <p><b>Se solicita su aceptación de estos cuatro puntos y de la línea base del SRS actualizado</b> que los sustenta. De no haber observaciones, el equipo tomará por aceptado el incremento y continuará con el siguiente, conservando como pendientes declarados los que se listan en el apartado 9.3.</p>
+    <p>Quedamos atentos a sus observaciones por el canal del proyecto. Agradecemos el tiempo y el detalle con el que ha revisado cada entrega.</p>
+    <p>Atentamente,</p>
+    <div class="firma-bloque" style="margin-top:22px;width:60%">
+      <img src="firma.png" alt="Firma de Carlos Manuel Acevedo Flores" style="height:54px;display:block;margin:0 0 -6px 10px">
+      <div class="linea">Carlos Manuel Acevedo Flores · Líder del equipo 502_A_2</div>
+    </div>
+  </div>
+
+  <h2>9.2 Respuesta del cliente a esta entrega</h2>
+  <p>Dirección de Operación ya respondió por escrito durante el periodo que cubre esta acta. El 29 de noviembre de 2026 aceptó CD-03 y cerró la verificación de PEN-008; el 30 de noviembre dio por cerrada la revisión, incluida la interfaz del supervisor, y autorizó registrarla como concluida en la minuta y en el SRS. Las dos resoluciones están transcritas en la sección 6.3 y respaldadas con las capturas del canal del proyecto. Lo que queda abierto es la aceptación formal de los cuatro puntos de esta acta y de la línea base del SRS.</p>
+
+  <h2>9.3 Registro de la entrega</h2>
   <table class="t">
     <tr><th>Elemento</th><th>Referencia</th></tr>
     <tr><td>Incremento entregado</td><td>Incremento 1: proceso principal de órdenes, de la solicitud al cierre del seguimiento</td></tr>
@@ -392,8 +417,8 @@ td.firma { height: 34px; }
   <h3>Aprobación de la línea base</h3>
   <table>
     <tr><th style="width:24%">Responsable</th><th style="width:18%">Papel</th><th style="width:16%">Versión y fecha</th><th>Resultado o evidencia</th></tr>
-    <tr><td>Patricia Ríos</td><td>Cliente (simulado)</td><td class="firma"><span class="pend">PENDIENTE</span></td><td><span class="pend">PENDIENTE DE CONFIRMAR</span></td></tr>
-    <tr><td>Dr. Mario Alberto Moreno Rocha</td><td>Docente</td><td class="firma"><span class="pend">PENDIENTE</span></td><td><span class="pend">PENDIENTE DE CONFIRMAR</span> (incluye la aprobación del alcance de simulación)</td></tr>
+    <tr><td>Patricia Ríos</td><td>Cliente (simulado)</td><td class="firma">29 y 30 nov 2026</td><td><b>Aceptó por escrito</b> el contenido actualizado: CD-03 como caso aceptado, PEN-007 y PEN-008 como decisiones acordadas, y la revisión cerrada. Transcrito en la sección 6.3. <b>Queda por confirmar</b> la aceptación formal de la línea base completa, solicitada en el acta de la sección 9.1.</td></tr>
+    <tr><td>Dr. Mario Alberto Moreno Rocha</td><td>Docente</td><td class="firma"><span class="pend">PENDIENTE</span></td><td><span class="pend">PENDIENTE DE CONFIRMAR</span> (incluye la aprobación del alcance de simulación). Se solicita formalmente en la sección 9.1.</td></tr>
     <tr><td>Carlos Manuel Acevedo Flores</td><td>Equipo</td><td class="firma"></td><td>Compromisos y pendientes: ver sección 6.</td></tr>
   </table>
 
