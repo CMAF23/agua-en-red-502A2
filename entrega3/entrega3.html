@@ -126,13 +126,14 @@ td.firma { height: 34px; }
   <ol>
     <li>0. Declaración del uso de IA</li>
     <li>1. Prototipos (Figma)</li>
-    <li>2. Aplicación parcial: el proceso principal en cinco tareas</li>
-    <li>3. Código e historial de versiones (GitHub)</li>
-    <li>4. Pruebas con resultados y problemas identificados</li>
-    <li>5. Revisión con el cliente y SRS actualizado</li>
-    <li>6. Registro de cambios</li>
-    <li>7. Las cinco métricas de calidad, medidas</li>
-    <li>8. Acta de aceptación y firma</li>
+    <li>2. Diseño de arquitectura y diseño de alto nivel</li>
+    <li>3. Aplicación parcial: el proceso principal en cinco tareas</li>
+    <li>4. Código e historial de versiones (GitHub)</li>
+    <li>5. Pruebas con resultados y problemas identificados</li>
+    <li>6. Revisión con el cliente y SRS actualizado</li>
+    <li>7. Registro de cambios</li>
+    <li>8. Las cinco métricas de calidad, medidas</li>
+    <li>9. Acta de aceptación y firma</li>
     <li>Anexo A. SRS actualizado</li>
     <li>Referencias</li>
   </ol>
@@ -157,8 +158,47 @@ td.firma { height: 34px; }
   <figure class="fig"><img src="img/t5.png" alt="T5 · Cerrar el seguimiento"><figcaption><b>T5 · Cerrar el seguimiento.</b> Si el resultado sigue siendo desconocido, el supervisor escribe el motivo y cierra el seguimiento. La orden conserva Sin confirmación.</figcaption></figure>
 </section>
 
+<section class="sec" id="e1b">
+  <h1>2. Diseño de arquitectura y diseño de alto nivel</h1>
+  <p>Antes de construir se hizo el diseño en los dos niveles que pide el tema 4 de la materia. El <b>diseño de arquitectura</b> es la visión más abstracta: ve el software como un conjunto de componentes que interactúan. El <b>diseño de alto nivel</b> detalla esa arquitectura en <b>subsistemas y módulos</b>, y muestra cómo se relacionan entre ellos, es decir, cómo se va a implementar por módulos. Los dos diagramas de esta sección se mantienen en el repositorio, en <code>docs/arquitectura.md</code>, y se generan con el mismo archivo del que salió el código.</p>
+
+  <h2>2.1 Diseño de arquitectura</h2>
+  <p>El sistema se ve como cuatro componentes que se comunican entre sí. No hay equipos reales: el simulador ocupa su lugar y habla con la aplicación con los mensajes INT-001 (lectura), INT-002 (orden) e INT-003 (confirmación) que define el SRS. Esa frontera es deliberada: el día que haya equipos de campo, se sustituye el simulador y lo demás no cambia.</p>
+  <figure class="fig"><img src="img/arquitectura.png" alt="Diseño de arquitectura"><figcaption><b>Diseño de arquitectura.</b> Navegador, servidor HTTP, núcleo de la aplicación, simulador de campo y base de datos, con los mensajes que cruzan entre ellos.</figcaption></figure>
+  <table class="t">
+    <tr><th>Decisión de arquitectura</th><th>Motivo</th></tr>
+    <tr><td>Un solo proceso Node.js sin dependencias externas</td><td>La máquina del equipo tiene poca memoria y la demostración debe arrancar con un comando. <code>node:http</code>, <code>node:sqlite</code> y <code>node:test</code> vienen con Node 22.</td></tr>
+    <tr><td>SQLite, en memoria por omisión y en archivo con <code>DB_ARCHIVO</code></td><td>Guarda alarmas, órdenes, límites y bitácora con reglas de integridad: la bitácora tiene disparadores que impiden editarla o borrarla (RF-022).</td></tr>
+    <tr><td>Server-Sent Events para los avisos en vivo</td><td>El navegador solo necesita saber que algo cambió. Es más simple que WebSocket y funciona con <code>node:http</code>.</td></tr>
+    <tr><td>Simulador dentro del mismo proceso, conectado por mensajes</td><td>Permite provocar fallas en la demostración y en las pruebas sin red, y los mensajes ya tienen la forma de INT-001 a INT-003 para cambiarlo luego por equipos reales.</td></tr>
+    <tr><td>Autorización en el servidor</td><td>El selector de usuario manda el encabezado <code>x-usuario</code>, pero cada acción vuelve a validar rol, región y «nadie aprueba lo suyo» en el servidor.</td></tr>
+    <tr><td>Tiempos por variables de entorno</td><td>Los 10 s, 30 s, 2 min, 5 min y 20 s de la minuta son los valores por omisión; las pruebas y la demostración rápida los acortan sin tocar el código.</td></tr>
+  </table>
+
+  <h2>2.2 Diseño de alto nivel: subsistemas y módulos</h2>
+  <p>La arquitectura se abre en cuatro subsistemas: la <b>interfaz</b> en <code>public/</code>, la <b>capa de entrada</b> (<code>servidor.js</code>), los <b>servicios</b> que coordinan el trabajo y el <b>dominio</b> con las reglas puras. El flujo de dependencias va en un solo sentido, de la interfaz hacia el dominio: el dominio no sabe que existe un servidor ni una base de datos, y por eso se puede probar sin levantar nada.</p>
+  <figure class="fig"><img src="img/altonivel.png" alt="Diseño de alto nivel"><figcaption><b>Diseño de alto nivel.</b> Los módulos de cada subsistema y las relaciones entre ellos.</figcaption></figure>
+
+  <h2>2.3 Qué hace cada módulo y qué requisitos cubre</h2>
+  <table class="t">
+    <tr><th>Módulo</th><th>Responsabilidad</th><th>Requisitos que cubre</th></tr>
+    <tr><td><code>dominio/</code></td><td>Entidades con sus reglas puras, sin acceso a datos: quién ve qué, quién aprueba, cuándo se escala, qué nivel provoca alarma.</td><td>PER-001 a PER-011, RN-001, RN-002, RN-A2, RN-A4, RN-A6, RN-011</td></tr>
+    <tr><td><code>servicios/Catalogo</code></td><td>Lee de SQLite y entrega objetos del dominio.</td><td>DAT-001 a DAT-006</td></tr>
+    <tr><td><code>servicios/Bitacora</code></td><td>Registra cada evento con fecha y hora, actor, equipo y evento, y permite consultarlo con filtros. <code>Avisos</code> guarda los avisos internos.</td><td>RF-022, DAT-007, PEN-004</td></tr>
+    <tr><td><code>servicios/ReceptorLecturas</code></td><td>Valida INT-001, actualiza la última lectura válida y detecta la pérdida y el regreso de la comunicación.</td><td>RF-003, RF-019, RF-020, RN-007, RN-011</td></tr>
+    <tr><td><code>servicios/GestorAlarmas</code></td><td>Abre la alarma, la marca «sin verificar», la reconoce y la cierra guardando copia de la lectura de cierre.</td><td>RF-004 a RF-008, RN-A5, RN-A7, PEN-005</td></tr>
+    <tr><td><code>servicios/Escalador</code></td><td>Escalamiento al supervisor a los 2 min sin reconocer o 5 min sin resolver, y aviso a Dirección Nacional tras escalar.</td><td>RN-002, RN-A6</td></tr>
+    <tr><td><code>servicios/GestorOrdenes</code></td><td>Solicitud, aprobación por rol, verificación al llegar la hora, envío, confirmación, Sin confirmación, <b>comprobación previa con el simulador</b>, reintento condicionado, cierre de seguimiento y cancelación.</td><td>RF-010 a RF-018, RF-021, RN-A1 a RN-A4, PEN-007, PEN-008, CD-03</td></tr>
+    <tr><td><code>servicios/GestorLimites</code></td><td>Propuesta del supervisor y aprobación de Dirección Nacional.</td><td>RF-009, PEN-006, RN-A7</td></tr>
+    <tr><td><code>Sistema</code></td><td>Fachada: une los servicios, ejecuta el ciclo de vigilancia cada segundo y depura lecturas.</td><td>DAT-003, DAT-005</td></tr>
+    <tr><td><code>Simulador</code></td><td>Genera lecturas sin números aleatorios, contesta órdenes y permite provocar fallas.</td><td>RF-026, RF-027</td></tr>
+    <tr><td><code>servidor.js</code></td><td>API JSON, avisos por SSE y archivos de la interfaz.</td><td>INT-004</td></tr>
+  </table>
+  <p>El diseño detallado, con el diagrama de clases, los estados de la alarma y de la orden, la secuencia del caso CD-01 y el modelo de datos, está completo en <code>docs/arquitectura.md</code> dentro del repositorio.</p>
+</section>
+
 <section class="sec" id="e2">
-  <h1>2. Aplicación parcial: el proceso principal en cinco tareas</h1>
+  <h1>3. Aplicación parcial: el proceso principal en cinco tareas</h1>
   <p>El proceso principal elegido es el que el cliente puso en el centro de la revisión: <b>ordenar el arranque de una bomba y resolver qué pasa cuando la confirmación no llega</b>. Está completo de punta a punta, en cinco tareas.</p>
   <table class="t">
     <tr><th>Tarea</th><th>Nombre</th><th>Quién la hace</th><th>Qué hace el sistema</th><th>Regla</th></tr>
@@ -173,7 +213,7 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e3">
-  <h1>3. Código e historial de versiones (GitHub)</h1>
+  <h1>4. Código e historial de versiones (GitHub)</h1>
   <p><b>Repositorio:</b> <a href="https://github.com/CMAF23/agua-en-red-502A2">https://github.com/CMAF23/agua-en-red-502A2</a></p>
   <p>El historial tiene 17 versiones. No es un volcado final: cada una corresponde a un paso del desarrollo, y los cuatro últimos son la corrección que pidió el cliente y su cierre.</p>
   <table class="t">
@@ -200,8 +240,8 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e4">
-  <h1>4. Pruebas con resultados y problemas identificados</h1>
-  <h2>4.1 Batería automatizada sobre el servicio</h2>
+  <h1>5. Pruebas con resultados y problemas identificados</h1>
+  <h2>5.1 Batería automatizada sobre el servicio</h2>
   <p>Se ejecuta con <code>npm test</code>. Resultado del 30 de noviembre de 2026: <b>35 de 35 aprobadas, 0 fallidas</b>. La batería se corrió tres veces seguidas con el mismo resultado.</p>
   <table class="t">
     <tr><th>Archivo</th><th>Pruebas</th><th>Qué verifica</th><th>Resultado</th></tr>
@@ -215,10 +255,10 @@ td.firma { height: 34px; }
     <tr><td><code>http.test.js</code></td><td style="text-align:center">1</td><td>La misma regla por HTTP, con permisos del servidor y aviso en vivo por SSE</td><td style="text-align:center">1 de 1</td></tr>
     <tr><td><code>reglas.test.js</code></td><td style="text-align:center">8</td><td>Acceso por rol, lecturas inválidas, repetidas y atrasadas, y estado desconocido</td><td style="text-align:center">8 de 8</td></tr>
   </table>
-  <h2>4.2 Verificación de los controles en pantalla</h2>
+  <h2>5.2 Verificación de los controles en pantalla</h2>
   <p>El cliente hizo una distinción que resultó correcta: las 35 pruebas corren sobre el servicio, no sobre la pantalla. Por eso se construyó una verificación aparte, con un navegador real, que abre el panel como supervisor regional y acciona cada control <b>con un clic en la pantalla</b>, no por la API, afirmando después lo que queda visible. Resultado: <b>11 de 11 comprobaciones aprobadas</b>. Se reproduce con <code>node herramientas/verificacion-pantalla-cd03.mjs</code>, que levanta su propio servidor con base en memoria para que el resultado sea el mismo cada vez.</p>
   <figure class="fig"><img src="img/pantalla-2-caso-a-dos-horas.png" alt="Dos horas distintas en pantalla"><figcaption><b>Evidencia de la verificación en pantalla.</b> Tras pulsar «Comprobar con el simulador», el panel muestra que la orden sí se ejecutó, con la hora de ejecución y la hora en que se supo por separado, y la fila deja de ofrecer el reintento.</figcaption></figure>
-  <h2>4.3 Problemas identificados durante el desarrollo</h2>
+  <h2>5.3 Problemas identificados durante el desarrollo</h2>
   <p>Se registran tal como ocurrieron, incluidos los que señaló el cliente.</p>
   <ol class="lista">
     <li>Reorganización a mitad del trabajo. La primera versión tenía toda la lógica en una clase <code>Sistema</code>. Para seguir el diseño orientado a objetos se separó en <code>dominio/</code> y <code>servicios/</code>. Al moverlo, el simulador seguía llamando <code>sistema.todos(...)</code>, que ya no existía, y la prueba de humo falló. Se cambió a <code>sistema.base.todos(...)</code>.</li>
@@ -237,19 +277,19 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e5">
-  <h1>5. Revisión con el cliente y SRS actualizado</h1>
+  <h1>6. Revisión con el cliente y SRS actualizado</h1>
   <p>La revisión del incremento se hizo por escrito, en el canal del proyecto, a petición del propio cliente, que prefirió no hacer demostración en vivo y revisar sobre evidencia.</p>
-  <h2>5.1 Cómo transcurrió</h2>
+  <h2>6.1 Cómo transcurrió</h2>
   <ol class="lista">
     <li>El cliente revisó la versión <code>c43258f</code> con 27 pruebas aprobadas y señaló un hueco en CD-03: el supervisor podía reintentar una orden sin comprobar antes qué había pasado con la original.</li>
     <li>El equipo reconoció el hueco, lo corrigió y publicó <code>5ee689f</code> con 35 pruebas aprobadas, los registros de bitácora de los cuatro escenarios y la documentación actualizada.</li>
     <li>El cliente aceptó CD-03 por escrito y dio por cerrada la verificación de PEN-008, sobre esa versión.</li>
     <li>Al preparar las capturas, el equipo detectó que la comprobación existía en el servicio pero no en la pantalla del supervisor. Se agregó la interfaz en <code>6e0fa1e</code> y se reportó al cliente como un añadido propio, no pedido.</li>
-    <li>El cliente confirmó el cierre y pidió que la entrega distinguiera las dos versiones, asociara a cada una su evidencia de pruebas e indicara por separado cómo se comprobaron los controles en pantalla. Eso es lo que recoge <code>c5b4511</code> y la sección 4.2 de este documento.</li>
+    <li>El cliente confirmó el cierre y pidió que la entrega distinguiera las dos versiones, asociara a cada una su evidencia de pruebas e indicara por separado cómo se comprobaron los controles en pantalla. Eso es lo que recoge <code>c5b4511</code> y la sección 5.2 de este documento.</li>
   </ol>
-  <h2>5.2 Qué cambió en el SRS</h2>
-  <p>El SRS actualizado va completo en el Anexo A. Lo que cambió respecto de la línea base está en la sección 6. En resumen: <b>PEN-007 y PEN-008 dejaron de ser supuestos del equipo y quedaron como decisiones acordadas con Dirección de Operación</b>, la regla RN-A4 incorporó la comprobación previa al reintento con sus tres caminos, y la bitácora pasó a distinguir la hora de ejecución de la hora de confirmación.</p>
-  <h2>5.3 Cierre de la revisión</h2>
+  <h2>6.2 Qué cambió en el SRS</h2>
+  <p>El SRS actualizado va completo en el Anexo A. Lo que cambió respecto de la línea base está en la sección 7. En resumen: <b>PEN-007 y PEN-008 dejaron de ser supuestos del equipo y quedaron como decisiones acordadas con Dirección de Operación</b>, la regla RN-A4 incorporó la comprobación previa al reintento con sus tres caminos, y la bitácora pasó a distinguir la hora de ejecución de la hora de confirmación.</p>
+  <h2>6.3 Cierre de la revisión</h2>
   <p>El 30 de noviembre de 2026, Dirección de Operación dio por cerrada la revisión de CD-03, incluida la interfaz del supervisor, y autorizó al equipo a darla por concluida en la minuta y en el SRS.</p>
   <blockquote class="cita">«Doy por cerrada la revisión de CD-03, incluida la interfaz del supervisor, para el piloto simulado de Agua en Red. El informe distingue correctamente la evidencia de cada versión. 5ee689f corresponde al servicio que acepté en mi resolución de las 21:24. 6e0fa1e incorpora los controles del supervisor y documenta 11 de 11 comprobaciones en navegador, por separado de las 35 pruebas del servicio que reportan como aprobadas en cada versión. La verificación en pantalla cubre lo que pedí [...]. La documentación de cierre en c5b4511 deja trazable mi decisión. Pueden dar por concluida esta revisión en la minuta y el SRS, con CD-03 aceptado y PEN-007 y PEN-008 como decisiones acordadas.»<br><span class="quien">Patricia Ríos, Dirección de Operación · Agua en Red, 30 de noviembre de 2026</span></blockquote>
   <p>Con esa resolución, CD-03 queda <b>aceptado y cerrado</b>, y PEN-007 y PEN-008 quedan asentados como decisiones acordadas con el cliente. No queda ningún punto abierto de esta revisión.</p>
@@ -258,7 +298,7 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e6">
-  <h1>6. Registro de cambios</h1>
+  <h1>7. Registro de cambios</h1>
   <table class="t">
     <tr><th>Fecha</th><th>Elemento</th><th>Antes</th><th>Después</th></tr>
     <tr><td>29 nov 2026</td><td><b>PEN-007</b></td><td>Supuesto del equipo</td><td>Decisión acordada con Dirección de Operación: la orden de Dirección Nacional la aprueba otra persona de Dirección Nacional.</td></tr>
@@ -272,7 +312,7 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e7">
-  <h1>7. Las cinco métricas de calidad, medidas</h1>
+  <h1>8. Las cinco métricas de calidad, medidas</h1>
   <p>Las métricas no se inventaron: se tomaron de la lista que da la materia, <i>Your Complete List of 10 Software Quality Metrics</i>, en la diapositiva 17 de «2. Administración de Proyectos de Software». De esas diez se eligieron <b>cinco</b>, las que se pueden medir con datos reales de este proyecto y no con estimaciones. Las otras cinco se declaran al final, con el motivo por el que se dejaron fuera.</p>
   <p>Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>. Cada renglón lleva lo que entró y lo que salió.</p>
 
@@ -285,7 +325,7 @@ td.firma { height: 34px; }
     <tr><td><b>M5</b></td><td>Customer Satisfaction<br><small>n.º 10</small></td><td>Qué tanto de lo entregado aceptó el cliente y cuántas vueltas costó</td><td>las 2 entregas presentadas a Dirección de Operación en el hilo del proyecto y su respuesta por escrito</td><td>CD-03 aceptado y la revisión cerrada por escrito; 0 puntos abiertos al cierre; costó 2 rondas de corrección, y las 2 se publicaron el mismo día en que el cliente las pidió</td><td style="text-align:center"><b>0 abiertos</b></td><td style="text-align:center">0 abiertos</td><td style="text-align:center">Sí</td></tr>
   </table>
 
-  <h2>7.1 Las cinco de la lista que no se usaron, y por qué</h2>
+  <h2>8.1 Las cinco de la lista que no se usaron, y por qué</h2>
   <p>Se declaran para que quede claro que la selección fue deliberada y no por conveniencia.</p>
   <table class="t">
     <tr><th>Métrica</th><th>Motivo</th></tr>
@@ -296,12 +336,12 @@ td.firma { height: 34px; }
     <tr><td>Pull Request <small>(n.º 8)</small></td><td>El repositorio trabaja sobre una sola rama; no hay solicitudes de incorporación que medir.</td></tr>
   </table>
 
-  <h2>7.2 Lo que ninguna de estas cinco alcanza a decir</h2>
+  <h2>8.2 Lo que ninguna de estas cinco alcanza a decir</h2>
   <p>Dos cosas quedan fuera de toda la medición y conviene decirlo: el <b>rendimiento bajo carga real</b>, porque todo se ejecuta contra el simulador, y la <b>usabilidad con usuarios reales</b>, porque el cliente de esta etapa es un personaje simulado. Ambas quedan señaladas como pendientes del siguiente incremento.</p>
 </section>
 
 <section class="sec" id="e8">
-  <h1>8. Acta de aceptación y firma</h1>
+  <h1>9. Acta de aceptación y firma</h1>
   <table class="t">
     <tr><th>Elemento</th><th>Referencia</th></tr>
     <tr><td>Incremento entregado</td><td>Incremento 1: proceso principal de órdenes, de la solicitud al cierre del seguimiento</td></tr>
@@ -935,7 +975,7 @@ td.firma { height: 34px; }
 <!-- 3 -->
 
 <section class="sec" id="s7">
-  <h1>7. Referencias</h1>
+  <h1>Referencias</h1>
   <p><b>Diapositivas del curso</b> (Ingeniería de Software, UTM 2022-A, Dr. Mario Alberto Moreno Rocha):</p>
   <ul>
     <li>Moreno Rocha, M. A. Presentación del curso [diapositivas]. Universidad Tecnológica de la Mixteca.</li>
