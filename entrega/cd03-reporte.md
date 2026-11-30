@@ -12,7 +12,7 @@ dónde están los registros de bitácora.
 
 | | |
 |---|---|
-| Commit | `<pendiente de publicar>` |
+| Commit | `5ee689f` |
 | Pruebas ejecutadas sobre esa versión | **35 de 35 pasan**, 0 fallan |
 | Cómo reproducirlo | `npm test` dentro de `app/` |
 
