@@ -2,7 +2,7 @@
 
 **Equipo 502_A_2** · Ingeniería de Software · Universidad Tecnológica de la Mixteca
 
-Integrantes: Carlos Manuel Acevedo Flores (líder), Samantha Noyola Contreras, David Jonathan Vázquez.
+Integrantes: Carlos Manuel Acevedo Flores (líder), Samantha Noyola Contreras, Jonathan David Mendoza Vázquez.
 
 Etapa 1 (simulación) del sistema para supervisar depósitos y bombas de instalaciones de abastecimiento de agua: alarmas con responsable, escalamiento y cierre verificado; órdenes a bombas con aprobación y resultado explicado; límites propuestos y aprobados; bitácora consultable. El alcance es el que aceptó la cliente en la minuta del 26 nov 2026: 3 instalaciones simuladas, cada una con 2 depósitos y 2 bombas, lecturas cada 10 s y fallas que se pueden provocar durante la demostración.
 
