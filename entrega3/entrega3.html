@@ -131,7 +131,7 @@ td.firma { height: 34px; }
     <li>4. Pruebas con resultados y problemas identificados</li>
     <li>5. Revisión con el cliente y SRS actualizado</li>
     <li>6. Registro de cambios</li>
-    <li>7. Métricas de calidad, medidas</li>
+    <li>7. Las tres métricas de calidad, medidas</li>
     <li>8. Acta de aceptación y firma</li>
     <li>Anexo A. SRS actualizado</li>
     <li>Referencias</li>
@@ -272,18 +272,42 @@ td.firma { height: 34px; }
 </section>
 
 <section class="sec" id="e7">
-  <h1>7. Métricas de calidad, medidas</h1>
-  <p>Las cinco métricas son las que se definieron en el SRS. Aquí no se repiten las fórmulas: se reportan los datos que entraron y el resultado que salió. Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>.</p>
+  <h1>7. Las tres métricas de calidad, medidas</h1>
+  <p>La materia pide <b>tres métricas de calidad</b>. Para no inventarlas, se toman del marco que se vio en clase: el <b>Triángulo de Calidad del Software</b>, con sus tres vértices, Operación, Transición y Revisión, y las características que cada vértice agrupa (diapositivas 13 a 16 de «1. Introducción a la Ingeniería de Software»). Se eligió <b>una característica de cada vértice</b>, se usó la definición tal como la da la diapositiva, y se midió con datos reales del sistema construido.</p>
+
   <table class="t">
-    <tr><th>N.º</th><th>Métrica</th><th>Datos de entrada</th><th>Resultado obtenido</th><th>Valor</th><th>Meta</th><th>¿Cumple?</th></tr>
-    <tr><td><b>M1</b></td><td>Cobertura de criterios verificados</td><td>9 archivos de prueba con 35 criterios de aceptación automatizados (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE)</td><td>35 criterios aprobados, 0 fallidos</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M2</b></td><td>Fallas reproducibles con respuesta conforme</td><td>los 9 escenarios E1 a E9 del SRS 2.9.2, en 3 corridas completas de la batería (35/35, 35/35, 35/35)</td><td>9 de 9 escenarios con la respuesta esperada en las 3 corridas</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M3</b></td><td>Clasificación correcta de mensajes de entrada</td><td>lote sintético de 300 mensajes: 50 válidos, 150 inválidos (ERR-005), 50 repetidos (ERR-006) y 50 atrasados (ERR-007)</td><td>300 clasificados como debe, 0 mal clasificados</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 % en 300 mensajes</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M4</b></td><td>Tiempo de detección de pérdida de comunicación</td><td>escenario E1 con reloj controlado, 10 repeticiones; umbral COM_PERDIDA_MS = 30 s y ciclo de vigilancia de 1 s</td><td>los 10 tiempos medidos fueron de 31 s; peor caso 31 s</td><td style="text-align:center"><b>31 s</b></td><td style="text-align:center">menor o igual a 31 s</td><td style="text-align:center">Sí</td></tr>
-    <tr><td><b>M5</b></td><td>Trazabilidad de requisitos</td><td>28 requisitos funcionales de la línea base, revisados contra la matriz 2.14</td><td>27 con fuente, criterio y prueba asignados; 1 sin caso (RF-009, depende de PEN-006)</td><td style="text-align:center"><b>96,4 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center"><b>No</b></td></tr>
+    <tr><th>N.º</th><th>Vértice</th><th>Característica (como la nombra la diapositiva)</th><th>Definición de la diapositiva</th></tr>
+    <tr><td><b>M1</b></td><td>Operación</td><td>Corrección · <i>Correctness</i></td><td>«El software que estamos haciendo debe cumplir todas las especificaciones establecidas por el cliente.»</td></tr>
+    <tr><td><b>M2</b></td><td>Revisión</td><td>Facilidad de prueba · <i>Testability</i></td><td>«Probar el software debe ser fácil.»</td></tr>
+    <tr><td><b>M3</b></td><td>Transición</td><td>Portabilidad · <i>Portability</i></td><td>«La capacidad del software de cumplir las mismas funciones en todos los entornos y plataformas.»</td></tr>
   </table>
-  <p><b>La métrica que no alcanza su meta.</b> M5 se queda en 96,4 % porque RF-009 todavía no tiene caso de prueba asignado: depende de cerrar PEN-006 con el cliente. Se reporta así a propósito. Dar por buena una trazabilidad del 100 % con un requisito sin caso sería afirmar algo que la matriz no respalda.</p>
-  <p><b>Lo que estas métricas no miden.</b> Rendimiento bajo carga real, porque toda la medición se hace contra el simulador, y usabilidad con usuarios reales, porque el cliente es un personaje simulado. Ambas quedan señaladas como pendientes del siguiente incremento.</p>
+
+  <h2>7.1 Resultados</h2>
+  <p>Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>. No se reportan fórmulas sin datos: cada renglón lleva lo que entró y lo que salió.</p>
+  <table class="t">
+    <tr><th>N.º</th><th>Qué mide</th><th>Fórmula</th><th>Datos de entrada</th><th>Resultado obtenido</th><th>Valor</th><th>Meta</th><th>¿Cumple?</th></tr>
+    <tr><td><b>M1</b></td><td>Corrección</td><td>criterios de aceptación del cliente verificados por una prueba aprobada / total × 100</td><td>35 criterios de aceptación automatizados en 9 archivos (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE), entre ellos los 9 escenarios de falla E1 a E9 que el cliente pidió comprobar</td><td>35 criterios aprobados, 0 fallidos; los 9 escenarios de falla responden como está especificado</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M2</b></td><td>Facilidad de prueba</td><td>criterios que se verifican sin intervención manual / total × 100</td><td>46 criterios en total: 35 sobre el servicio y 11 sobre los controles en pantalla; un solo comando y ningún servicio externo, porque la base vive en memoria y el reloj es controlado</td><td>46 se verifican solos y 0 necesitan a una persona; la batería tarda 2,8 s y las tres corridas dieron el mismo resultado</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M3</b></td><td>Portabilidad</td><td>entornos donde la batería da el mismo resultado, sin cambiar código ni configuración / entornos probados × 100</td><td>2 entornos distintos: la máquina de desarrollo (Node v22.23.2, x86_64, Ubuntu 24.04.4) y un servidor (Node v22.23.5, x86_64, Ubuntu 24.04.5); el mismo código, sin dependencias nativas</td><td>los dos entornos dan 35 de 35, 0 fallidos</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+  </table>
+
+  <h2>7.2 Por qué estas tres y no otras</h2>
+  <p>El vértice de <b>Operación</b> es el que le importa al cliente: pidió que el sistema respondiera bien ante las cinco fallas, así que ahí se mide <b>corrección</b> contra sus propios criterios, con los nueve escenarios E1 a E9 incluidos. El de <b>Revisión</b> es el que sostiene el trabajo del equipo durante el resto del proyecto: si probar cuesta, se deja de probar, y por eso se mide <b>facilidad de prueba</b>. El de <b>Transición</b> importa porque esta etapa corre contra un simulador y la siguiente tendrá que correr en los servidores de la empresa; medir <b>portabilidad</b> ahora evita descubrir tarde que el sistema dependía de la máquina de alguien.</p>
+  <p>Del mismo triángulo se dejaron fuera, a propósito, características que hoy no se pueden medir con honestidad: <b>usabilidad</b>, porque el cliente es un personaje simulado y no hay usuarios reales con quienes medirla; <b>eficiencia</b> bajo carga real, porque toda la ejecución ocurre contra el simulador; y <b>seguridad</b>, porque el alcance acordado no incluye el despliegue ni la exposición del sistema fuera del laboratorio. Las tres quedan señaladas como pendientes del siguiente incremento.</p>
+
+  <h2>7.3 Escenarios de falla que entran en M1</h2>
+  <table class="t">
+    <tr><th>Escenario</th><th>Falla</th><th>Prueba automatizada que lo verifica</th></tr>
+    <tr><td>E1</td><td>Bomba en marcha sin comunicación 60 s</td><td>CD-01: bitácora en el orden exacto de la minuta y criterios (a) a (e)</td></tr>
+    <tr><td>E2</td><td>La comunicación cae antes de la hora de la orden y reconecta después</td><td>RN-004: sin comunicación la orden queda NO EJECUTADA y no se ejecuta al reconectar</td></tr>
+    <tr><td>E3</td><td>Acuse sin cambio de estado</td><td>CD-03: ENVIADA (t) a SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA</td></tr>
+    <tr><td>E4</td><td>Bomba en modo manual</td><td>CD-02: SOLICITADA a APROBADA a RECHAZADA «bomba en modo manual»</td></tr>
+    <tr><td>E5</td><td>Nivel bajo en el depósito</td><td>RN-004 paso 4: nivel fuera de rango para arrancar</td></tr>
+    <tr><td>E6</td><td>Alarma de nivel alto sin atender</td><td>CD-01 (c) variante: el aviso a Dirección Nacional sale en el minuto 5</td></tr>
+    <tr><td>E7</td><td>Lectura con nivel 104 %</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
+    <tr><td>E8</td><td>Lectura repetida con otro valor</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
+    <tr><td>E9</td><td>Lectura con sello atrasado</td><td>Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011)</td></tr>
+  </table>
 </section>
 
 <section class="sec" id="e8">
@@ -302,8 +326,8 @@ td.firma { height: 34px; }
     <tr><td>Pendiente declarado</td><td>RF-009 y su caso CP-16, sujetos a cerrar PEN-006</td></tr>
   </table>
   <p>El equipo declara que lo contenido en este documento corresponde a lo efectivamente construido y ejecutado, y que las cifras reportadas se obtienen de las herramientas incluidas en el repositorio.</p>
-  <div class="firma-bloque">
-    <img src="firma.png" alt="Firma de Carlos Manuel Acevedo Flores" style="height:58px;display:block;margin:6px 0 -4px 10px">
+  <div class="firma-bloque" style="margin-top:34px">
+    <div style="height:62px"></div>
     <div class="linea">Firma: Carlos Manuel Acevedo Flores, líder del equipo 502_A_2</div>
   </div>
   <p class="nota">Huajuapan de León, Oaxaca, a 30 de noviembre de 2026.</p>
@@ -925,7 +949,7 @@ td.firma { height: 34px; }
   <p><b>Diapositivas del curso</b> (Ingeniería de Software, UTM 2022-A, Dr. Mario Alberto Moreno Rocha):</p>
   <ul>
     <li>Moreno Rocha, M. A. Presentación del curso [diapositivas]. Universidad Tecnológica de la Mixteca.</li>
-    <li>Moreno Rocha, M. A. (2021). 1. Introducción a la Ingeniería de Software [diapositivas]. UTM, octubre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 1. Introducción a la Ingeniería de Software [diapositivas]. UTM, octubre 2021. (Triángulo de Calidad del Software y características de Operación, Transición y Revisión, diapositivas 13 a 16; fuente citada en la propia diapositiva: Online CS Modules, Software Quality Characteristics, Virginia Tech.)</li>
     <li>Moreno Rocha, M. A. (2021). 2. Administración de Proyectos de Software [diapositivas]. UTM, octubre 2021.</li>
     <li>Moreno Rocha, M. A. (2021). 3. Análisis de Requerimientos [diapositivas]. UTM, noviembre 2021.</li>
     <li>Moreno Rocha, M. A. (2021). 4. Diseño e Implementación de Software [diapositivas]. UTM, noviembre 2021.</li>

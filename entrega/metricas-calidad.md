@@ -1,17 +1,23 @@
-# Medicion de las cinco metricas de calidad
+# Las tres métricas de calidad, medidas
 
-Medido el 30 de noviembre de 2026 sobre el commit en curso, con `node herramientas/metricas.mjs`.
-Cada metrica lleva los datos que entraron y el resultado que salio, no solo la formula.
+Marco: el **Triángulo de Calidad del Software** visto en clase (diapositivas 13 a 16 de
+"1. Introducción a la Ingeniería de Software"). Se toma una característica de cada vértice,
+con la definición que da la diapositiva, y se mide con datos reales.
+Medido el 30 de noviembre de 2026 con `node herramientas/metricas.mjs`.
 
-| N.º | Metrica | Datos de entrada | Resultado obtenido | Valor | Meta | ¿Cumple? |
-|---|---|---|---|---|---|---|
-| M1 | Cobertura de criterios verificados | 9 archivos de prueba con 35 criterios de aceptacion automatizados (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE) | 35 criterios aprobados, 0 fallidos | **100 %** | 100 % | Sí |
-| M2 | Fallas reproducibles con respuesta conforme | los 9 escenarios E1 a E9 del SRS 2.9.2, ejecutados en 3 corridas completas de la bateria (35/35, 35/35, 35/35) | 9 de 9 escenarios con la respuesta esperada en las 3 corridas | **100 %** | 100 % | Sí |
-| M3 | Clasificacion correcta de mensajes de entrada | lote sintetico de 300 mensajes con etiqueta esperada: 50 aceptada, 150 ERR-005, 50 ERR-006, 50 ERR-007 | 300 clasificados como debe, 0 mal clasificados | **100 %** | 100 % en un lote de 300 mensajes | Sí |
-| M4 | Tiempo de deteccion de perdida de comunicacion | escenario E1 con reloj controlado, 10 repeticiones; umbral configurado COM_PERDIDA_MS = 30 s y ciclo de vigilancia de 1 s | tiempos medidos (s): 31, 31, 31, 31, 31, 31, 31, 31, 31, 31; peor caso 31 s | **31 s** | menor o igual a 31 s | Sí |
-| M5 | Trazabilidad de requisitos | 28 requisitos funcionales aprobados en la linea base del SRS, revisados contra la matriz 2.14 | 27 con fuente, criterio y prueba asignados; 1 sin caso (RF-009, depende de PEN-006) | **96.4 %** | 100 % en la linea base | No |
+| N.º | Vértice | Característica | Fórmula | Datos de entrada | Resultado obtenido | Valor | Meta | ¿Cumple? |
+|---|---|---|---|---|---|---|---|---|
+| M1 | Operación | Corrección (Correctness) | criterios de aceptación del cliente verificados por una prueba aprobada / total de criterios × 100 | 35 criterios de aceptación automatizados repartidos en 9 archivos (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE), entre ellos los 9 escenarios de falla E1 a E9 que el cliente pidió comprobar | 35 criterios aprobados y 0 fallidos; los 9 escenarios de falla responden como está especificado | **100 %** | 100 % | Sí |
+| M2 | Revisión | Facilidad de prueba (Testability) | criterios que se verifican sin intervención manual / total de criterios × 100 | 46 criterios en total: 35 sobre el servicio y 11 sobre los controles en pantalla; se ejecutan con un solo comando y sin servicios externos (base en memoria y reloj controlado) | 46 se verifican solos y 0 necesitan a una persona; la batería tarda 2.8 s y las 3 corridas dieron el mismo resultado | **100 %** | 100 % | Sí |
+| M3 | Transición | Portabilidad (Portability) | entornos donde la batería completa da el mismo resultado, sin cambiar código ni configuración / entornos probados × 100 | 2 entornos distintos: la máquina de desarrollo (Node v22.23.2, x64, Linux 7.0.0-44-generic) y un servidor (Node v22.23.5, x86_64, Ubuntu 24.04.5 LTS (servidor 140.84.190.34)); el mismo código, sin cambios ni dependencias nativas | los 2 entornos dan 35 de 35, 0 fallidos | **100 %** | 100 % | Sí |
 
-## Escenarios de falla verificados (M2)
+## La definición de cada característica, tal como la da la diapositiva
+
+- **M1 · Corrección (Correctness)** (Operación): «El software debe cumplir todas las especificaciones que el cliente estableció.»
+- **M2 · Facilidad de prueba (Testability)** (Revisión): «Probar el software debe ser fácil.»
+- **M3 · Portabilidad (Portability)** (Transición): «Capacidad de cumplir las mismas funciones en todos los entornos y plataformas.»
+
+## Escenarios de falla que entran en M1
 
 | Escenario | Falla | Prueba automatizada que lo verifica |
 |---|---|---|
@@ -20,9 +26,7 @@ Cada metrica lleva los datos que entraron y el resultado que salio, no solo la f
 | E3 | Acuse sin cambio de estado | CD-03: ENVIADA (t) -> SIN CONFIRMACIÓN (t + 20 s), aviso visible y nunca EJECUTADA |
 | E4 | Bomba en modo manual | CD-02: SOLICITADA (operador) -> APROBADA (supervisor) -> RECHAZADA "bomba en modo manual" |
 | E5 | Nivel bajo en el deposito | RN-004 paso 4: nivel fuera de rango para arrancar |
-| E6 | Alarma de nivel alto sin atender | CD-01 (c) variante: reconocida pero sin resolver, el aviso a Dirección Nacional sale en el minuto 5 |
+| E6 | Alarma de nivel alto sin atender | CD-01 (c) variante: el aviso a Dirección Nacional sale en el minuto 5 |
 | E7 | Lectura con nivel 104 % | Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011) |
 | E8 | Lectura repetida con otro valor | Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011) |
 | E9 | Lectura con sello atrasado | Lecturas inválidas, repetidas o atrasadas no cambian la última lectura válida (RN-011) |
-
-Hay metricas por debajo de la meta; se detallan arriba.

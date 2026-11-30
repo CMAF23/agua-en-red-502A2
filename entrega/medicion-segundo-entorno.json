@@ -1,0 +1,8 @@
+{
+  "entorno": "Node v22.23.5, x86_64, Ubuntu 24.04.5 LTS (servidor 140.84.190.34)",
+  "total": 35,
+  "pasan": 35,
+  "fallan": 0,
+  "medido_en": "2026-11-30",
+  "como": "se copio el mismo codigo sin cambios, se instalaron solo las dependencias de produccion y se ejecuto npm test"
+}
