@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{Agua en Red · CD-03}\rhead{Equipo 502\_A\_2}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\definecolor{gris}{gray}{0.35}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,backgroundcolor=\color{gray!6}}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../evidencias/cd03/}}
+
+\begin{document}
+
+\thispagestyle{empty}
+\vspace*{2.2cm}
+\begin{flushleft}
+{\large\bfseries UNIVERSIDAD TECNOLÓGICA DE LA MIXTECA\par}
+\vspace{2mm}
+{\normalsize Ingeniería de Software · Equipo 502\_A\_2\par}
+\vspace{1.4cm}
+{\fontsize{27}{31}\selectfont\bfseries Agua en Red\par}
+\vspace{3mm}
+{\fontsize{19}{23}\selectfont\bfseries CD-03 · Comprobación previa al reintento\par}
+\vspace{8mm}
+\rule{\textwidth}{0.8pt}
+\vspace{6mm}
+
+{\large\bfseries REPORTE DE CORRECCIÓN\par}
+\vspace{10mm}
+
+\begin{tabular}{@{}ll@{}}
+\textbf{Para} & Patricia Ríos, Dirección de Operación · Agua en Red\\[2mm]
+\textbf{De} & Equipo 502\_A\_2\\[2mm]
+\textbf{Fecha} & 29 de noviembre de 2026\\[2mm]
+\textbf{Commit} & \texttt{5ee689f} (reporte en \texttt{b69f7d0})\\[2mm]
+\textbf{Pruebas} & 35 de 35 pasan, 0 fallan\\[2mm]
+\textbf{Repositorio} & \texttt{github.com/CMAF23/agua-en-red-502A2}\\[2mm]
+\textbf{Estado} & \textbf{ACEPTADO por el cliente el 29/11/2026}\\
+\end{tabular}
+
+\vspace{2.2cm}
+{\bfseries INTEGRANTES\par}
+\vspace{2mm}
+Carlos Manuel Acevedo Flores\\
+Vanessa Jhoaly Loyola Martínez\\
+Leslie Maza Martínez\\
+Samantha Noyola Contreras\\
+Jonatan David Vásquez Mendoza\\
+Leonardo Emanuel Lorenzano Sánchez
+\end{flushleft}
+
+\vfill
+\begin{flushright}
+\begin{minipage}{7.5cm}\centering
+\rule{7cm}{0.5pt}\\[2mm]
+Firma del responsable
+\end{minipage}
+\end{flushright}
+\vspace*{1cm}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Resumen}
+
+Buenas tardes, Patricia. Publicamos la corrección de CD-03 con lo que nos pidió.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Commit de esta versión & \texttt{5ee689f} \\
+Pruebas sobre esa versión & \textbf{35 de 35 pasan}, 0 fallan \\
+Cómo reproducirlo & \texttt{npm test} dentro de \texttt{app/} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Las 27 pruebas de \texttt{c43258f} que mencionó correspondían al avance anterior. Esta versión trae
+35: las anteriores más ocho nuevas de CD-03.
+
+Tenía razón en el señalamiento: el supervisor podía reintentar sin comprobar antes qué había pasado
+con la orden original. \textbf{Ya no se puede.} Sin comprobación previa no hay reintento, y el
+sistema lo rechaza indicando ese motivo. La comprobación consulta al simulador y queda registrada en
+la bitácora con \textbf{la orden, la hora, el usuario y el resultado}, y de ese resultado dependen
+los tres caminos que se describen abajo.
+
+\section{Lo que ve el supervisor antes de comprobar}
+
+Mientras la orden está \textsc{sin confirmación} y nadie ha comprobado, la única acción disponible
+es \emph{Comprobar con el simulador}. El botón de reintentar no se ofrece.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-1-sin-comprobar.png}
+\caption{Orden sin confirmación, antes de comprobar: no aparece la opción de reintentar.}
+\end{figure}
+
+\section{Caso 1 · La orden original sí se ejecutó}
+
+El reintento queda \textbf{bloqueado}. La orden pasa a \textsc{ejecutada} con la \textbf{hora real}
+en que la bomba ejecutó, y la hora en que llegó la confirmación se guarda \textbf{por separado}. El
+aviso de los 20 segundos se conserva en la bitácora, intacto.
+
+En el ejemplo de abajo la bomba ejecutó a las \textbf{10:47:52 p.m.} y se supo a las
+\textbf{10:47:59 p.m.}: son dos momentos distintos y los dos quedan registrados.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-2-caso-a-si-se-ejecuto.png}
+\caption{Caso 1: la orden queda EJECUTADA con su hora real y, aparte, la hora en que llegó la confirmación.}
+\end{figure}
+
+Cuando la bomba \textbf{no sabe} a qué hora ejecutó, la orden queda igualmente \textsc{ejecutada} y
+la bitácora deja constancia de que \emph{la hora exacta se desconoce}, tal como lo pidió.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Prueba} & \textbf{Resultado} \\
+\midrule
+\texttt{CASO A: la orden SÍ se ejecutó; reintento bloqueado y dos horas distintas} & pasa \\
+\texttt{CASO A sin hora: se deja constancia de que la hora exacta se desconoce} & pasa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Caso 2 · La orden original no se ejecutó}
+
+El reintento se habilita \textbf{una sola vez}, y únicamente después de que el simulador confirme el
+resultado \textbf{y} se compruebe que la bomba admite órdenes remotas. Si la bomba está en modo
+manual, el reintento \textbf{no} se habilita y la bitácora deja el motivo.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-3-caso-b-no-se-ejecuto.png}
+\caption{Caso 2: comprobado que no se ejecutó, se ofrece el reintento, uno solo.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Prueba} & \textbf{Resultado} \\
+\midrule
+\texttt{CASO B: la orden NO se ejecutó; se habilita un reintento, uno solo} & pasa \\
+\texttt{CASO B: si la bomba no admite órdenes remotas, el reintento NO se habilita} & pasa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Caso 3 · El resultado sigue siendo desconocido}
+
+El supervisor puede cerrar el seguimiento \textbf{con un motivo}, que es obligatorio. La orden
+conserva el resultado \textsc{sin confirmación} y el reintento queda bloqueado.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-4-caso-c-desconocido.png}
+\caption{Caso 3: el simulador no puede determinar el resultado; se ofrece cerrar el seguimiento.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-5-caso-c-seguimiento-cerrado.png}
+\caption{Caso 3: seguimiento cerrado con su motivo. La orden conserva Sin confirmación.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Prueba} & \textbf{Resultado} \\
+\midrule
+\texttt{CASO C: resultado desconocido; el supervisor cierra el seguimiento con un motivo} & pasa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Pruebas de respaldo de los tres casos}
+
+\begin{center}
+\begin{longtable}{@{}p{8.6cm}p{4.6cm}l@{}}
+\toprule
+\textbf{Prueba} & \textbf{Qué asegura} & \textbf{Resultado} \\
+\midrule
+\endhead
+\texttt{sin comprobar NO se puede reintentar} & la comprobación previa es obligatoria & pasa \\
+\texttt{la comprobación queda en bitácora con orden, hora, usuario y resultado} & el registro trae los cuatro datos que pidió & pasa \\
+\texttt{solo el supervisor regional comprueba y cierra} & nadie más puede hacerlo & pasa \\
+\texttt{ENVIADA (t) -> SIN CONFIRMACIÓN (t + 20 s)} & el comportamiento de los 20 s no se rompió & pasa \\
+\texttt{PEN-008: reintenta una sola vez o cancela} & actualizada al acuerdo nuevo & pasa \\
+\texttt{contraste: sin la falla, la orden queda EJECUTADA} & el caso normal sigue funcionando & pasa \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+En ninguno de los tres casos la orden queda \textsc{ejecutada} por un reintento a ciegas.
+
+\section{Registros de bitácora}
+
+La bitácora conserva cada paso, incluida la comprobación previa con su orden, hora, usuario y
+resultado. Sigue sin poder editarse ni borrarse: la base de datos lo impide y hay pruebas que lo
+verifican.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cd03-6-bitacora.png}
+\caption{Bitácora del sistema con los eventos de los casos anteriores.}
+\end{figure}
+
+Los registros completos de los cuatro escenarios, renglón por renglón, van en el archivo
+\texttt{entrega/}\allowbreak\texttt{cd03-evidencia-}\allowbreak\texttt{bitacora.md}. Se regeneran con
+\texttt{node\ herramientas/}\allowbreak\texttt{evidencia-cd03.mjs} y, como el reloj del entorno de prueba arranca
+en una hora fija, el resultado es idéntico cada vez que se corre.
+
+\section{Documentación}
+
+Actualizamos el registro de cambios, el documento de casos de uso y el de arquitectura.
+\textbf{PEN-007 y PEN-008 aparecen ahora como decisiones acordadas con Dirección de Operación}, no
+como supuestos del equipo, y se agregó la tabla de los tres caminos de CD-03 con su evidencia.
+
+\section{Trazabilidad}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Elemento} & \textbf{Referencia} \\
+\midrule
+Caso de prueba & CD-03 · Comprobación previa al reintento \\
+Commit de implementación & \texttt{5ee689f} (versión de la resolución del cliente) \\
+Commit del informe & \texttt{b69f7d0} \\
+Commit de la interfaz & \texttt{6e0fa1e} (controles en pantalla y capturas) \\
+Repositorio & \url{https://github.com/CMAF23/agua-en-red-502A2} \\
+Pruebas sobre \texttt{5ee689f} & 35 de 35 aprobadas (\texttt{npm test}) \\
+Pruebas sobre \texttt{6e0fa1e} & 35 de 35 aprobadas (\texttt{npm test}) \\
+Controles en pantalla & 11 de 11 comprobadas en el navegador \\
+Ficha por versión & \texttt{entrega/cd03-fichas-version.md} \\
+Verificación en pantalla & \texttt{entrega/cd03-verificacion-pantalla.md} \\
+Evidencia de bitácora & \texttt{entrega/cd03-evidencia-bitacora.md} \\
+Capturas de la interfaz & \texttt{evidencias/cd03/} \\
+Capturas de la verificación & \texttt{evidencias/cd03-pantalla/} \\
+Decisiones acordadas & PEN-007, PEN-008 \\
+Estado del caso & \textbf{Aceptado} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Resolución del cliente}
+
+El 29 de noviembre de 2026, Dirección de Operación resolvió por escrito en el canal del proyecto:
+
+\begin{quote}
+\emph{«Acepto CD-03 y doy por cerrada la verificación de PEN-008 para el piloto simulado de Agua en
+Red, con base en los resultados y registros que reportan para el commit 5ee689f. El informe de
+referencia queda en b69f7d0. [\ldots] Dejen PEN-007 y PEN-008 como decisiones acordadas y CD-03 como
+caso aceptado. Con eso queda cerrada mi revisión de este punto por escrito.»}
+
+\hfill --- Patricia Ríos, Dirección de Operación · Agua en Red
+\end{quote}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../aceptacion/patricia-acepta-cd03.png}
+\caption{Aceptación por escrito del cliente, 29 de noviembre de 2026.}
+\end{figure}
+
+Conforme a lo solicitado, esta resolución queda registrada en la minuta y en el SRS, CD-03 queda
+como caso aceptado, y PEN-007 y PEN-008 como decisiones acordadas con el cliente.
+
+\section{Las dos versiones que se entregan}
+
+A petición de Dirección de Operación, la entrega separa dos versiones, cada una con su evidencia:
+
+\begin{center}\small
+\begin{tabular}{@{}llp{8.1cm}@{}}
+\toprule
+\textbf{Versión} & \textbf{Qué es} & \textbf{Papel en el cierre de CD-03}\\
+\midrule
+\texttt{5ee689f} & Implementación en el servicio & Es la versión sobre la que Dirección de Operación emitió su resolución del 29 nov, 21:24.\\
+\addlinespace
+\texttt{6e0fa1e} & Interfaz del supervisor y sus capturas & Versión posterior. Expone en pantalla lo que \texttt{5ee689f} ya hacía en el servicio.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Evidencia de pruebas de cada versión}
+
+Las 35 pruebas automatizadas se ejecutaron sobre cada commit por separado, el 29 de noviembre de
+2026, y en ambos casos pasan 35 de 35 sin fallos. Son el mismo conjunto en las dos versiones:
+\texttt{6e0fa1e} no agregó pruebas automatizadas, porque cambió la interfaz y no la lógica. Por eso
+los controles de la pantalla se comprobaron aparte, con el navegador, y se reportan en la sección
+siguiente.
+
+\begin{center}\small
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+\textbf{Versión} & \textbf{Evidencia} & \textbf{Resultado}\\
+\midrule
+\texttt{5ee689f} & \texttt{npm test} sobre el servicio & 35 de 35 pasan, 0 fallan\\
+\texttt{5ee689f} & \texttt{entrega/cd03-evidencia-bitacora.md} & registros de los cuatro escenarios\\
+\addlinespace
+\texttt{6e0fa1e} & \texttt{npm test} sobre el servicio & 35 de 35 pasan, 0 fallan\\
+\texttt{6e0fa1e} & \texttt{entrega/cd03-verificacion-pantalla.md} & 11 de 11 comprobaciones en pantalla\\
+\texttt{6e0fa1e} & \texttt{evidencias/cd03-pantalla/} & 6 capturas de esa verificación\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Ficha de \texttt{6e0fa1e}: dónde se ve cada control en pantalla}
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.6cm}p{7.4cm}p{3.4cm}@{}}
+\toprule
+\textbf{Lo pedido} & \textbf{Dónde se ve en la pantalla del supervisor} & \textbf{Evidencia}\\
+\midrule
+Consultar el resultado de la orden original antes de reintentar &
+Botón \textbf{«Comprobar con el simulador»} en la fila de la orden. Mientras no se pulsa, la fila no
+ofrece «Reintentar» y el detalle avisa que hay que comprobar primero. Tras pulsarlo, el detalle
+muestra «Comprobación con el simulador: ejecutada / no ejecutada / desconocido», con quién la pidió
+y a qué hora. (\texttt{public/app.js:150}, \texttt{159--160}) &
+Figuras 1 y 2 de esta sección; comprobaciones P-01, P-02, P-03, P-06\\
+\addlinespace
+Cerrar el seguimiento con motivo si el resultado sigue desconocido &
+Botón \textbf{«Cerrar seguimiento»}, que pide el motivo antes de enviarlo. El motivo queda visible en
+el detalle como «Seguimiento cerrado: \ldots» y la orden conserva «Sin confirmación», sin botón de
+reintento. (\texttt{public/app.js:151}, \texttt{160}, \texttt{259--265}) &
+Figuras 3 y 4; comprobaciones P-07, P-08, P-09, P-10\\
+\addlinespace
+Distinguir la hora de ejecución de la hora de confirmación &
+En el detalle: «\textbf{Ejecutó:} 29/11/26, 11:22:17 p.m. · \textbf{se supo:} 29/11/26, 11:22:26
+p.m.». Si la bomba no da la hora, se lee «hora desconocida». (\texttt{public/app.js:160}) &
+Figura 2; comprobaciones P-04, P-05\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Cómo se comprobaron esos controles en pantalla}
+
+Las 35 pruebas automatizadas corren sobre el servicio. Para comprobar que el supervisor puede hacer
+todo eso \textbf{desde su pantalla}, se hizo una verificación aparte: un navegador real abre el panel
+como supervisor regional, acciona cada control \textbf{con un clic en la pantalla} (no por la API) y
+se afirma lo que queda visible en la fila de la orden y en su panel de detalle. El escenario de
+partida sí se monta por la API: lo que se verifica es la pantalla, no el montaje. La herramienta
+levanta su propio servidor con base en memoria, así que el resultado es el mismo cada vez.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{9.4cm}l@{}}
+\toprule
+\textbf{Clave} & \textbf{Lo que se afirma de la pantalla} & \textbf{Resultado}\\
+\midrule
+P-01 & Antes de comprobar, la fila muestra «Comprobar con el simulador» y no muestra «Reintentar» & Pasa\\
+P-02 & El detalle dice que hay que comprobar primero con el simulador & Pasa\\
+P-03 & Tras el clic, el detalle muestra «Comprobación con el simulador: ejecutada» & Pasa\\
+P-04 & El detalle muestra «Ejecutó: \ldots» y «se supo: \ldots», y son horas distintas & Pasa\\
+P-05 & Si la orden sí se ejecutó, la fila no ofrece reintentar & Pasa\\
+P-06 & Si la orden no se ejecutó, la fila muestra «Reintentar (una vez)» & Pasa\\
+P-07 & Si el resultado es desconocido, la fila muestra «Cerrar seguimiento» y no «Reintentar» & Pasa\\
+P-08 & Al pulsar «Cerrar seguimiento», la pantalla pide el motivo & Pasa\\
+P-09 & El motivo escrito queda visible en el detalle de la orden & Pasa\\
+P-10 & Tras cerrar, la orden sigue «Sin confirmación» y sin botón de reintento & Pasa\\
+P-11 & La comprobación y el cierre aparecen en la bitácora que se ve en pantalla & Pasa\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Resultado: 11 de 11 comprobaciones pasan.} El detalle renglón por renglón, con lo que se
+leyó en cada pantalla, está en \texttt{entrega/cd03-verificacion-pantalla.md}. Se reproduce con:
+
+\begin{lstlisting}
+node herramientas/verificacion-pantalla-cd03.mjs
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\textwidth]{../cd03-pantalla/pantalla-1-sin-comprobar.png}
+\caption{P-01 y P-02. Sin comprobar, el supervisor solo tiene «Comprobar con el simulador»: no hay reintento.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\textwidth]{../cd03-pantalla/pantalla-2-caso-a-dos-horas.png}
+\caption{P-03, P-04 y P-05. Tras el clic: la orden sí se ejecutó, con la hora de ejecución y la hora en que se supo por separado, y sin botón de reintento.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\textwidth]{../cd03-pantalla/pantalla-3-caso-b-reintento.png}
+\caption{P-06. La orden no se ejecutó: la pantalla habilita «Reintentar (una vez)».}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\textwidth]{../cd03-pantalla/pantalla-5-caso-c-cerrado.png}
+\caption{P-07 a P-10. Resultado desconocido: el seguimiento se cierra con el motivo, la orden conserva «Sin confirmación» y el reintento sigue bloqueado.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\textwidth]{../aceptacion/patricia-cierre-trazabilidad.png}
+\caption{Confirmación del cierre por el cliente y las indicaciones de trazabilidad que atiende este reporte, 29 de noviembre de 2026.}
+\end{figure}
+
+\vspace{6mm}
+Equipo 502\_A\_2
+
+\end{document}

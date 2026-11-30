@@ -20,6 +20,14 @@ caso aceptado**, y **PEN-007 y PEN-008 como decisiones acordadas**, no como supu
 Resolución completa y trazabilidad en `minuta/resolucion-cd03-29nov.md`; aceptación en
 `evidencias/aceptacion/`. Repositorio: https://github.com/CMAF23/agua-en-red-502A2
 
+**Dos versiones en la entrega, a petición del cliente.** `5ee689f` es la implementación en el
+servicio, la versión sobre la que Dirección de Operación emitió su resolución. `6e0fa1e` es la
+interfaz posterior del supervisor y sus capturas: expone en pantalla lo que `5ee689f` ya hacía en
+el servicio. Cada versión con su evidencia de pruebas en `entrega/cd03-fichas-version.md`.
+Las 35 pruebas automatizadas corren sobre el servicio en ambas versiones; los controles de la
+pantalla se comprobaron aparte, con el navegador, en `entrega/cd03-verificacion-pantalla.md`
+(11 de 11), con capturas en `evidencias/cd03-pantalla/`.
+
 ## CD-03 · Comprobación previa al reintento (acuerdo del 29 nov 2026)
 
 Dirección de Operación señaló que el supervisor podía reintentar sin comprobar antes qué había
