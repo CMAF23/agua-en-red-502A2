@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agua en Red · 502_A_2 · Segundo Examen Parcial</title>
+<style>
+@page { size: letter; margin: 2.1cm 1.9cm 2.1cm 1.9cm;
+  @bottom-left { content: "Agua en Red · Equipo 502_A_2"; font-size: 7.5pt; color: #5d7d8a; }
+  @bottom-right { content: "Página " counter(page); font-size: 7.5pt; color: #5d7d8a; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root {
+  --agua-900: #0b3f52;
+  --agua-700: #0e5e7a;
+  --agua-500: #1f8fb0;
+  --agua-300: #8fd0e2;
+  --agua-100: #e3f3f8;
+  --agua-50: #f3fafc;
+  --acento: #f2a541;
+  --acento-suave: #fdf0dc;
+  --tinta: #1b2b34;
+  --gris: #5d7d8a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: var(--tinta); font-size: 9.6pt; line-height: 1.45;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1, h2, h3, h4 { font-family: inherit; color: var(--agua-900); margin: 0; }
+h1 { font-size: 18pt; border-bottom: 3px solid var(--agua-500); padding-bottom: 5px; margin: 0 0 12px; }
+h2 { font-size: 13pt; color: var(--agua-700); margin: 16px 0 7px; border-left: 5px solid var(--acento); padding-left: 8px; }
+h3 { font-size: 10.6pt; color: var(--agua-700); margin: 12px 0 5px; }
+p { margin: 0 0 6px; text-align: justify; }
+ul, ol { margin: 0 0 7px 18px; padding: 0; }
+li { margin-bottom: 2px; }
+code, .id { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.4pt; background: var(--agua-100); padding: 0 3px; border-radius: 2px; color: var(--agua-900); }
+pre { background: var(--agua-50); border: 1px solid var(--agua-300); border-left: 4px solid var(--agua-500); padding: 7px 9px; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 7.6pt; line-height: 1.35; white-space: pre-wrap; word-break: break-all; margin: 5px 0 9px; }
+.sec { break-before: page; }
+.nota { background: var(--agua-50); border: 1px solid var(--agua-300); border-radius: 4px; padding: 6px 9px; margin: 6px 0 9px; font-size: 8.9pt; }
+.campo { background: var(--acento-suave); border: 1px dashed var(--acento); color: #7a4a00; padding: 0 4px; border-radius: 3px; font-weight: 600; }
+.conf { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--agua-700); color: #fff; letter-spacing: .3px; white-space: nowrap; }
+.sup { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--acento); color: #3b2500; letter-spacing: .3px; white-space: nowrap; }
+.pend { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; border: 1px solid #b4232c; color: #b4232c; background: #fff; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0 10px; font-size: 8.4pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--agua-700); color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
+td { border: 1px solid #b9d7e1; padding: 4px 6px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--agua-50); }
+td.firma { height: 34px; }
+.svgwrap { margin: 6px 0 10px; text-align: center; }
+.svgwrap svg { width: 100%; height: auto; max-height: 300px; }
+.leyenda { font-size: 7.8pt; color: var(--gris); margin-top: -4px; margin-bottom: 9px; }
+
+/* portada */
+.portada { page: cover; height: 27.94cm; width: 21.59cm; position: relative; overflow: hidden; background: var(--agua-900); color: #fff; padding: 2.2cm 2.2cm; }
+.portada::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -3cm; height: 9cm; background: var(--agua-500); border-radius: 50% 50% 0 0 / 60% 60% 0 0; opacity: .55; }
+.portada::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -5cm; height: 9cm; background: var(--agua-300); border-radius: 50% 50% 0 0 / 60% 60% 0 0; opacity: .35; }
+.portada .eq { position: relative; z-index: 2; font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; color: var(--agua-300); }
+.portada .titulo { position: relative; z-index: 2; font-size: 40pt; font-weight: 800; margin-top: 2.2cm; line-height: 1.05; color: #fff; }
+.portada .sub { position: relative; z-index: 2; font-size: 14pt; margin-top: 10px; color: var(--agua-100); }
+.portada .acento { position: relative; z-index: 2; width: 110px; height: 6px; background: var(--acento); margin: 22px 0 26px; border-radius: 3px; }
+.portada table.datos { position: relative; z-index: 2; width: 100%; font-size: 10pt; color: #fff; }
+.portada table.datos td { border: none; padding: 3px 0; background: none !important; vertical-align: top; }
+.portada table.datos td:first-child { width: 36%; color: var(--agua-300); text-transform: uppercase; font-size: 8.5pt; letter-spacing: 1px; }
+.portada .campo { background: rgba(242,165,65,.18); color: #ffd79a; border-color: var(--acento); }
+.portada .pie { position: absolute; left: 2.2cm; right: 2.2cm; bottom: 1.3cm; z-index: 2; font-size: 8.5pt; color: var(--agua-100); }
+
+/* indice */
+.indice ol { list-style: none; margin: 0; padding: 0; }
+.indice li { border-bottom: 1px dotted var(--agua-300); padding: 5px 0; font-size: 10pt; }
+.indice li span.sub { color: var(--gris); font-size: 8.6pt; margin-left: 6px; }
+.indice a { color: var(--agua-900); text-decoration: none; }
+
+.firma-bloque { margin-top: 22px; width: 70%; }
+.firma-bloque .linea { border-top: 1px solid var(--tinta); padding-top: 3px; font-size: 8.6pt; }
+.caja-ia { border: 2px solid var(--agua-700); border-radius: 6px; padding: 10px 13px; background: var(--agua-50); }
+.caja-ia p { text-align: left; font-size: 10pt; }
+.figs { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.figs figure { width: 48%; margin: 0 0 12px; break-inside: avoid; page-break-inside: avoid; }
+.figs img { width: 100%; display: block; border: 1px solid #9aa4a8; }
+.figs figcaption { margin-top: 4px; font-size: 7.8pt; }
+.kpi { display: inline-block; min-width: 30%; background: var(--agua-100); border-left: 4px solid var(--agua-500); padding: 6px 8px; margin: 0 6px 6px 0; vertical-align: top; font-size: 8.6pt; }
+.kpi b { font-size: 13pt; color: var(--agua-900); display: block; }
+</style>
+<style>
+  .fig { margin: 14px 0 18px; page-break-inside: avoid; }
+  .fig img { width: 100%; border: 1px solid #cfdbe2; border-radius: 6px; display: block; }
+  .fig figcaption { font-size: 8.4pt; color: #456; margin-top: 5px; line-height: 1.45; }
+  ol.lista li { margin-bottom: 6px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 10px 0 14px; }
+  table.t th { background: #eef4f7; color: #10212f; text-align: left; font-weight: 700; }
+  table.t th, table.t td { border: 1px solid #cfdbe2; padding: 5px 7px; vertical-align: top; }
+</style>
+
+</head>
+<body>
+<section class="portada">
+  <div class="eq">Equipo 502_A_2 · Grupo 502-A</div>
+  <div class="titulo">Agua en Red</div>
+  <div class="sub">Construir y validar: prototipos, aplicación parcial del proceso principal, pruebas con resultados y revisión con el cliente</div>
+  <div class="acento"></div>
+  <table class="datos">
+    <tr><td>Materia</td><td>Ingeniería de Software</td></tr>
+    <tr><td>Entrega</td><td>3. Construir y validar</td></tr>
+    <tr><td>Docente</td><td>Dr. Mario Alberto Moreno Rocha</td></tr>
+    <tr><td>Cliente</td><td>Patricia Ríos, Dirección de Operación (personaje simulado con IA)</td></tr>
+    <tr><td>Líder de equipo</td><td>Carlos Manuel Acevedo Flores</td></tr>
+    <tr><td>Integrantes</td><td>Carlos Manuel Acevedo Flores (líder), Samantha Noyola Contreras (administradora del proyecto), David Jonathan Vázquez (programador)</td></tr>
+    <tr><td>Periodo que cubre</td><td>Del 2 de noviembre al 30 de noviembre de 2026</td></tr>
+    <tr><td>Fecha de entrega</td><td>30 de noviembre de 2026</td></tr>
+    <tr><td>Versión</td><td>1.0, entregable del incremento 1 con el SRS actualizado</td></tr>
+    <tr><td>Repositorio</td><td>https://github.com/CMAF23/agua-en-red-502A2</td></tr>
+    <tr><td>Prototipo</td><td>https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/</td></tr>
+  </table>
+  <div class="pie"><b>Cláusula de uso.</b> Este documento se elabora con fines académicos para la materia de Ingeniería de Software de la Universidad Tecnológica de la Mixteca. El cliente, la empresa Agua en Red y los datos que aparecen son simulados y no corresponden a ninguna organización real. Su contenido no debe usarse fuera de esa finalidad sin autorización escrita del equipo 502_A_2.</div>
+</section>
+
+<section class="sec indice">
+  <h1>Índice</h1>
+  <ol>
+    <li>0. Declaración del uso de IA</li>
+    <li>1. Prototipos (Figma)</li>
+    <li>2. Aplicación parcial: el proceso principal en cinco tareas</li>
+    <li>3. Código e historial de versiones (GitHub)</li>
+    <li>4. Pruebas con resultados y problemas identificados</li>
+    <li>5. Revisión con el cliente y SRS actualizado</li>
+    <li>6. Registro de cambios</li>
+    <li>7. Métricas de calidad, medidas</li>
+    <li>8. Acta de aceptación y firma</li>
+    <li>Anexo A. SRS actualizado</li>
+    <li>Referencias</li>
+  </ol>
+</section>
+
+<section class="sec" id="e0">
+  <h1>0. Declaración del uso de IA</h1>
+  <p>Para la elaboración de este trabajo se utilizó Claude (Anthropic) como apoyo en tres frentes: la organización de la información de las entrevistas y de la revisión con el cliente, la redacción preliminar y el formato de este documento, y la escritura de código junto con el equipo, tanto de la aplicación como de las herramientas de medición y de evidencia. El cliente simulado, Patricia Ríos, es también un personaje sostenido con IA, tal como lo planteó la materia.</p>
+  <p>Lo que la IA no hizo: no decidió el alcance, no aceptó nada en nombre del cliente y no generó los resultados de las pruebas. Las cifras de la sección 4 y de la sección 7 provienen de ejecutar el código, y las herramientas que las producen se entregan en el repositorio para que cualquiera pueda repetirlas.</p>
+  <p>Quienes firman este trabajo han revisado y editado el contenido, verificado las fuentes y asumen plena responsabilidad por la versión final.</p>
+</section>
+
+<section class="sec" id="e1">
+  <h1>1. Prototipos (Figma)</h1>
+  <p>El prototipo de alta fidelidad está en Figma, en un tablero con las cinco pantallas del proceso principal puestas en orden y unidas por flechas, de modo que se lee de izquierda a derecha como el recorrido que hace el supervisor.</p>
+  <p><b>Enlace:</b> <a href="https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/">https://www.figma.com/design/PRn3SEdv1w7eiUHG18Bh3j/</a> (visible para cualquier persona con el enlace).</p>
+  <p>Las pantallas usan los datos y los textos del sistema construido, no contenido de relleno: los mismos identificadores de equipo, los mismos nombres de usuario y las mismas horas que deja la bitácora. Esa decisión se tomó a propósito, para que el prototipo y la aplicación se puedan comparar renglón por renglón en la revisión con el cliente.</p>
+  <figure class="fig"><img src="img/t1.png" alt="T1 · Solicitar la orden"><figcaption><b>T1 · Solicitar la orden.</b> El operador elige bomba, acción y duración. La orden aparece en la lista como PENDIENTE DE APROBACIÓN y el propio operador no tiene botón para aprobarla.</figcaption></figure>
+  <figure class="fig"><img src="img/t2.png" alt="T2 · Aprobar la orden"><figcaption><b>T2 · Aprobar la orden.</b> El supervisor regional ve la orden pendiente, la regla de aprobación por rol y la bitácora de esa orden, que no se puede editar ni borrar.</figcaption></figure>
+  <figure class="fig"><img src="img/t3.png" alt="T3 · Orden sin confirmación"><figcaption><b>T3 · Orden sin confirmación.</b> A los 20 segundos la orden queda sin confirmación. La pantalla dice que hay que comprobar primero, y el botón de reintentar no existe todavía.</figcaption></figure>
+  <figure class="fig"><img src="img/t4.png" alt="T4 · Comprobar con el simulador"><figcaption><b>T4 · Comprobar con el simulador.</b> El resultado de la comprobación decide: a la izquierda, la orden sí se ejecutó, con la hora de ejecución y la hora en que se supo por separado; a la derecha, el caso contrario, con un reintento, uno solo.</figcaption></figure>
+  <figure class="fig"><img src="img/t5.png" alt="T5 · Cerrar el seguimiento"><figcaption><b>T5 · Cerrar el seguimiento.</b> Si el resultado sigue siendo desconocido, el supervisor escribe el motivo y cierra el seguimiento. La orden conserva Sin confirmación.</figcaption></figure>
+</section>
+
+<section class="sec" id="e2">
+  <h1>2. Aplicación parcial: el proceso principal en cinco tareas</h1>
+  <p>El proceso principal elegido es el que el cliente puso en el centro de la revisión: <b>ordenar el arranque de una bomba y resolver qué pasa cuando la confirmación no llega</b>. Está completo de punta a punta, en cinco tareas.</p>
+  <table class="t">
+    <tr><th>Tarea</th><th>Nombre</th><th>Quién la hace</th><th>Qué hace el sistema</th><th>Regla</th></tr>
+    <tr><td><b>T1</b></td><td>Solicitar la orden</td><td>Operador</td><td>El operador pide arrancar la bomba INST-01-BOM-02. La orden nace PENDIENTE DE APROBACIÓN y nunca se envía sola.</td><td>RN-A1</td></tr>
+    <tr><td><b>T2</b></td><td>Aprobar la orden</td><td>Supervisor regional</td><td>El supervisor aprueba. El sistema impide que quien la pidió la apruebe, y deja el intento en la bitácora.</td><td>RN-A2, PEN-007</td></tr>
+    <tr><td><b>T3</b></td><td>Atender la orden sin confirmación</td><td>Supervisor regional</td><td>A los 20 s sin confirmación la orden no se marca como ejecutada. La única acción que ofrece la pantalla es comprobar con el simulador.</td><td>RN-A4, PEN-008</td></tr>
+    <tr><td><b>T4</b></td><td>Comprobar con el simulador</td><td>Supervisor regional</td><td>Según el resultado: si se ejecutó, el reintento se bloquea y se guardan las dos horas por separado; si no se ejecutó y la bomba admite órdenes remotas, se habilita un reintento, uno solo.</td><td>Acuerdo del 29 nov 2026</td></tr>
+    <tr><td><b>T5</b></td><td>Cerrar el seguimiento</td><td>Supervisor regional</td><td>Si el resultado sigue siendo desconocido, el supervisor cierra el seguimiento con un motivo obligatorio. La orden conserva Sin confirmación y el reintento queda bloqueado.</td><td>Acuerdo del 29 nov 2026</td></tr>
+  </table>
+  <p><b>Cómo se ejecuta.</b> Con Node 22.5 o superior, desde la carpeta <code>app</code>: <code>npm start</code> levanta el servidor en <code>http://localhost:4380</code> con una base en memoria y doce equipos simulados. El panel de Fallas (demo) permite provocar cada una de las fallas del catálogo, que es como se reproducen las tareas T3 a T5 sin esperar a que ocurran solas.</p>
+  <p>Lo que queda fuera de esta entrega parcial, y así se declaró en el alcance: el resto de los casos de uso del sistema mayor, el despliegue en servidores de la empresa y la integración con equipos reales. El simulador sustituye al campo, tal como se acordó en la solicitud formal de simulación.</p>
+</section>
+
+<section class="sec" id="e3">
+  <h1>3. Código e historial de versiones (GitHub)</h1>
+  <p><b>Repositorio:</b> <a href="https://github.com/CMAF23/agua-en-red-502A2">https://github.com/CMAF23/agua-en-red-502A2</a></p>
+  <p>El historial tiene 17 versiones. No es un volcado final: cada una corresponde a un paso del desarrollo, y los cuatro últimos son la corrección que pidió el cliente y su cierre.</p>
+  <table class="t">
+    <tr><th>Versión</th><th>Fecha</th><th>Qué entró</th></tr>
+    <tr><td><code>c5b4511</code></td><td>30 nov</td><td>CD-03: trazabilidad por versión y verificación de los controles en pantalla</td></tr>
+    <tr><td><code>6e0fa1e</code></td><td>29 nov</td><td>CD-03 aceptado por el cliente: resolución, trazabilidad y botones en la interfaz</td></tr>
+    <tr><td><code>b69f7d0</code></td><td>29 nov</td><td>CD-03: el reporte lleva el commit de esta versión</td></tr>
+    <tr><td><code>5ee689f</code></td><td>29 nov</td><td>CD-03: comprobación con el simulador antes de reintentar</td></tr>
+    <tr><td><code>c43258f</code></td><td>26 nov</td><td>README, registro de cambios, problemas encontrados y resultados de pruebas</td></tr>
+    <tr><td><code>a6e0deb</code></td><td>26 nov</td><td>Documentos de diseño: arquitectura, alto nivel, clases y estados, y diseño centrado en el usuario</td></tr>
+    <tr><td><code>cd0caf3</code></td><td>26 nov</td><td>Capturas 1440x900 de las tareas principales y guion que prepara la demostración por la API</td></tr>
+    <tr><td><code>558d6ba</code></td><td>26 nov</td><td>Interfaz: celdas de acciones alineadas, bitácora de la alarma a un lado y formularios a todo el ancho</td></tr>
+    <tr><td><code>d6ba582</code></td><td>26 nov</td><td>Pruebas automatizadas de CD-01 a CD-06, reglas de aprobación y prueba HTTP con SSE</td></tr>
+    <tr><td><code>c4ac627</code></td><td>26 nov</td><td>Interfaz web: instalaciones, alarmas con bitácora, órdenes, límites, bitácora y panel de fallas</td></tr>
+    <tr><td><code>d0e2ec8</code></td><td>26 nov</td><td>Servidor HTTP con API, permisos por usuario y actualizaciones en vivo por SSE</td></tr>
+    <tr><td><code>1aea89a</code></td><td>26 nov</td><td>Límites propuestos y aprobados, fachada Sistema y conexión con el simulador</td></tr>
+    <tr><td><code>27f9f56</code></td><td>26 nov</td><td>Órdenes: aprobación por rol, nadie aprueba lo suyo, modo manual y SIN CONFIRMACIÓN a los 20 s</td></tr>
+    <tr><td><code>2482902</code></td><td>26 nov</td><td>Lecturas, comunicación y alarmas: validación INT-001, sin verificar y escalamientos</td></tr>
+    <tr><td><code>0bde120</code></td><td>26 nov</td><td>Modelo del dominio: Usuario, Instalacion, Deposito, Bomba, Lectura, Limite, Alarma y Orden</td></tr>
+    <tr><td><code>67f4c94</code></td><td>26 nov</td><td>Simulador de campo: 12 equipos, lecturas INT-001, respuestas INT-003 y panel de fallas</td></tr>
+    <tr><td><code>3b337a8</code></td><td>26 nov</td><td>Estructura inicial: configuración de tiempos y esquema SQLite con datos de prueba</td></tr>
+  </table>
+  <p><b>Cómo está organizado el código.</b> <code>src/dominio/</code> contiene las clases con las reglas (Usuario, Instalacion, Deposito, Bomba, Lectura, Limite, Alarma, Orden). <code>src/servicios/</code> contiene los gestores que coordinan esas clases y la bitácora. <code>src/Simulador.js</code> es el campo simulado. <code>src/servidor.js</code> expone la API y los avisos en vivo. <code>public/</code> es el panel. <code>pruebas/</code> y <code>herramientas/</code> contienen la batería automatizada y los programas que generan la evidencia.</p>
+</section>
+
+<section class="sec" id="e4">
+  <h1>4. Pruebas con resultados y problemas identificados</h1>
+  <h2>4.1 Batería automatizada sobre el servicio</h2>
+  <p>Se ejecuta con <code>npm test</code>. Resultado del 30 de noviembre de 2026: <b>35 de 35 aprobadas, 0 fallidas</b>. La batería se corrió tres veces seguidas con el mismo resultado.</p>
+  <table class="t">
+    <tr><th>Archivo</th><th>Pruebas</th><th>Qué verifica</th><th>Resultado</th></tr>
+    <tr><td><code>cd01-alarma-incomunicada.test.js</code></td><td style="text-align:center">3</td><td>Alarma que escala mientras el sensor está incomunicado y cierre con lectura válida</td><td style="text-align:center">3 de 3</td></tr>
+    <tr><td><code>cd02-modo-manual.test.js</code></td><td style="text-align:center">2</td><td>La bomba en modo manual rechaza la orden, antes y durante el envío</td><td style="text-align:center">2 de 2</td></tr>
+    <tr><td><code>cd03-comprobacion.test.js</code></td><td style="text-align:center">8</td><td>Comprobación con el simulador antes del reintento, los tres caminos y quién puede hacerlo</td><td style="text-align:center">8 de 8</td></tr>
+    <tr><td><code>cd03-sin-confirmacion.test.js</code></td><td style="text-align:center">3</td><td>A los 20 s sin confirmación la orden nunca queda ejecutada</td><td style="text-align:center">3 de 3</td></tr>
+    <tr><td><code>cd04-aprobaciones.test.js</code></td><td style="text-align:center">5</td><td>Quién aprueba cada orden y por qué nadie aprueba lo suyo</td><td style="text-align:center">5 de 5</td></tr>
+    <tr><td><code>cd05-limites.test.js</code></td><td style="text-align:center">3</td><td>Límites propuestos y aprobados, y qué pasa al cambiar uno vigente</td><td style="text-align:center">3 de 3</td></tr>
+    <tr><td><code>cd06-conservacion.test.js</code></td><td style="text-align:center">2</td><td>Depuración de 30 días y conservación de la lectura de cierre durante un año</td><td style="text-align:center">2 de 2</td></tr>
+    <tr><td><code>http.test.js</code></td><td style="text-align:center">1</td><td>La misma regla por HTTP, con permisos del servidor y aviso en vivo por SSE</td><td style="text-align:center">1 de 1</td></tr>
+    <tr><td><code>reglas.test.js</code></td><td style="text-align:center">8</td><td>Acceso por rol, lecturas inválidas, repetidas y atrasadas, y estado desconocido</td><td style="text-align:center">8 de 8</td></tr>
+  </table>
+  <h2>4.2 Verificación de los controles en pantalla</h2>
+  <p>El cliente hizo una distinción que resultó correcta: las 35 pruebas corren sobre el servicio, no sobre la pantalla. Por eso se construyó una verificación aparte, con un navegador real, que abre el panel como supervisor regional y acciona cada control <b>con un clic en la pantalla</b>, no por la API, afirmando después lo que queda visible. Resultado: <b>11 de 11 comprobaciones aprobadas</b>. Se reproduce con <code>node herramientas/verificacion-pantalla-cd03.mjs</code>, que levanta su propio servidor con base en memoria para que el resultado sea el mismo cada vez.</p>
+  <figure class="fig"><img src="img/pantalla-2-caso-a-dos-horas.png" alt="Dos horas distintas en pantalla"><figcaption><b>Evidencia de la verificación en pantalla.</b> Tras pulsar «Comprobar con el simulador», el panel muestra que la orden sí se ejecutó, con la hora de ejecución y la hora en que se supo por separado, y la fila deja de ofrecer el reintento.</figcaption></figure>
+  <h2>4.3 Problemas identificados durante el desarrollo</h2>
+  <p>Se registran tal como ocurrieron, incluidos los que señaló el cliente.</p>
+  <ol class="lista">
+    <li>Reorganización a mitad del trabajo. La primera versión tenía toda la lógica en una clase <code>Sistema</code>. Para seguir el diseño orientado a objetos se separó en <code>dominio/</code> y <code>servicios/</code>. Al moverlo, el simulador seguía llamando <code>sistema.todos(...)</code>, que ya no existía, y la prueba de humo falló. Se cambió a <code>sistema.base.todos(...)</code>.</li>
+    <li>Celdas de acciones desalineadas. Las columnas de Acciones salían corridas: el <code>td</code> tenía <code>display:flex</code> y dejaba de comportarse como celda. Se movió el flex a un <code>div</code> interno.</li>
+    <li>Formularios desbordados. El selector de bomba se salía de su columna. Se puso ancho 100 % a los campos del formulario.</li>
+    <li>Botón que el servidor rechaza. Dirección Nacional veía «Reconocer» aunque el servidor responde 403. Se ocultó para ese rol.</li>
+    <li>Bitácora de la alarma fuera de pantalla. A 1440x900 la secuencia de CD-01 quedaba debajo del borde. Se pasó a dos columnas.</li>
+    <li>El redibujo en vivo borraba lo escrito. Cada aviso por SSE vuelve a pintar la vista y se perdía lo que el usuario estaba escribiendo. Ahora no se redibuja mientras un campo tiene el foco.</li>
+    <li>Una orden de prueba que nunca quedó SIN CONFIRMACIÓN. El guion de capturas había forzado el depósito pareado al 12 % y la regla de nivel detuvo el arranque. La aplicación hizo lo correcto; se corrigió el guion.</li>
+    <li><code>pkill -f</code> cerró la terminal. El patrón coincidía con el propio comando. Ahora el servidor se detiene por PID.</li>
+    <li>Pruebas que pasaron a la primera. Para comprobar que no eran triviales se rompió el código a propósito: contar el aviso a Dirección Nacional desde la apertura hizo fallar 2 pruebas de CD-01, y cerrar la alarma con cualquier lectura hizo fallar 4. Se restauró el código.</li>
+    <li><b>El supervisor podía reintentar sin comprobar.</b> Lo detectó el cliente en la revisión del 29 de noviembre. Era un hueco real: se podía reenviar una orden sin saber si la original se había ejecutado. Se corrigió en <code>5ee689f</code>: sin comprobación previa el sistema rechaza el reintento y deja el motivo.</li>
+    <li><b>La comprobación existía en el servicio pero no en la pantalla.</b> Lo detectó el equipo al preparar las capturas. El supervisor no tenía cómo accionarla desde su panel. Se agregaron las rutas y los botones en <code>6e0fa1e</code>.</li>
+    <li><b>Las 35 pruebas cubrían el servicio, no la pantalla.</b> Lo señaló el cliente al cerrar. Se construyó una verificación aparte que abre el panel en un navegador real y acciona cada control con un clic, en <code>c5b4511</code>.</li>
+  </ol>
+</section>
+
+<section class="sec" id="e5">
+  <h1>5. Revisión con el cliente y SRS actualizado</h1>
+  <p>La revisión del incremento se hizo por escrito, en el canal del proyecto, a petición del propio cliente, que prefirió no hacer demostración en vivo y revisar sobre evidencia.</p>
+  <h2>5.1 Cómo transcurrió</h2>
+  <ol class="lista">
+    <li>El cliente revisó la versión <code>c43258f</code> con 27 pruebas aprobadas y señaló un hueco en CD-03: el supervisor podía reintentar una orden sin comprobar antes qué había pasado con la original.</li>
+    <li>El equipo reconoció el hueco, lo corrigió y publicó <code>5ee689f</code> con 35 pruebas aprobadas, los registros de bitácora de los cuatro escenarios y la documentación actualizada.</li>
+    <li>El cliente aceptó CD-03 por escrito y dio por cerrada la verificación de PEN-008, sobre esa versión.</li>
+    <li>Al preparar las capturas, el equipo detectó que la comprobación existía en el servicio pero no en la pantalla del supervisor. Se agregó la interfaz en <code>6e0fa1e</code> y se reportó al cliente como un añadido propio, no pedido.</li>
+    <li>El cliente confirmó el cierre y pidió que la entrega distinguiera las dos versiones, asociara a cada una su evidencia de pruebas e indicara por separado cómo se comprobaron los controles en pantalla. Eso es lo que recoge <code>c5b4511</code> y la sección 4.2 de este documento.</li>
+  </ol>
+  <h2>5.2 Qué cambió en el SRS</h2>
+  <p>El SRS actualizado va completo en el Anexo A. Lo que cambió respecto de la línea base está en la sección 6. En resumen: <b>PEN-007 y PEN-008 dejaron de ser supuestos del equipo y quedaron como decisiones acordadas con Dirección de Operación</b>, la regla RN-A4 incorporó la comprobación previa al reintento con sus tres caminos, y la bitácora pasó a distinguir la hora de ejecución de la hora de confirmación.</p>
+  <figure class="fig"><img src="img/patricia-acepta-cd03.png" alt="Aceptación del cliente"><figcaption><b>Aceptación del cliente, 29 de noviembre de 2026.</b> Resolución por escrito sobre el commit <code>5ee689f</code>.</figcaption></figure>
+  <figure class="fig"><img src="img/patricia-cierre-trazabilidad.png" alt="Cierre y trazabilidad"><figcaption><b>Cierre del punto e indicaciones de trazabilidad.</b> El cliente pide separar las dos versiones y verificar los controles en pantalla por separado.</figcaption></figure>
+</section>
+
+<section class="sec" id="e6">
+  <h1>6. Registro de cambios</h1>
+  <table class="t">
+    <tr><th>Fecha</th><th>Elemento</th><th>Antes</th><th>Después</th></tr>
+    <tr><td>29 nov 2026</td><td><b>PEN-007</b></td><td>Supuesto del equipo</td><td>Decisión acordada con Dirección de Operación: la orden de Dirección Nacional la aprueba otra persona de Dirección Nacional.</td></tr>
+    <tr><td>29 nov 2026</td><td><b>PEN-008</b></td><td>Supuesto del equipo</td><td>Decisión acordada: el supervisor regional atiende la orden sin confirmación, y desde este acuerdo debe comprobar con el simulador antes de reintentar.</td></tr>
+    <tr><td>29 nov 2026</td><td><b>CD-03</b></td><td>Caso abierto</td><td>Caso aceptado por el cliente por escrito, sobre el commit 5ee689f.</td></tr>
+    <tr><td>29 nov 2026</td><td><b>RN-A4</b></td><td>El supervisor reintenta una vez o cancela</td><td>Sin comprobación previa no hay reintento. Tres caminos según el resultado de la comprobación.</td></tr>
+    <tr><td>29 nov 2026</td><td><b>Bitácora</b></td><td>Un solo instante por orden</td><td>Se distingue la hora de ejecución de la hora de confirmación, y se deja constancia cuando la hora exacta se desconoce.</td></tr>
+    <tr><td>30 nov 2026</td><td><b>Cobertura de ejecución</b></td><td>0 de 15 casos ejecutados</td><td>35 de 35 criterios automatizados aprobados y 11 de 11 comprobaciones en pantalla.</td></tr>
+  </table>
+  <p>El registro completo, con el detalle técnico de cada cambio, vive en <code>CAMBIOS.md</code> dentro del repositorio, y la resolución del cliente en <code>minuta/resolucion-cd03-29nov.md</code>.</p>
+</section>
+
+<section class="sec" id="e7">
+  <h1>7. Métricas de calidad, medidas</h1>
+  <p>Las cinco métricas son las que se definieron en el SRS. Aquí no se repiten las fórmulas: se reportan los datos que entraron y el resultado que salió. Se obtienen ejecutando <code>node herramientas/metricas.mjs</code>, que deja su reporte en <code>entrega/metricas-calidad.md</code>.</p>
+  <table class="t">
+    <tr><th>N.º</th><th>Métrica</th><th>Datos de entrada</th><th>Resultado obtenido</th><th>Valor</th><th>Meta</th><th>¿Cumple?</th></tr>
+    <tr><td><b>M1</b></td><td>Cobertura de criterios verificados</td><td>9 archivos de prueba con 35 criterios de aceptación automatizados (CD-01 a CD-06, reglas de acceso y prueba HTTP con SSE)</td><td>35 criterios aprobados, 0 fallidos</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M2</b></td><td>Fallas reproducibles con respuesta conforme</td><td>los 9 escenarios E1 a E9 del SRS 2.9.2, en 3 corridas completas de la batería (35/35, 35/35, 35/35)</td><td>9 de 9 escenarios con la respuesta esperada en las 3 corridas</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M3</b></td><td>Clasificación correcta de mensajes de entrada</td><td>lote sintético de 300 mensajes: 50 válidos, 150 inválidos (ERR-005), 50 repetidos (ERR-006) y 50 atrasados (ERR-007)</td><td>300 clasificados como debe, 0 mal clasificados</td><td style="text-align:center"><b>100 %</b></td><td style="text-align:center">100 % en 300 mensajes</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M4</b></td><td>Tiempo de detección de pérdida de comunicación</td><td>escenario E1 con reloj controlado, 10 repeticiones; umbral COM_PERDIDA_MS = 30 s y ciclo de vigilancia de 1 s</td><td>los 10 tiempos medidos fueron de 31 s; peor caso 31 s</td><td style="text-align:center"><b>31 s</b></td><td style="text-align:center">menor o igual a 31 s</td><td style="text-align:center">Sí</td></tr>
+    <tr><td><b>M5</b></td><td>Trazabilidad de requisitos</td><td>28 requisitos funcionales de la línea base, revisados contra la matriz 2.14</td><td>27 con fuente, criterio y prueba asignados; 1 sin caso (RF-009, depende de PEN-006)</td><td style="text-align:center"><b>96,4 %</b></td><td style="text-align:center">100 %</td><td style="text-align:center"><b>No</b></td></tr>
+  </table>
+  <p><b>La métrica que no alcanza su meta.</b> M5 se queda en 96,4 % porque RF-009 todavía no tiene caso de prueba asignado: depende de cerrar PEN-006 con el cliente. Se reporta así a propósito. Dar por buena una trazabilidad del 100 % con un requisito sin caso sería afirmar algo que la matriz no respalda.</p>
+  <p><b>Lo que estas métricas no miden.</b> Rendimiento bajo carga real, porque toda la medición se hace contra el simulador, y usabilidad con usuarios reales, porque el cliente es un personaje simulado. Ambas quedan señaladas como pendientes del siguiente incremento.</p>
+</section>
+
+<section class="sec" id="e8">
+  <h1>8. Acta de aceptación y firma</h1>
+  <table class="t">
+    <tr><th>Elemento</th><th>Referencia</th></tr>
+    <tr><td>Incremento entregado</td><td>Incremento 1: proceso principal de órdenes, de la solicitud al cierre del seguimiento</td></tr>
+    <tr><td>Periodo</td><td>Del 2 de noviembre al 30 de noviembre de 2026</td></tr>
+    <tr><td>Caso revisado por el cliente</td><td>CD-03 · Comprobación previa al reintento</td></tr>
+    <tr><td>Versión sobre la que el cliente resolvió</td><td><code>5ee689f</code></td></tr>
+    <tr><td>Versión de la interfaz y sus capturas</td><td><code>6e0fa1e</code></td></tr>
+    <tr><td>Versión de la trazabilidad final</td><td><code>c5b4511</code></td></tr>
+    <tr><td>Resultado de pruebas</td><td>35 de 35 sobre el servicio; 11 de 11 en pantalla</td></tr>
+    <tr><td>Decisiones acordadas</td><td>PEN-007 y PEN-008</td></tr>
+    <tr><td>Estado del caso</td><td><b>Aceptado por el cliente, por escrito, el 29 de noviembre de 2026</b></td></tr>
+    <tr><td>Pendiente declarado</td><td>RF-009 y su caso CP-16, sujetos a cerrar PEN-006</td></tr>
+  </table>
+  <p>El equipo declara que lo contenido en este documento corresponde a lo efectivamente construido y ejecutado, y que las cifras reportadas se obtienen de las herramientas incluidas en el repositorio.</p>
+  <div class="firma-bloque">
+    <img src="firma.png" alt="Firma de Carlos Manuel Acevedo Flores" style="height:58px;display:block;margin:6px 0 -4px 10px">
+    <div class="linea">Firma: Carlos Manuel Acevedo Flores, líder del equipo 502_A_2</div>
+  </div>
+  <p class="nota">Huajuapan de León, Oaxaca, a 30 de noviembre de 2026.</p>
+</section>
+
+<section class="sec" id="s2">
+  <h1>Anexo A. Especificación de requisitos de software (SRS actualizado)</h1>
+  <p class="nota">Esta es la especificación de la línea base del 3 de noviembre de 2026 con las actualizaciones acordadas con el cliente hasta el 29 de noviembre de 2026. Los cambios respecto de la línea base están listados en la sección 6 de este documento. PEN-007 y PEN-008 ya no son supuestos del equipo: son decisiones acordadas con Dirección de Operación.</p>
+  <p>Estructura de la plantilla FUE-006, sección por sección. Las secciones de la plantilla que no aplican se marcan como "No aplica" con su motivo.</p>
+
+  <h2 id="s2-0">2.0 Control del documento</h2>
+  <table>
+    <tr><th style="width:30%">Campo</th><th>Valor</th></tr>
+    <tr><td>Proyecto</td><td>Agua en Red. Supervisión de depósitos y bombas de instalaciones de abastecimiento de agua, con alarmas con responsable y cierre verificado, y órdenes programadas con resultado explicado.</td></tr>
+    <tr><td>Equipo e integrantes</td><td>502_A_2 · Líder: Carlos Manuel Acevedo Flores · Integrantes: Samantha Noyola Contreras (administradora del proyecto), David Jonathan Vázquez (programador)</td></tr>
+    <tr><td>Cliente o representante</td><td>Patricia Ríos, directora de operación. <b>Personaje simulado con IA.</b></td></tr>
+    <tr><td>Docente</td><td>Dr. Mario Alberto Moreno Rocha</td></tr>
+    <tr><td>Versión del SRS y fecha</td><td>0.1 · 2026-11-03</td></tr>
+    <tr><td>Estado del documento</td><td>Borrador en revisión</td></tr>
+    <tr><td>Versión del producto cubierta</td><td>Incremento 1: prototipo del proceso principal y prueba de concepto de comunicación y fallas, en simulación</td></tr>
+  </table>
+  <h3>Historial de cambios</h3>
+  <table>
+    <tr><th style="width:8%">Versión</th><th style="width:22%">Fecha y responsable</th><th>Cambios y secciones afectadas</th></tr>
+    <tr><td>0.1</td><td>2026-11-03 · Carlos Manuel Acevedo Flores</td><td>Primera versión del proyecto: secciones 0 a 6, con base en las respuestas del cliente del 2 nov 2026 15:01.</td></tr>
+  </table>
+  <h3>Aprobación de la línea base</h3>
+  <table>
+    <tr><th style="width:24%">Responsable</th><th style="width:18%">Papel</th><th style="width:16%">Versión y fecha</th><th>Resultado o evidencia</th></tr>
+    <tr><td>Patricia Ríos</td><td>Cliente (simulado)</td><td class="firma"><span class="pend">PENDIENTE</span></td><td><span class="pend">PENDIENTE DE CONFIRMAR</span></td></tr>
+    <tr><td>Dr. Mario Alberto Moreno Rocha</td><td>Docente</td><td class="firma"><span class="pend">PENDIENTE</span></td><td><span class="pend">PENDIENTE DE CONFIRMAR</span> (incluye la aprobación del alcance de simulación)</td></tr>
+    <tr><td>Carlos Manuel Acevedo Flores</td><td>Equipo</td><td class="firma"></td><td>Compromisos y pendientes: ver sección 6.</td></tr>
+  </table>
+
+  <h2 id="s2-1">2.1 Propósito, alcance y definiciones (plantilla 1.1 a 1.5)</h2>
+  <h3>Propósito del documento</h3>
+  <p>Este SRS documenta el acuerdo sobre qué hará Agua en Red, qué datos usará, cómo se verificará su comportamiento y qué queda fuera de esta entrega. Lo revisan la cliente simulada y el docente. Lo usa el equipo para construir y probar el incremento. No es una aprobación del software terminado.</p>
+  <p><b>Audiencias y uso:</b> cliente (criterios de aceptación), usuarios de operación (reglas de estado), equipo (implementación y pruebas), docente (evaluación del examen), y LLM (únicamente con los IDs aprobados del incremento).</p>
+
+  <h3>Nombre y problema</h3>
+  <p><b>Producto:</b> Agua en Red. <b>Problema comprobable:</b> hoy, para saber el estado de depósitos y bombas de cada instalación, el personal debe llamar a los responsables; una alarma puede quedar sin responsable o cerrarse con un "ya quedó" sin evidencia; las órdenes se confirman con mensajes como "operación exitosa" que no explican qué ocurrió; y una lectura vieja puede presentarse como actual. <b>Personas afectadas:</b> operador local, supervisor regional, dirección nacional, y las instalaciones de abastecimiento de agua.</p>
+
+  <h3>Objetivo y beneficio</h3>
+  <p>Que la dirección de operación consulte en un solo lugar el estado real de depósitos y bombas, reciba alarmas con responsable y cierre verificado, y revise cada orden con su resultado confirmado. Se reconoce cuando la aplicación muestra la última lectura con su fecha de recepción, marca la pérdida de comunicación en 30 s y no presenta una orden como ejecutada sin confirmación del simulador.</p>
+
+  <h3>Incluido en esta entrega</h3>
+  <ul>
+    <li>Prototipo del proceso principal: consulta de instalaciones por rol, lecturas con fecha de recepción, alarmas con reconocimiento, cierre con evidencia y escalamiento, y órdenes de arranque y detención con su máquina de estados (<span class="conf">CONFIRMADO</span> en alcance; ver sección 2.13 sobre aprobación del alcance).</li>
+    <li>Prueba de concepto de comunicación y fallas con el simulador: 3 instalaciones, 6 depósitos, 6 bombas, lecturas cada 10 s, y escenarios de falla provocables (<span class="sup">SUPUESTO</span> en detalles, pendiente de aprobación del profesor).</li>
+    <li>Documentación de la interfaz simulador-aplicación (INT-001 a INT-003).</li>
+    <li>Tabla de límites en porcentaje de capacidad (sección 2.10).</li>
+    <li>Auditoría de eventos y consultas de conservación con datos ficticios.</li>
+  </ul>
+  <h3>Excluido</h3>
+  <ul>
+    <li>Acceso a equipos reales y protocolos de equipos reales (confirmado por el cliente, RES-001).</li>
+    <li>Sistema completo de producción, autenticación definitiva y medio de notificación de alarmas (no definidos por el cliente; PEN pendientes en 2.13).</li>
+    <li>Control remoto directo por dirección nacional (confirmado, PER-010).</li>
+    <li>Controlador autónomo en campo: la programación la administra la aplicación (confirmado, RF-021).</li>
+    <li>Operaciones distintas de arranque y detención de bombas (confirmado).</li>
+  </ul>
+  <h3>Pospuesto (ver 2.6)</h3>
+  <p>Notificación por correo, SMS o WhatsApp; integración con protocolos reales; control remoto por dirección nacional; reportes avanzados por región; respaldo y recuperación en producción.</p>
+  <h3>Relación con el sistema mayor</h3>
+  <p>Independiente. Agua en Red se conecta con la simulación mediante INT-001 a INT-003. No depende de otro sistema de la organización en esta versión (<span class="sup">SUPUESTO</span>, por confirmar con el cliente).</p>
+
+  <h3>1.3 Definiciones y abreviaturas</h3>
+  <table>
+    <tr><th style="width:22%">Término</th><th>Significado acordado en el proyecto</th></tr>
+    <tr><td>SRS</td><td>Especificación de requisitos de software.</td></tr>
+    <tr><td>LLM</td><td>Modelo de lenguaje usado como apoyo para producir o revisar código.</td></tr>
+    <tr><td>Simulador</td><td>Componente que representa depósitos y bombas, emite lecturas cada 10 s y permite provocar fallas por escenario. No es equipo real.</td></tr>
+    <tr><td>Lectura válida</td><td>Mensaje INT-001 que cumple RN-011 y se acepta como estado actual del equipo.</td></tr>
+    <tr><td>Pérdida de comunicación</td><td>Estado de un equipo cuando transcurren 30 s sin lectura válida (RN-007).</td></tr>
+    <tr><td>Sin confirmación</td><td>Bandera visible en una orden cuando pasan 20 s desde su envío sin confirmación del estado solicitado (RN-006).</td></tr>
+    <tr><td>Estado desconocido</td><td>Condición de una bomba que estaba encendida cuando perdió comunicación. No significa apagada.</td></tr>
+    <tr><td>Reconocer</td><td>Registrar que el operador recibió la alarma. No cierra la alarma.</td></tr>
+    <tr><td>Cerrar</td><td>Pasar una alarma a RESUELTA con lectura o confirmación del simulador que demuestre la desaparición de la condición (RN-003).</td></tr>
+    <tr><td>Capacidad</td><td>Volumen útil del depósito en litros. Su valor para el simulador es un SUPUESTO (2.10).</td></tr>
+    <tr><td>Instante UTC</td><td>Momento absoluto en tiempo universal coordinado, referencia común de todos los eventos.</td></tr>
+  </table>
+
+  <h3>1.4 Referencias del proyecto</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Documento o evidencia</th><th style="width:36%">Ubicación y fragmento</th></tr>
+    <tr><td><span class="id">FUE-001</span></td><td>Brief del cliente. Patricia Ríos. Versión de Slack.</td><td>Slack, 2 nov 2026 11:35. Fragmento: "Una alarma que nadie atiende no sirve".</td></tr>
+    <tr><td><span class="id">FUE-002</span></td><td>Respuestas del cliente a 17 preguntas. Personaje simulado.</td><td>Slack, 2 nov 2026 15:01 (ver Figura S2), temas P1 a P17 (sección 1.5).</td></tr>
+    <tr><td><span class="id">FUE-003</span></td><td>Mensajes del profesor sobre nomenclatura y solicitud de requerimientos.</td><td>Slack #general 31 oct 2026 (ver Figura S1); WhatsApp 2 nov 2026 11:21 a 11:24.</td></tr>
+    <tr><td><span class="id">FUE-004</span></td><td>Solicitud de requerimientos del equipo.</td><td>2 nov 2026, 10:23 (ver Figura S1), texto citado en 1.1.</td></tr>
+    <tr><td><span class="id">FUE-005</span></td><td>Instrucciones del Segundo Examen Parcial.</td><td>entrada/instrucciones-examen.md</td></tr>
+    <tr><td><span class="id">FUE-006</span></td><td>Plantilla SRS IEEE 830 adaptada (base académica IEEE Std 830-1998).</td><td>entrada/plantilla-srs.md</td></tr>
+    <tr><td><span class="id">FUE-007</span></td><td>Documento de contexto del proyecto.</td><td>entrada/contexto-agua-en-red.md, 3 nov 2026</td></tr>
+    <tr><td><span class="id">FUE-008</span></td><td>Supuestos del equipo: tiempos de cálculo, límites, capacidad y diseño de interfaz.</td><td>Este documento, secciones 2.3, 2.10 y 2.11. No es evidencia del cliente.</td></tr>
+  </table>
+  <p class="nota">Las respuestas del cliente son simuladas por IA. Quedan registradas con modelo y fecha: no es investigación con usuarios reales.</p>
+
+  <h3>1.5 Organización y precedencia</h3>
+  <p>Las secciones 2.1 a 2.14 de este documento son <b>normativas</b> para el incremento 1 cuando el requisito tiene estado CONFIRMADO o un valor aprobado. Los requisitos marcados SUPUESTO son propuestas y no deben implementarse como acuerdo hasta su aprobación. La sección 1 es <b>informativa</b> (evidencia). Ante contradicción entre fuentes, se registra como PEN y se decide con el cliente o el profesor; no se elige una fuente en silencio.</p>
+
+  <h2 id="s2-2">2.2 Descripción general del producto (plantilla 2.1 a 2.6)</h2>
+  <h3>2.2.1 Perspectiva y límites del sistema</h3>
+  <p><b>Tipo de producto:</b> nuevo, de supervisión y operación. <b>Contexto de uso:</b> oficinas de operación y de región; consulta frecuente durante la jornada; conectividad a la red de comunicación de la instalación; tareas de consulta, atención de alarmas y órdenes.</p>
+  <div class="svgwrap">
+    <svg viewBox="0 0 900 340" role="img" aria-label="Diagrama de contexto de Agua en Red">
+      <defs>
+        <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0e5e7a"/>
+        </marker>
+      </defs>
+      <rect x="2" y="2" width="896" height="336" rx="10" fill="#f3fafc" stroke="#8fd0e2"/>
+      <!-- actores -->
+      <rect x="20" y="30" width="170" height="60" rx="8" fill="#fff" stroke="#0e5e7a" stroke-width="1.5"/>
+      <text x="105" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f52">Operador local</text>
+      <text x="105" y="74" text-anchor="middle" font-size="11" fill="#1b2b34">Instalaciones asignadas</text>
+      <rect x="20" y="140" width="170" height="60" rx="8" fill="#fff" stroke="#0e5e7a" stroke-width="1.5"/>
+      <text x="105" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f52">Supervisor regional</text>
+      <text x="105" y="184" text-anchor="middle" font-size="11" fill="#1b2b34">Región; aprueba órdenes</text>
+      <rect x="20" y="250" width="170" height="60" rx="8" fill="#fff" stroke="#0e5e7a" stroke-width="1.5"/>
+      <text x="105" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f52">Dirección nacional</text>
+      <text x="105" y="294" text-anchor="middle" font-size="11" fill="#1b2b34">Límites y auditoría</text>
+      <!-- sistema -->
+      <rect x="300" y="20" width="330" height="290" rx="12" fill="#e3f3f8" stroke="#0e5e7a" stroke-width="2" stroke-dasharray="8 5"/>
+      <text x="465" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f52">Límite del sistema: Agua en Red</text>
+      <rect x="330" y="70" width="270" height="48" rx="6" fill="#fff" stroke="#1f8fb0"/>
+      <text x="465" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#0b3f52">Consulta, alarmas y límites</text>
+      <text x="465" y="107" text-anchor="middle" font-size="10.5" fill="#1b2b34">Reglas RN, permisos PER, auditoría</text>
+      <rect x="330" y="140" width="270" height="48" rx="6" fill="#fff" stroke="#1f8fb0"/>
+      <text x="465" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#0b3f52">Órdenes y programación</text>
+      <text x="465" y="177" text-anchor="middle" font-size="10.5" fill="#1b2b34">Máquina de estados EST-ORD</text>
+      <rect x="330" y="210" width="270" height="48" rx="6" fill="#fff" stroke="#1f8fb0"/>
+      <text x="465" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#0b3f52">Receptor de mensajes</text>
+      <text x="465" y="247" text-anchor="middle" font-size="10.5" fill="#1b2b34">Validación, repetidos, atrasados</text>
+      <!-- simulador -->
+      <rect x="710" y="110" width="170" height="120" rx="8" fill="#fff" stroke="#f2a541" stroke-width="2"/>
+      <text x="795" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a4a00">Simulador</text>
+      <text x="795" y="155" text-anchor="middle" font-size="10.5" fill="#1b2b34">3 instalaciones</text>
+      <text x="795" y="171" text-anchor="middle" font-size="10.5" fill="#1b2b34">6 depósitos, 6 bombas</text>
+      <text x="795" y="187" text-anchor="middle" font-size="10.5" fill="#1b2b34">lectura cada 10 s</text>
+      <text x="795" y="210" text-anchor="middle" font-size="10" fill="#7a4a00">fallas por escenario</text>
+      <!-- flujos actores -->
+      <line x1="190" y1="60" x2="330" y2="90" stroke="#0e5e7a" stroke-width="1.5" marker-end="url(#flecha)"/>
+      <line x1="190" y1="170" x2="330" y2="110" stroke="#0e5e7a" stroke-width="1.5" marker-end="url(#flecha)"/>
+      <line x1="190" y1="280" x2="330" y2="250" stroke="#0e5e7a" stroke-width="1.5" marker-end="url(#flecha)"/>
+      <text x="236" y="72" font-size="9.5" fill="#0b3f52">F1 consulta y acciones</text>
+      <text x="236" y="236" font-size="9.5" fill="#0b3f52">F2 consulta y auditoría</text>
+      <!-- flujos simulador -->
+      <line x1="600" y1="180" x2="710" y2="180" stroke="#f2a541" stroke-width="2" marker-end="url(#flecha)" marker-start="none"/>
+      <line x1="710" y1="150" x2="600" y2="150" stroke="#0e5e7a" stroke-width="2" marker-end="url(#flecha)"/>
+      <text x="606" y="140" font-size="9" fill="#0b3f52">INT-001 lectura</text>
+      <text x="610" y="198" font-size="9" fill="#0b3f52">INT-002 orden</text>
+      <text x="610" y="222" font-size="9" fill="#0b3f52">INT-003 confirma</text>
+    </svg>
+  </div>
+  <p class="leyenda">Figura 1. Diagrama de contexto. F1: el operador consulta, reconoce alarmas y solicita órdenes; el supervisor aprueba y propone límites; dirección nacional consulta y aprueba límites. Simulador a aplicación: INT-001 lecturas cada 10 s. Aplicación a simulador: INT-002 órdenes. Simulador a aplicación: INT-003 confirmaciones de estado. Diagrama hecho por el equipo; sin imágenes externas.</p>
+
+  <table>
+    <tr><th style="width:24%">Aspecto del entorno</th><th>Contenido acordado y referencia</th></tr>
+    <tr><td>Sistema e interfaces humanas</td><td>Pantallas de consulta, alarmas, órdenes, límites y auditoría por rol (INT-004). Acciones y reportes por rol en 2.7.</td></tr>
+    <tr><td>Hardware</td><td>Ninguno real. Los equipos son el simulador: depósitos con nivel y bombas con estado y modo (local o remoto). <span class="conf">CONFIRMADO</span> (RES-001).</td></tr>
+    <tr><td>Software externo</td><td>Ninguno definido. Medio de notificación de alarmas no definido (PEN-007). <span class="pend">PENDIENTE</span>.</td></tr>
+    <tr><td>Comunicación</td><td>Mensajes JSON sobre la red de la demostración, definidos en 2.3. Protocolo impuesto: ninguno (RES-003). Sin conexión: la aplicación muestra desconexión y no supone estados (RF-019, RF-020).</td></tr>
+    <tr><td>Memoria y almacenamiento</td><td>Volumen en 2.6.5. Límites de RAM y disco no definidos: <span class="pend">PENDIENTE</span> (se fijan con la arquitectura, DEC-003).</td></tr>
+    <tr><td>Operación</td><td>Horario de uso normal; modos de equipo: remoto y manual. Tareas automáticas: verificación de comunicación cada 1 s, evaluación de escalamiento cada 1 s y ejecución de órdenes vencidas en su hora. Respaldo y recuperación: <span class="sup">SUPUESTO</span>, en fase de producción.</td></tr>
+    <tr><td>Adaptación a cada sede</td><td>Zona horaria, catálogo de equipos y límites por instalación. Los estados de las tres instalaciones no se nombraron (<span class="pend">PENDIENTE</span>, PEN-008).</td></tr>
+  </table>
+
+  <h3>2.2.2 Funciones principales</h3>
+  <table>
+    <tr><th style="width:30%">Capacidad</th><th style="width:20%">Quién la usa</th><th>Resultado y RF relacionados</th></tr>
+    <tr><td>Consultar instalaciones, depósitos y bombas</td><td>Los tres roles, según alcance</td><td>Estado visible con última lectura y advertencia. RF-001, RF-002, RF-019.</td></tr>
+    <tr><td>Vigilar límites y abrir alarmas</td><td>Sistema</td><td>Alarma con responsable asignado. RF-003, RF-004, RF-005.</td></tr>
+    <tr><td>Atender y cerrar alarmas</td><td>Operador local; supervisor (escalamiento)</td><td>Reconocimiento, hallazgo, acción y cierre con evidencia. RF-006, RF-007, RF-008.</td></tr>
+    <tr><td>Gestionar límites</td><td>Supervisor (propone); dirección (aprueba)</td><td>Cambio con cuatro datos de auditoría. RF-009.</td></tr>
+    <tr><td>Programar y ejecutar arranque o detención</td><td>Operador, supervisor, sistema</td><td>Orden con estado y confirmación. RF-010 a RF-017, RF-021.</td></tr>
+    <tr><td>Bloquear y explicar órdenes</td><td>Sistema</td><td>Bloqueo por modo manual o nivel con motivo. RF-014, RF-018.</td></tr>
+    <tr><td>Auditar y consultar historial</td><td>Dirección nacional</td><td>Eventos append-only y reportes. RF-022 a RF-025.</td></tr>
+    <tr><td>Simular equipos y fallas</td><td>Equipo del proyecto (demostración)</td><td>Escenarios provocables. RF-026, RF-027, RF-028.</td></tr>
+  </table>
+  <p>Criterio de organización: por capacidad, con cada requisito definido una sola vez en 2.4 y referido en las demás vistas.</p>
+
+  <h3>2.2.3 Características de los usuarios (plantilla 2.3)</h3>
+  <table>
+    <tr><th style="width:20%">Rol</th><th style="width:34%">Tareas y frecuencia</th><th>Características y necesidades</th></tr>
+    <tr><td>Operador local</td><td>Consulta sus instalaciones varias veces al día; atiende alarmas; solicita arranques y ejecuta detenciones.</td><td>Necesita ver de inmediato si un dato es actual. Idioma: español. Accesibilidad: <span class="sup">SUPUESTO</span> sin requisitos adicionales (por confirmar).</td></tr>
+    <tr><td>Supervisor regional</td><td>Revisa alarmas escaladas; aprueba órdenes; propone cambios de límites.</td><td>Requiere la lista de pendientes de aprobación y no puede aprobar sus propias solicitudes.</td></tr>
+    <tr><td>Dirección nacional</td><td>Consulta todas las instalaciones; reportes consolidados; auditoría; aprueba límites.</td><td>Requiere orden cronológico nacional con zona horaria visible (RF-024).</td></tr>
+  </table>
+  <p>Una persona puede tener más de un rol. <span class="sup">SUPUESTO</span>: los permisos se combinan como unión de acciones permitidas, salvo la prohibición de aprobar la propia solicitud, que prevalece (PER-011). Pendiente de confirmación.</p>
+
+  <h3>2.2.4 Restricciones generales (plantilla 2.4)</h3>
+  <table>
+    <tr><th style="width:30%">Condición y fuente</th><th>Efecto sobre el producto</th><th style="width:16%">Requisito</th></tr>
+    <tr><td>No hay acceso a equipos reales en esta etapa (FUE-002, P1).</td><td>Toda la verificación de comunicación y fallas se hace con el simulador. Debe decirse en la propuesta.</td><td><span class="id">RES-001</span></td></tr>
+    <tr><td>El alcance de simulación debe aprobarse por escrito por el profesor y el cliente (FUE-002, P1).</td><td>Sin aprobación, el incremento no debe presentarse como autorizado.</td><td><span class="id">RES-002</span></td></tr>
+    <tr><td>Equipos con lectura cada 10 s (FUE-002, P2). Es condición de la simulación, no de la infraestructura real.</td><td>Los umbrales de 30 s y 20 s se calculan como 3 y 2 ciclos.</td><td><span class="id">RES-003</span></td></tr>
+    <tr><td>Interfaz sin protocolo impuesto; documentar formato (FUE-002, P3).</td><td>Se documenta JSON en 2.3; no se implementan varios protocolos.</td><td><span class="id">RES-004</span></td></tr>
+    <tr><td>Auditoría sin borrado ni sobrescritura (FUE-002, P14).</td><td>Correcciones como eventos nuevos; límites de protección en CAL-001.</td><td><span class="id">RES-005</span></td></tr>
+    <tr><td>Tiempos en UTC y hora local por instalación (FUE-002, P15).</td><td>Todo evento guarda instante UTC y zona de la instalación.</td><td><span class="id">RES-006</span></td></tr>
+  </table>
+
+  <h3>2.2.5 Suposiciones y dependencias (plantilla 2.5)</h3>
+  <table>
+    <tr><th style="width:10%">ID y tipo</th><th>Condición o dependencia</th><th style="width:34%">Impacto y confirmación</th></tr>
+    <tr><td><span class="id">SUP-01</span> suposición</td><td>La simulación con 6 depósitos y 6 bombas es aprobada por el profesor.</td><td>Si no se aprueba, no se inicia la construcción de la demostración. Responsable: equipo. Evidencia: 6.5.</td></tr>
+    <tr><td><span class="id">SUP-02</span> suposición</td><td>Capacidad de cada depósito simulado: 10 000 L.</td><td>Afecta la conversión de porcentaje a litros. Confirmar con cliente.</td></tr>
+    <tr><td><span class="id">SUP-03</span> suposición</td><td>La zona horaria de cada instalación es una zona IANA conocida (estados por definir).</td><td>Sin zona no se aceptan horas locales (RN-012).</td></tr>
+    <tr><td><span class="id">DEP-01</span> dependencia</td><td>Un entorno de ejecución para la aplicación y el simulador (lenguaje y tecnología por decidir, DEC-003).</td><td>Bloquea la construcción; decidir en la semana 1.</td></tr>
+    <tr><td><span class="id">DEP-02</span> dependencia</td><td>Medio de notificación de alarmas (correo, SMS o WhatsApp), no definido por el cliente.</td><td>Bloquea solo la notificación externa; la alarma se muestra en pantalla en el incremento 1.</td></tr>
+  </table>
+
+  <h3>2.2.6 Distribución por versiones (plantilla 2.6)</h3>
+  <table>
+    <tr><th style="width:24%">ID del requisito</th><th style="width:22%">Versión prevista</th><th>Motivo y acuerdo</th></tr>
+    <tr><td>RF-001 a RF-028 y RF-029 (flujos principales y comunicación)</td><td>Actual · incremento 1</td><td>Consulta, lecturas, alarmas, órdenes, pérdida de comunicación y fallas, como pide el cliente en P16 y P17.</td></tr>
+    <tr><td>Notificación externa de alarmas</td><td>Futura</td><td>Medio no definido (PEN-007).</td></tr>
+    <tr><td>Control remoto por dirección nacional</td><td>Sin fecha</td><td>Excluido por el cliente en esta versión (P7).</td></tr>
+    <tr><td>Reportes regionales avanzados</td><td>Futura</td><td>Mínimo exigido en P7 son reportes consolidados de dirección.</td></tr>
+  </table>
+  <p>Regla de alcance para la LLM: implementar solo los IDs aprobados para el incremento. Todo requisito adicional se registra como CAM antes de convertirse en código.</p>
+
+  <h2 id="s2-3">2.3 Interfaces externas (plantilla 3.1)</h2>
+  <p>Propuesta del equipo (<span class="sup">SUPUESTO</span> de diseño, requisito <span class="conf">CONFIRMADO</span> de documentar, P3). Se usa JSON sobre una conexión de mensajes por equipo. Se justifica por su legibilidad para la revisión del docente, su facilidad de validación con esquema y su independencia de un protocolo industrial que el cliente no puede confirmar sin documentación técnica.</p>
+
+  <h3>INT-001 · Lectura del simulador a la aplicación</h3>
+  <table>
+    <tr><th style="width:24%">Campo</th><th>Definición</th></tr>
+    <tr><td>Tipo y propósito</td><td>Software (comunicación). Cada depósito envía su nivel y cada bomba su estado y modo cada 10 s.</td></tr>
+    <tr><td>Fuente y versión</td><td>FUE-002 (P2, P3); especificación propia versión 1.0.</td></tr>
+    <tr><td>Origen y destino</td><td>Simulador de un equipo → receptor de mensajes de la aplicación.</td></tr>
+    <tr><td>Entradas (campos)</td><td><code>version_proto</code> texto fijo "1.0"; <code>tipo</code> "lectura"; <code>equipo_id</code> identificador único (texto, patrón INST-NN-DEP-NN o INST-NN-BOM-NN); <code>equipo_tipo</code> "deposito" o "bomba"; <code>secuencia</code> entero ≥ 1, creciente por equipo; <code>sello_utc</code> cadena ISO 8601 terminada en Z; <code>zona_instalacion</code> nombre IANA de la instalación; <code>nivel_pct</code> decimal 0.0 a 100.0 (obligatorio en depósito, nulo en bomba); <code>estado_bomba</code> "encendida", "apagada" o "falla" (obligatorio en bomba, nulo en depósito); <code>modo</code> "remoto" o "manual" (obligatorio en bomba, nulo en depósito).</td></tr>
+    <tr><td>Salidas</td><td>No hay respuesta por mensaje. La aplicación registra el resultado (aceptada, rechazada o descartada) en auditoría técnica.</td></tr>
+    <tr><td>Secuencia y tiempo</td><td>Disparador: ciclo del simulador. Frecuencia: 10 s. Plazo de aceptación: sello no mayor a 30 s de antigüedad respecto al reloj del servidor (RN-011). Timeout de pérdida: 30 s sin lectura válida (RN-007).</td></tr>
+    <tr><td>Validación y acceso</td><td>Reglas RN-011 a RN-013; sin autenticación de equipo en incremento 1 (<span class="pend">PENDIENTE</span>, CAL-004).</td></tr>
+  </table>
+  <p><b>Ejemplo sintético válido (depósito):</b></p>
+  <pre>{
+  "version_proto": "1.0",
+  "tipo": "lectura",
+  "equipo_id": "INST-01-DEP-01",
+  "equipo_tipo": "deposito",
+  "secuencia": 4812,
+  "sello_utc": "2026-11-03T15:00:10Z",
+  "zona_instalacion": "America/Mexico_City",
+  "nivel_pct": 62.5,
+  "estado_bomba": null,
+  "modo": null
+}</pre>
+  <p><b>Ejemplo sintético inválido:</b> el mismo mensaje con <code>"nivel_pct": 104.0</code> se rechaza con ERR-005 (valor fuera de rango). Los datos son ficticios.</p>
+
+  <h3>INT-002 · Orden de la aplicación al simulador</h3>
+  <pre>{
+  "tipo": "comando",
+  "orden_id": "6f1c2a9e-3b7d-4c51-8e0a-2d9f47b1c0aa",
+  "intento": 1,
+  "equipo_id": "INST-01-BOM-02",
+  "accion": "arrancar",
+  "duracion_s": 3600,
+  "sello_utc": "2026-11-03T15:05:00Z"
+}</pre>
+  <p>Campos: <code>orden_id</code> UUID generado por la aplicación al crear la orden (obligatorio, no reutilizable para otra orden); <code>intento</code> entero ≥ 1; <code>accion</code> "arrancar" o "detener"; <code>duracion_s</code> entero obligatorio para arranque con duración, nulo en detención. El intento se incrementa solo por reenvío manual (RN-010).</p>
+
+  <h3>INT-003 · Confirmación del simulador a la aplicación</h3>
+  <pre>{
+  "tipo": "confirmacion",
+  "orden_id": "6f1c2a9e-3b7d-4c51-8e0a-2d9f47b1c0aa",
+  "equipo_id": "INST-01-BOM-02",
+  "resultado": "estado_confirmado",
+  "estado_resultante": "encendida",
+  "sello_utc": "2026-11-03T15:05:02Z"
+}</pre>
+  <p>Valores de <code>resultado</code>: "recibida" (acuse sin cambio de estado), "estado_confirmado" (el estado solicitado ya es el de la bomba), "modo_manual" (rechazada en campo), "duplicada" (orden ya procesada; se devuelve el resultado original). Solo "estado_confirmado" permite la transición a EJECUTADA (RN-005).</p>
+
+  <h3>Reglas para mensajes inválidos, repetidos y atrasados</h3>
+  <table>
+    <tr><th style="width:18%">Caso</th><th>Criterio y respuesta del receptor</th><th style="width:12%">Evidencia</th></tr>
+    <tr><td>Inválido</td><td>JSON mal formado; campo obligatorio faltante o adicional; <code>equipo_id</code> no registrado o deshabilitado; <code>nivel_pct</code> fuera de 0.0 a 100.0; <code>sello_utc</code> sin Z o con formato no ISO; <code>zona_instalacion</code> no válida. No se actualiza la última lectura. Código ERR-005.</td><td>Auditoría técnica con motivo. No altera el estado del equipo.</td></tr>
+    <tr><td>Repetido, mismo contenido</td><td>Mismo <code>equipo_id</code> y <code>secuencia</code> con todos los campos iguales. Se descarta sin efecto (idempotencia de lectura). Código interno ERR-006 (sin mensaje al usuario).</td><td>Contador de duplicados.</td></tr>
+    <tr><td>Repetido, contenido distinto</td><td>Mismo <code>equipo_id</code> y <code>secuencia</code> con campos distintos. Se rechaza el segundo mensaje y se registra como conflicto. ERR-006.</td><td>Evento de auditoría de integridad.</td></tr>
+    <tr><td>Atrasado</td><td>Sello con más de 30 s de antigüedad respecto al reloj del servidor, o <code>secuencia</code> menor que la última aceptada del mismo equipo. Se guarda como histórico, no cambia el estado actual ni la fecha de última lectura válida. ERR-007.</td><td>Evento de auditoría con ambos sellos.</td></tr>
+    <tr><td>Futuro</td><td>Sello más de 5 s adelantado respecto al reloj del servidor. Se trata como inválido (ERR-005). <span class="sup">SUPUESTO</span>.</td><td>Auditoría técnica.</td></tr>
+  </table>
+
+  <h3>Idempotencia de órdenes</h3>
+  <p>La aplicación genera <code>orden_id</code> una sola vez. El simulador guarda los <code>orden_id</code> procesados y responde con el resultado original a cualquier repetición, sin ejecutar otra vez. Si la aplicación no recibe INT-003 en 20 s, muestra "sin confirmación" y conserva el último estado conocido (RN-006); <b>no reenvía automáticamente</b>. Un reenvío manual del operador o supervisor usa el mismo <code>orden_id</code> con <code>intento</code> incrementado, y solo se permite si la orden no está EJECUTADA ni NO EJECUTADA. Así el simulador no ejecuta dos veces la misma orden (CAL-002).</p>
+
+  <h3>INT-004 · Interfaz humana (pantallas)</h3>
+  <table>
+    <tr><th style="width:24%">Pantalla</th><th>Contenido obligatorio y estados</th></tr>
+    <tr><td>Instalación</td><td>Equipos con nivel o estado, última lectura con fecha de recepción en UTC y en hora local con zona. Banderas: "desactualizado" (30 s), "sin comunicación" (equipo o instalación), "estado desconocido" (bomba). Modo manual visible en cada bomba. Estados: vacío, cargando, con datos, sin resultados y sin permiso.</td></tr>
+    <tr><td>Alarmas</td><td>Lista por responsable, con estado (ABIERTA, RECONOCIDA, ESCALADA, RESUELTA), antigüedad y campos de registro (hallazgo, acción). Botones: reconocer, registrar acción, solicitar cierre. El cierre muestra la lectura que lo evidencia o indica que la condición sigue activa.</td></tr>
+    <tr><td>Órdenes</td><td>Lista con estado (EST-ORD) y bandera "sin confirmación"; motivo de bloqueo o no ejecución; último estado conocido con su fecha. Acciones: solicitar, aprobar (solo supervisor distinto del solicitante), detener (operador responsable).</td></tr>
+    <tr><td>Límites</td><td>Tabla por depósito con porcentajes y litros; cambios pendientes; valor anterior y nuevo; solicitante y aprobador. Sin edición para operador local.</td></tr>
+    <tr><td>Auditoría y reportes (dirección)</td><td>Eventos ordenados por instante UTC, con hora local y zona de cada instalación. Filtros por instalación y tipo de evento. Sin botones de borrado o edición.</td></tr>
+  </table>
+  <p class="leyenda">Reglas de foco y mensajes: el mensaje de error aparece junto al campo afectado y el foco se mueve a ese campo. Detalle de accesibilidad en CAL-003.</p>
+
+  <h2 id="s2-4">2.4 Requisitos funcionales (plantilla 3.2)</h2>
+  <p>Prioridad: <b>A</b> alta (indispensable para la entrega), <b>M</b> media (importante y negociable), <b>B</b> baja (deseable). Estado: <span class="conf">CONFIRMADO</span> por el cliente o <span class="sup">SUPUESTO</span> del equipo. Cada enunciado sigue la forma "Cuando [condición], el sistema deberá [acción observable]". La fuente indica el mensaje. Los criterios de aceptación están en 2.12.</p>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Requisito</th><th style="width:6%">Prio.</th><th style="width:24%">Fuente</th><th style="width:13%">Estado</th></tr>
+    <tr><td><span class="id">RF-001</span></td><td>Cuando un usuario autenticado consulte instalaciones, el sistema deberá mostrar solo las instalaciones permitidas por su rol (PER-001 a PER-003).</td><td>A</td><td>FUE-001 (consultar sin llamar); FUE-002, P7, 2 nov 15:01</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-002</span></td><td>Cuando se muestre un equipo, el sistema deberá mostrar su última lectura válida con su instante de recepción UTC y hora local con zona, y mostrar "desactualizada" cuando su antigüedad sea mayor a 30 s.</td><td>A</td><td>FUE-001 ("ver siempre la última lectura y cuándo se recibió"); FUE-002, P12</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-003</span></td><td>Cuando llegue un mensaje INT-001, el sistema deberá validarlo con RN-011 a RN-013 y actualizar la última lectura válida o registrar el rechazo, sin modificar otros equipos.</td><td>A</td><td>FUE-002, P2 y P3</td><td><span class="conf">CONFIRMADO</span> (requisito); <span class="sup">SUPUESTO</span> (formato)</td></tr>
+    <tr><td><span class="id">RF-004</span></td><td>Cuando una lectura válida cruce un límite de su depósito en la tabla 2.10, el sistema deberá abrir una alarma con tipo de límite, valor medido y fecha de la lectura.</td><td>A</td><td>FUE-001 ("que el sistema advierta cuando algo salga de los límites"); FUE-002, P4</td><td><span class="conf">CONFIRMADO</span> (valores: <span class="sup">SUPUESTO</span>)</td></tr>
+    <tr><td><span class="id">RF-005</span></td><td>Cuando se abra una alarma, el sistema deberá asignarla al operador responsable de la instalación.</td><td>A</td><td>FUE-002, P6</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-006</span></td><td>Cuando el operador reconozca una alarma, el sistema deberá guardar quién la reconoció, la fecha, lo encontrado y la acción realizada, y deberá mantenerla en estado distinto de RESUELTA.</td><td>A</td><td>FUE-002, P5</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-007</span></td><td>Cuando una alarma siga sin reconocer a los 2 min de su generación, o siga sin resolverse a los 5 min aunque esté reconocida, el sistema deberá notificar al supervisor regional, sin quitar la responsabilidad ni reiniciar el historial.</td><td>A</td><td>FUE-002, P6</td><td><span class="conf">CONFIRMADO</span> (tiempos); medio de notificación <span class="sup">SUPUESTO</span></td></tr>
+    <tr><td><span class="id">RF-008</span></td><td>Cuando el operador solicite cerrar una alarma, el sistema deberá cerrarla solo si existe una lectura válida posterior a su generación que muestre la condición fuera de límite ya ausente (RN-003); en otro caso deberá mantenerla abierta.</td><td>A</td><td>FUE-002, P5; FUE-001 ("resolución verificada")</td><td><span class="conf">CONFIRMADO</span> (sensor sin lectura: <span class="pend">PEN-003</span>)</td></tr>
+    <tr><td><span class="id">RF-009</span></td><td>Cuando el supervisor regional proponga un cambio de límite, el sistema deberá registrar la propuesta; cuando dirección nacional la apruebe, deberá aplicar el valor nuevo y guardar solicitante, aprobador, valor anterior, valor nuevo y fecha (RN-010).</td><td>A</td><td>FUE-002, P4</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-010</span></td><td>Cuando el operador local solicite el arranque de una bomba con duración, el sistema deberá crear una orden en EST-ORD-01 PENDIENTE DE APROBACIÓN, visible solo para el supervisor regional de la región.</td><td>A</td><td>FUE-002, P8, P9</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-011</span></td><td>Cuando el supervisor regional apruebe una orden de arranque y no sea su solicitante, el sistema deberá pasarla a EST-ORD-02 PROGRAMADA con el aprobador y la fecha.</td><td>A</td><td>FUE-002, P8</td><td><span class="conf">CONFIRMADO</span> (caso del supervisor solicitante: <span class="pend">PEN-002</span>)</td></tr>
+    <tr><td><span class="id">RF-012</span></td><td>Cuando el operador responsable solicite detener una bomba, el sistema deberá crear la orden y dejarla PROGRAMADA sin aprobación previa.</td><td>A</td><td>FUE-002, P8</td><td><span class="conf">CONFIRMADO</span> (detención programada: <span class="pend">PEN-001</span>)</td></tr>
+    <tr><td><span class="id">RF-013</span></td><td>Cuando una orden aprobada cambie de bomba, horario o duración, el sistema deberá regresarla a EST-ORD-01 y exigir una nueva aprobación de un supervisor distinto del solicitante.</td><td>A</td><td>FUE-002, P8</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-014</span></td><td>Cuando llegue la hora de una orden PROGRAMADA, el sistema deberá verificar RN-004; si todas se cumplen, deberá enviar INT-002 y pasar a EST-ORD-03 ENVIADA; si una falla, deberá pasar a EST-ORD-07 NO EJECUTADA con el motivo.</td><td>A</td><td>FUE-002, P9</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-015</span></td><td>Cuando se intente programar una orden sobre una bomba que tenga otra orden activa incompatible en el mismo intervalo, el sistema deberá rechazar la nueva con ERR-009 y no alterar la existente.</td><td>A</td><td>FUE-002, P9</td><td><span class="conf">CONFIRMADO</span> (criterio de incompatibilidad: <span class="sup">SUPUESTO</span>)</td></tr>
+    <tr><td><span class="id">RF-016</span></td><td>Cuando llegue INT-003 con resultado "recibida", el sistema deberá pasar a EST-ORD-04 RECIBIDA; cuando llegue con "estado_confirmado", deberá pasar a EST-ORD-05 EJECUTADA. Ninguna otra señal produce EJECUTADA.</td><td>A</td><td>FUE-002, P10</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-017</span></td><td>Cuando pasen 20 s desde el envío de una orden sin INT-003 con estado confirmado, el sistema deberá mostrar "sin confirmación", conservar el último estado conocido y su fecha, y no reenviar la orden automáticamente.</td><td>A</td><td>FUE-002, P10</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-018</span></td><td>Cuando una bomba esté en modo manual, el sistema deberá bloquear toda orden remota, incluida la detención, mostrar el modo manual y registrar la solicitud bloqueada con su motivo (ERR-002).</td><td>A</td><td>FUE-002, P11</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-019</span></td><td>Cuando pasen 30 s sin lectura válida de un equipo, el sistema deberá marcarlo sin comunicación; cuando todos los equipos de una instalación estén en esa condición, deberá marcar la instalación con pérdida de comunicación.</td><td>A</td><td>FUE-001; FUE-002, P12</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-020</span></td><td>Cuando una bomba que estaba encendida pierda comunicación, el sistema deberá mostrarla con EST-COM-03 ESTADO DESCONOCIDO y no deberá indicar que se detuvo.</td><td>A</td><td>FUE-002, P13</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-021</span></td><td>Cuando llegue la hora de una orden PROGRAMADA sin comunicación reciente, el sistema deberá pasarla a EST-ORD-07 NO EJECUTADA con motivo "falta de comunicación" y, al reconectarse, no deberá ejecutarla.</td><td>A</td><td>FUE-002, P13</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-022</span></td><td>Cuando ocurra un evento relevante (cambio de límite, alarma, orden, bloqueo, mensaje rechazado o corrección), el sistema deberá registrar un evento de auditoría con actor, instante UTC, zona y motivo, sin permitir borrarlo ni sobrescribirlo.</td><td>A</td><td>FUE-002, P14</td><td><span class="conf">CONFIRMADO</span> (mecanismo: CAL-001)</td></tr>
+    <tr><td><span class="id">RF-023</span></td><td>Cuando un dato registrado deba corregirse, el sistema deberá agregar un evento nuevo que referencie el original, sin modificarlo.</td><td>M</td><td>FUE-002, P14</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-024</span></td><td>Cuando se muestre un evento, el sistema deberá presentar su hora local con la zona de la instalación y su instante UTC; en la vista nacional deberá ordenar los eventos por instante UTC y, en empate, por <code>equipo_id</code> y <code>secuencia</code>.</td><td>A</td><td>FUE-002, P15</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-025</span></td><td>Cuando dirección nacional solicite un reporte consolidado, el sistema deberá mostrar alarmas, órdenes y eventos de todas las instalaciones en el rango pedido.</td><td>M</td><td>FUE-002, P7</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-026</span></td><td>Cuando el operador de demostración active un escenario de falla, el simulador deberá producir el comportamiento de falla definido en 2.9.2 sin depender de números aleatorios.</td><td>A</td><td>FUE-002, P1</td><td><span class="conf">CONFIRMADO</span></td></tr>
+    <tr><td><span class="id">RF-027</span></td><td>Cuando inicie la simulación, el sistema deberá representar 3 instalaciones, 6 depósitos y 6 bombas, con lecturas cada 10 s identificadas por equipo, fecha y hora.</td><td>A</td><td>FUE-002, P2</td><td><span class="conf">CONFIRMADO</span> (propuesta del cliente; aprobación del profesor pendiente)</td></tr>
+    <tr><td><span class="id">RF-028</span></td><td>Cuando se entregue el incremento, el equipo deberá documentar el formato de INT-001 a INT-003, la identificación de equipos y el tratamiento de mensajes inválidos, repetidos y atrasados.</td><td>A</td><td>FUE-002, P3</td><td><span class="conf">CONFIRMADO</span> (requisito); diseño en 2.3 <span class="sup">SUPUESTO</span></td></tr>
+  </table>
+
+  <h2 id="s2-5">2.5 Reglas de negocio (RN)</h2>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Regla</th><th style="width:20%">Fuente</th></tr>
+    <tr><td><span class="id">RN-001</span></td><td>Si una lectura de nivel está fuera de los límites de la tabla 2.10, entonces se abre o se mantiene la alarma de ese límite. Si está dentro, no se crea alarma nueva.</td><td>FUE-002, P4; valores <span class="sup">SUPUESTO</span></td></tr>
+    <tr><td><span class="id">RN-002</span></td><td>Si una alarma está ABIERTA durante 2 min sin reconocer, o 5 min desde su generación sin resolverse, entonces se escala al supervisor regional. De lo contrario, no se escala. El escalamiento no cambia el responsable ni el historial.</td><td>FUE-002, P6</td></tr>
+    <tr><td><span class="id">RN-003</span></td><td>Si una alarma se pide cerrar y existe lectura válida posterior a su generación que muestre el nivel dentro de límites, entonces pasa a RESUELTA y guarda esa lectura. De lo contrario, queda abierta con el mensaje "condición activa".</td><td>FUE-002, P5; PEN-003</td></tr>
+    <tr><td><span class="id">RN-004</span></td><td>Si una orden llega a su hora, entonces se ejecutan las verificaciones en este orden: (1) aprobación cuando se requiere; (2) comunicación reciente (última lectura válida con antigüedad ≤ 30 s); (3) bomba disponible y en modo remoto; (4) nivel dentro de los límites de arranque de la tabla 2.10 (para arranque). Si una falla, la orden se marca NO EJECUTADA con el primer motivo que falló.</td><td>FUE-002, P9; orden <span class="sup">SUPUESTO</span></td></tr>
+    <tr><td><span class="id">RN-005</span></td><td>Si llega INT-003 con "estado_confirmado" para la orden, entonces la orden pasa a EJECUTADA. Alcanzar un nivel de agua no confirma el arranque y no cambia el estado.</td><td>FUE-002, P10</td></tr>
+    <tr><td><span class="id">RN-006</span></td><td>Si pasan 20 s desde el envío sin INT-003 con estado confirmado, entonces se muestra "sin confirmación" con el último estado conocido y su fecha. No se reenvía.</td><td>FUE-002, P10</td></tr>
+    <tr><td><span class="id">RN-007</span></td><td>Si pasan 30 s sin lectura válida de un equipo, entonces el equipo pasa a EST-COM-02. Si todos los equipos de una instalación están en EST-COM-02, entonces la instalación se muestra con pérdida de comunicación.</td><td>FUE-002, P12</td></tr>
+    <tr><td><span class="id">RN-008</span></td><td>Si una orden PROGRAMADA llega a su hora sin comunicación reciente, entonces no se ejecuta, pasa a NO EJECUTADA con motivo "falta de comunicación" y no se ejecuta al reconectarse.</td><td>FUE-002, P13</td></tr>
+    <tr><td><span class="id">RN-009</span></td><td>Si el solicitante de una orden o de un cambio de límite es el mismo que el aprobador, entonces la aprobación se rechaza con ERR-010.</td><td>FUE-002, P8, P4</td></tr>
+    <tr><td><span class="id">RN-010</span></td><td>Si un cambio de límite se aprueba, entonces se guarda solicitante, aprobador, valor anterior, valor nuevo, fecha UTC y zona. Si el reenvío manual de una orden ocurre, el intento se incrementa y el <code>orden_id</code> se conserva.</td><td>FUE-002, P4, P10</td></tr>
+    <tr><td><span class="id">RN-011</span></td><td>Si llega un mensaje INT-001, entonces se acepta solo si cumple el esquema (2.3), el sello es no mayor a 30 s de antigüedad ni a 5 s de adelanto, y la secuencia es mayor que la última aceptada de ese equipo. En otro caso se rechaza o se marca como atrasado o repetido según 2.3.</td><td>FUE-002, P3; valores <span class="sup">SUPUESTO</span></td></tr>
+    <tr><td><span class="id">RN-012</span></td><td>Si una hora local llega sin zona o sin desplazamiento UTC, entonces el evento se rechaza. Se usa siempre el instante UTC para ordenar.</td><td>FUE-002, P15</td></tr>
+    <tr><td><span class="id">RN-013</span></td><td>Si una bomba está en modo manual, entonces toda orden remota se bloquea, incluida la detención (ERR-002).</td><td>FUE-002, P11</td></tr>
+  </table>
+
+  <h2 id="s2-6">2.6 Datos y conservación (plantilla 3.4)</h2>
+  <table>
+    <tr><th style="width:12%">ID</th><th>Entidad y significado</th><th style="width:30%">Conservación</th></tr>
+    <tr><td><span class="id">DAT-001</span></td><td>Instalación: identificador, estado, zona IANA, operador responsable y región.</td><td>Mientras tenga equipos o registros.</td></tr>
+    <tr><td><span class="id">DAT-002</span></td><td>Equipo (depósito o bomba): identificador, instalación, tipo, capacidad (depósitos), límites vigentes.</td><td>Mientras tenga registros.</td></tr>
+    <tr><td><span class="id">DAT-003</span></td><td>Lectura: mensaje aceptado o rechazado con sello UTC, zona, secuencia y valor.</td><td>30 días desde su recepción (FUE-002, P14).</td></tr>
+    <tr><td><span class="id">DAT-004</span></td><td>Límite: valor, equipo, valor anterior, solicitante, aprobador, fecha.</td><td>1 año (historial de límites).</td></tr>
+    <tr><td><span class="id">DAT-005</span></td><td>Alarma: tipo, generación, responsable, reconocimiento, escalamientos, hallazgo, acción, cierre y lectura de cierre copiada.</td><td>1 año (FUE-002, P14); copia de lectura: <span class="pend">PEN-005</span>.</td></tr>
+    <tr><td><span class="id">DAT-006</span></td><td>Orden: <code>orden_id</code>, solicitante, aprobador, acción, bomba, hora, duración, estado y motivos, intentos.</td><td>1 año.</td></tr>
+    <tr><td><span class="id">DAT-007</span></td><td>Evento de auditoría: actor, acción, instante UTC, zona, antes, después, motivo, referencia al evento anterior.</td><td>1 año; sin borrado por usuarios.</td></tr>
+  </table>
+
+  <h3>Volumen y consecuencias de los plazos</h3>
+  <div>
+    <div class="kpi"><b>103 680</b> lecturas al día</div>
+    <div class="kpi"><b>3 110 400</b> lecturas en 30 días (≈ 3.1 millones)</div>
+    <div class="kpi"><b>37 843 200</b> lecturas en 1 año, si se conservaran (no es el plazo propuesto)</div>
+  </div>
+  <p>Cálculo: 12 equipos (6 depósitos y 6 bombas) × 1 lectura cada 10 s = 12 × 8 640 = 103 680 lecturas al día; × 30 días = 3 110 400. Con la base de 30 días, el almacenamiento de lecturas se mantiene en unos 3 millones de filas en la demostración. El volumen de alarmas, órdenes y auditoría depende de los eventos, no de la lectura; se estima en la demostración con datos ficticios y se mide, no se calcula. Consecuencia: la consulta histórica de lecturas de más de 30 días no existe; por eso la copia de la lectura de cierre dentro de la alarma es necesaria (PEN-005).</p>
+  <p><b>Protección de la auditoría:</b> <span class="sup">SUPUESTO</span> de implementación. La tabla de auditoría es solo de inserción para la aplicación; cada evento guarda el hash del evento anterior para detectar alteraciones. <b>Límite:</b> quien administre la base de datos puede modificarla; el hash detecta la modificación pero no la impide. No se promete un registro absolutamente inmodificable (CAL-001).</p>
+
+  <h3>Zonas horarias</h3>
+  <p>Cada evento guarda <code>sello_utc</code> y la zona IANA de su instalación. La pantalla muestra hora local con la zona y el UTC. La vista nacional ordena por UTC. Las horas locales sin desplazamiento se rechazan (RN-012). Un cambio de horario que genere horas repetidas se resuelve por el desplazamiento explícito del mensaje, nunca por la hora local sola.</p>
+
+  <h3>Reglas comunes de representación</h3>
+  <p>Texto: UTF-8, sin normalización adicional en el incremento 1. Números: nivel con una decimal, redondeo al decimal más cercano al mostrar; cálculo de porcentaje sin redondeo intermedio. Fechas: ISO 8601 con Z en la base de datos. Identificadores: <code>orden_id</code> UUID generado por la aplicación; <code>equipo_id</code> según el patrón de INT-001.</p>
+
+  <h2 id="s2-7">2.7 Permisos y reglas de acceso (plantilla 3.7.1)</h2>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Acción</th><th style="width:14%">Operador local</th><th style="width:14%">Supervisor regional</th><th style="width:14%">Dirección nacional</th></tr>
+    <tr><td><span class="id">PER-001</span></td><td>Consultar instalaciones</td><td>Asignadas</td><td>Región</td><td>Todas</td></tr>
+    <tr><td><span class="id">PER-002</span></td><td>Ver lecturas y estados</td><td>Asignadas</td><td>Región</td><td>Todas</td></tr>
+    <tr><td><span class="id">PER-003</span></td><td>Reconocer y registrar alarma</td><td>Asignadas</td><td>Escaladas de su región</td><td>No</td></tr>
+    <tr><td><span class="id">PER-004</span></td><td>Solicitar arranque o programación</td><td>Sí, en sus asignadas</td><td>Sí, en su región (no aprueba la propia)</td><td>No</td></tr>
+    <tr><td><span class="id">PER-005</span></td><td>Aprobar arranque o programación</td><td>No</td><td>Sí, de otra persona</td><td>No</td></tr>
+    <tr><td><span class="id">PER-006</span></td><td>Solicitar y ejecutar detención</td><td>Sí, en sus asignadas (sin aprobación)</td><td>Sí, en su región</td><td>No</td></tr>
+    <tr><td><span class="id">PER-007</span></td><td>Solicitar cierre de alarma</td><td>Asignadas</td><td>Escaladas de su región</td><td>No</td></tr>
+    <tr><td><span class="id">PER-008</span></td><td>Proponer cambio de límite</td><td>No</td><td>Sí, en su región</td><td>No</td></tr>
+    <tr><td><span class="id">PER-009</span></td><td>Aprobar cambio de límite</td><td>No</td><td>No</td><td>Sí, de otra persona</td></tr>
+    <tr><td><span class="id">PER-010</span></td><td>Control remoto directo de bomba</td><td>No</td><td>No</td><td>No (excluido en esta versión)</td></tr>
+    <tr><td><span class="id">PER-011</span></td><td>Aprobar una solicitud propia</td><td>No</td><td>No</td><td>No (prevalece sobre cualquier permiso)</td></tr>
+    <tr><td><span class="id">PER-012</span></td><td>Consultar auditoría y reportes consolidados</td><td>No</td><td>Región (SUPUESTO)</td><td>Todas</td></tr>
+  </table>
+  <p><b>Reglas de acceso:</b> regla por defecto: se deniega lo que no esté permitido explícitamente. Autorización verificada en el servidor en cada solicitud, nunca solo en la interfaz. Un identificador de instalación enviado por el navegador no prueba propiedad; se valida contra la sesión y la asignación. Cuenta desactivada: sin acceso y sin cambio de sus registros. Sesiones, autenticación y medio de recuperación de cuenta: <span class="pend">PENDIENTE</span> (PEN-007 y CAL-004).</p>
+  <p><b>Pruebas mínimas:</b> acceso permitido; usuario sin sesión; rol incorrecto; registro de otra instalación; cuenta desactivada; manipulación del identificador; y permiso revocado durante una sesión.</p>
+  <p>Ficha ejemplo: PER-005: el sistema deberá permitir aprobar arranque a supervisor regional exclusivamente sobre órdenes de su región si el solicitante es otra persona. En otro caso deberá responder ERR-010 sin cambiar el estado de la orden.</p>
+
+  <h2 id="s2-8">2.8 Estados y transiciones (plantilla 3.7.2)</h2>
+  <h3>Catálogo de estados de la orden</h3>
+  <table>
+    <tr><th style="width:14%">ID</th><th>Significado e invariantes</th><th style="width:16%">Tipo</th></tr>
+    <tr><td><span class="id">EST-ORD-01</span> Pendiente de aprobación</td><td>Solicitada, no aprobada. No envía nada a la bomba.</td><td>Inicial</td></tr>
+    <tr><td><span class="id">EST-ORD-02</span> Programada</td><td>Aprobada (o no requiere aprobación) y con hora asignada. Puede cambiar solo mediante nueva aprobación (RF-013).</td><td>Intermedio</td></tr>
+    <tr><td><span class="id">EST-ORD-03</span> Enviada</td><td>INT-002 enviado con <code>orden_id</code>. Puede mostrar "sin confirmación" tras 20 s.</td><td>Intermedio</td></tr>
+    <tr><td><span class="id">EST-ORD-04</span> Recibida</td><td>Acuse recibido, sin confirmación del estado. Puede mostrar "sin confirmación".</td><td>Intermedio</td></tr>
+    <tr><td><span class="id">EST-ORD-05</span> Ejecutada</td><td>El simulador confirmó el estado solicitado de la bomba. Invariante: existe INT-003 con "estado_confirmado".</td><td>Terminal</td></tr>
+    <tr><td><span class="id">EST-ORD-06</span> Rechazada</td><td>El aprobador la rechazó. Motivo obligatorio. <span class="sup">SUPUESTO</span> (estado necesario que no aparece en la lista del cliente).</td><td>Terminal</td></tr>
+    <tr><td><span class="id">EST-ORD-07</span> No ejecutada</td><td>Una verificación falló o no hubo comunicación a la hora. Motivo obligatorio (RN-004, RN-008). <span class="sup">SUPUESTO</span> (estado necesario para el motivo registrado en P9 y P13).</td><td>Terminal</td></tr>
+  </table>
+  <div class="svgwrap">
+    <svg viewBox="0 0 900 290" role="img" aria-label="Máquina de estados de la orden">
+      <defs>
+        <marker id="flecha2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0e5e7a"/>
+        </marker>
+      </defs>
+      <rect x="2" y="2" width="896" height="286" rx="10" fill="#f3fafc" stroke="#8fd0e2"/>
+      <rect x="20" y="70" width="175" height="50" rx="7" fill="#fff" stroke="#0e5e7a" stroke-width="1.6"/>
+      <text x="107" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3f52">01 Pendiente de</text>
+      <text x="107" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3f52">aprobación</text>
+      <rect x="250" y="70" width="150" height="50" rx="7" fill="#fff" stroke="#0e5e7a" stroke-width="1.6"/>
+      <text x="325" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3f52">02 Programada</text>
+      <rect x="460" y="70" width="130" height="50" rx="7" fill="#fff" stroke="#0e5e7a" stroke-width="1.6"/>
+      <text x="525" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3f52">03 Enviada</text>
+      <rect x="650" y="70" width="130" height="50" rx="7" fill="#fff" stroke="#0e5e7a" stroke-width="1.6"/>
+      <text x="715" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3f52">04 Recibida</text>
+      <rect x="650" y="200" width="130" height="50" rx="7" fill="#0e5e7a" stroke="#0e5e7a" stroke-width="1.6"/>
+      <text x="715" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">05 Ejecutada</text>
+      <rect x="20" y="200" width="175" height="50" rx="7" fill="#fdf0dc" stroke="#f2a541" stroke-width="1.6"/>
+      <text x="107" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a00">06 Rechazada</text>
+      <rect x="250" y="200" width="150" height="50" rx="7" fill="#fdf0dc" stroke="#f2a541" stroke-width="1.6"/>
+      <text x="325" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a00">07 No ejecutada</text>
+      <rect x="440" y="200" width="170" height="50" rx="7" fill="#fff" stroke="#f2a541" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <text x="525" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#7a4a00">Bandera: sin confirmación</text>
+      <text x="525" y="239" text-anchor="middle" font-size="10" fill="#1b2b34">a 20 s del envío</text>
+      <line x1="195" y1="95" x2="250" y2="95" stroke="#0e5e7a" stroke-width="1.6" marker-end="url(#flecha2)"/>
+      <text x="222" y="86" text-anchor="middle" font-size="10" fill="#0b3f52">aprueba</text>
+      <line x1="107" y1="120" x2="107" y2="200" stroke="#f2a541" stroke-width="1.6" marker-end="url(#flecha2)"/>
+      <text x="115" y="165" font-size="10" fill="#7a4a00">rechaza</text>
+      <line x1="400" y1="95" x2="460" y2="95" stroke="#0e5e7a" stroke-width="1.6" marker-end="url(#flecha2)"/>
+      <text x="430" y="86" text-anchor="middle" font-size="10" fill="#0b3f52">hora y RN-004</text>
+      <line x1="325" y1="120" x2="325" y2="200" stroke="#f2a541" stroke-width="1.6" marker-end="url(#flecha2)"/>
+      <text x="333" y="165" font-size="10" fill="#7a4a00">falla verificación</text>
+      <line x1="590" y1="95" x2="650" y2="95" stroke="#0e5e7a" stroke-width="1.6" marker-end="url(#flecha2)"/>
+      <text x="620" y="86" text-anchor="middle" font-size="10" fill="#0b3f52">acuse</text>
+      <line x1="715" y1="120" x2="715" y2="200" stroke="#0e5e7a" stroke-width="2" marker-end="url(#flecha2)"/>
+      <text x="723" y="165" font-size="10" fill="#0b3f52">confirma estado</text>
+      <line x1="525" y1="120" x2="525" y2="200" stroke="#f2a541" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="20" y="278" font-size="10" fill="#1b2b34">Transiciones: 01 a 02 por supervisor distinto del solicitante; 02 a 03 con verificaciones; 03 a 04 con acuse; 04 a 05 con estado confirmado; cualquier estado no terminal a 07 si falla comunicación. No hay transiciones fuera de estas.</text>
+    </svg>
+  </div>
+  <p class="leyenda">Figura 2. Máquina de estados de la orden. Hecha por el equipo. Los estados 06 y 07 y la bandera son SUPUESTO necesarios para registrar motivos; el resto sigue las respuestas del cliente (P8, P10, P13).</p>
+
+  <h3>Catálogo de estados de alarma y comunicación</h3>
+  <table>
+    <tr><th style="width:16%">ID</th><th>Significado e invariantes</th><th style="width:14%">Tipo</th></tr>
+    <tr><td><span class="id">EST-ALM-01</span> Abierta</td><td>Generada y sin reconocer. Asignada a un responsable.</td><td>Inicial</td></tr>
+    <tr><td><span class="id">EST-ALM-02</span> Reconocida</td><td>Registrada por el operador (quién, cuándo, hallazgo). La condición puede seguir activa.</td><td>Intermedio</td></tr>
+    <tr><td><span class="id">EST-ALM-03</span> Escalada</td><td>Bandera: notificación al supervisor por 2 min sin reconocer o 5 min sin resolver. Se combina con 01 o 02.</td><td>Bandera</td></tr>
+    <tr><td><span class="id">EST-ALM-04</span> Resuelta</td><td>Cerrada con lectura de cierre que muestra la condición ausente (RN-003). Invariante: existe lectura de cierre guardada.</td><td>Terminal</td></tr>
+    <tr><td><span class="id">EST-COM-01</span> Comunicando</td><td>Lectura válida con antigüedad menor o igual a 30 s.</td><td>Inicial</td></tr>
+    <tr><td><span class="id">EST-COM-02</span> Sin comunicación</td><td>Más de 30 s sin lectura válida. Se muestra la última lectura con fecha y advertencia.</td><td>Intermedio</td></tr>
+    <tr><td><span class="id">EST-COM-03</span> Estado desconocido</td><td>Bomba que estaba encendida en EST-COM-02. No se supone apagada. Vuelve a EST-COM-01 solo con lectura válida.</td><td>Intermedio</td></tr>
+  </table>
+  <p><b>Concurrencia:</b> dos acciones sobre la misma orden o alarma se procesan en serie por registro; la segunda recibe el estado actual. <b>Repetición:</b> reconocer dos veces una alarma conserva el primer registro y añade un evento de auditoría. <b>Cambios automáticos:</b> verificación de comunicación y escalamiento cada 1 s; hora de orden con tolerancia de 1 s (<span class="sup">SUPUESTO</span>).</p>
+
+  <h2 id="s2-9">2.9 Errores, excepciones y fallas (plantilla 3.7.3)</h2>
+  <h3>2.9.1 Catálogo de errores</h3>
+  <table>
+    <tr><th style="width:11%">ID</th><th>Condición</th><th>Respuesta visible y efecto</th></tr>
+    <tr><td><span class="id">ERR-001</span></td><td>Sin sesión, rol incorrecto o cuenta inactiva.</td><td>"Acceso no autorizado". Sin cambios ni registro de la acción.</td></tr>
+    <tr><td><span class="id">ERR-002</span></td><td>Orden remota sobre bomba en modo manual.</td><td>"Bomba en modo manual: orden bloqueada". Se registra la solicitud con motivo.</td></tr>
+    <tr><td><span class="id">ERR-003</span></td><td>Nivel fuera de límite de arranque.</td><td>"Nivel fuera de rango para arrancar". La orden pasa a NO EJECUTADA con motivo.</td></tr>
+    <tr><td><span class="id">ERR-004</span></td><td>Sin comunicación reciente al momento de ejecutar.</td><td>"Sin comunicación: operación no ejecutada". Se registra por falta de comunicación.</td></tr>
+    <tr><td><span class="id">ERR-005</span></td><td>Mensaje INT-001 inválido.</td><td>Registro técnico. No cambia el estado del equipo.</td></tr>
+    <tr><td><span class="id">ERR-006</span></td><td>Mensaje repetido: mismo contenido (descarte) o contenido distinto (conflicto).</td><td>Descarte sin efecto, o evento de integridad.</td></tr>
+    <tr><td><span class="id">ERR-007</span></td><td>Mensaje atrasado (sello o secuencia).</td><td>Se guarda como histórico sin cambiar la última lectura válida.</td></tr>
+    <tr><td><span class="id">ERR-008</span></td><td>Orden sin confirmación a los 20 s.</td><td>"Sin confirmación". Último estado y fecha. No hay reenvío automático.</td></tr>
+    <tr><td><span class="id">ERR-009</span></td><td>Programación incompatible sobre la misma bomba.</td><td>"Programación incompatible con otra orden de la bomba". No se altera la orden existente.</td></tr>
+    <tr><td><span class="id">ERR-010</span></td><td>Aprobación de una solicitud propia.</td><td>"No puede aprobar su propia solicitud". Sin cambio de estado.</td></tr>
+    <tr><td><span class="id">ERR-011</span></td><td>Fallo interno antes de confirmar.</td><td>"No se pudo completar la operación; reintente". Rollback completo y registro técnico con referencia.</td></tr>
+  </table>
+  <p><b>Operación con efectos externos:</b> el envío de INT-002 puede terminar localmente bien y no llegar al simulador. Regla de consistencia: la orden queda ENVIADA con <code>orden_id</code> y sin confirmación; la conciliación es la consulta de estado y no un reenvío. Responsable de conciliación: <span class="sup">SUPUESTO</span> David Jonathan Vázquez (programador), por validar en equipo. Pruebas de interrupción: CP-013.</p>
+
+  <h3 id="s2-9-2">2.9.2 Las cinco fallas, en el orden pedido por el cliente</h3>
+  <p class="leyenda">Orden de FUE-002, P16. La falla 1 tiene dos casos. Para cada caso: qué ve el operador, qué permite el sistema y qué evidencia queda. Cada falla tiene un escenario que el simulador puede provocar (RF-026).</p>
+  <table>
+    <tr><th style="width:15%">Falla</th><th style="width:22%">Qué ve el operador</th><th style="width:30%">Qué permite el sistema</th><th>Evidencia registrada y escenario del simulador</th></tr>
+    <tr><td><b>1a.</b> Pérdida de comunicación mientras una bomba funciona</td><td>La bomba aparece con "sin comunicación" y "estado desconocido". Ve la última lectura con su fecha y la advertencia de desactualizada. El depósito de la misma instalación sigue normal.</td><td>No envía órdenes a la bomba (sin comunicación). Puede consultar. No puede ver el estado como apagado. Si la bomba estaba encendida, no se propone detenerla de forma remota sin comunicación. El operador debe ir a campo.</td><td>Auditoría: equipo, instante de la última lectura válida, instante en que se marcó EST-COM-02 y estado desconocido. Escenario: "E1 bomba en marcha sin comunicación" (el simulador deja de enviar INT-001 para una bomba durante 60 s).</td></tr>
+    <tr><td><b>1b.</b> Pérdida de comunicación cuando una operación está por ejecutarse</td><td>La orden programada aparece NO EJECUTADA con el motivo "falta de comunicación" a su hora. No se ve como ejecutada.</td><td>No ejecuta la orden. Al reconectarse, no la arranca aunque su hora haya pasado (RN-008).</td><td>Auditoría: hora programada, última lectura válida, motivo. Escenario: "E2 comunicación cae 10 s antes de la hora de una orden" y reconexión posterior.</td></tr>
+    <tr><td><b>2.</b> Orden recibida que no cambia el estado de la bomba</td><td>La orden pasa a RECIBIDA. A los 20 s aparece "sin confirmación" con el último estado y su fecha. No aparece como ejecutada.</td><td>Mantiene el último estado conocido. No reenvía sola. El operador puede pedir reenvío manual con el mismo orden_id, si la orden no es terminal.</td><td>Auditoría: acuse recibido, ausencia de confirmación en 20 s (dos ciclos), y reenvío si ocurre. Escenario: "E3 acuse sin cambio de estado" (la bomba recibe la orden pero no cambia).</td></tr>
+    <tr><td><b>3.</b> Orden bloqueada por modo manual o por nivel del depósito</td><td>Mensaje claro: "Bomba en modo manual" o "Nivel fuera de rango para arrancar", con el valor medido y el límite.</td><td>Bloquea la orden. En modo manual bloquea también la detención. Para arranque por nivel, no ejecuta; la detención por nivel no se bloquea.</td><td>Auditoría: solicitud, motivo, valor de nivel o modo. Escenarios: "E4 bomba en modo manual" y "E5 nivel bajo en el depósito".</td></tr>
+    <tr><td><b>4.</b> Alarma que nadie atiende</td><td>La alarma aparece ABIERTA con antigüedad. A 2 min el supervisor regional recibe notificación (ESCALADA). A 5 min se notifica otra vez aunque esté reconocida.</td><td>Permite reconocer, registrar hallazgo y acción, y solicitar cierre. El cierre se rechaza si la condición sigue activa. No quita la responsabilidad del operador.</td><td>Auditoría: generación, notificación a los 2 min, notificación a los 5 min, reconocimiento, intentos de cierre. Escenario: "E6 nivel alto que no se atiende durante 6 min".</td></tr>
+    <tr><td><b>5.</b> Lecturas atrasadas o inválidas</td><td>La pantalla mantiene la última lectura válida con su fecha y la advertencia. Un mensaje atrasado o inválido no cambia valores visibles. Se muestra "lecturas rechazadas: n" en el equipo.</td><td>Descarta inválidas, guarda atrasadas como histórico y marca el equipo sin comunicación si no llega lectura válida en 30 s.</td><td>Auditoría: mensaje, motivo (ERR-005, ERR-006 o ERR-007), sellos. Escenarios: "E7 lectura con nivel 104 %", "E8 lectura repetida con otro valor", "E9 lectura con sello de hace 2 min".</td></tr>
+  </table>
+
+  <h2 id="s2-10">2.10 Límites en porcentaje de capacidad (tabla de pruebas)</h2>
+  <p><span class="sup">SUPUESTO</span> a validar con Operación (FUE-002, P4). Los valores no están escritos en el código: viven en la tabla LIM-DEP de la base de datos y se muestran en la pantalla Límites. La capacidad de cada depósito simulado es <span class="sup">SUPUESTO</span> de 10 000 L (SUP-02). Los límites pueden variar por depósito; esta tabla es el valor inicial de todos.</p>
+  <table>
+    <tr><th style="width:12%">ID</th><th>Límite</th><th style="width:14%">% de capacidad</th><th style="width:14%">Litros (10 000 L)</th><th>Efecto</th></tr>
+    <tr><td>LIM-01</td><td>Nivel crítico bajo</td><td>menor que 10</td><td>menor que 1 000</td><td>Alarma crítica. Bloquea arranque.</td></tr>
+    <tr><td>LIM-02</td><td>Nivel bajo (alerta)</td><td>menor que 20</td><td>menor que 2 000</td><td>Alarma media.</td></tr>
+    <tr><td>LIM-03</td><td>Mínimo para arranque</td><td>mayor o igual a 25</td><td>mayor o igual a 2 500</td><td>Bloquea arranque si es menor (RN-004, paso 4).</td></tr>
+    <tr><td>LIM-04</td><td>Máximo para arranque</td><td>menor o igual a 90</td><td>menor o igual a 9 000</td><td>Bloquea arranque si es mayor.</td></tr>
+    <tr><td>LIM-05</td><td>Nivel alto (alerta)</td><td>mayor que 90</td><td>mayor que 9 000</td><td>Alarma media. Bloquea arranque.</td></tr>
+    <tr><td>LIM-06</td><td>Nivel crítico alto</td><td>mayor que 97</td><td>mayor que 9 700</td><td>Alarma crítica. Bloquea arranque.</td></tr>
+    <tr><td>LIM-07</td><td>Detención</td><td>cualquiera</td><td>cualquiera</td><td>No se bloquea por nivel. Siempre permitida salvo modo manual (RN-013).</td></tr>
+  </table>
+  <p><b>Casos de prueba de límites:</b> para cada límite se prueban el valor anterior, el límite y el siguiente. Ejemplo: 24,9 %, 25,0 % y 25,1 % para LIM-03. Redondeo: se compara el valor de un decimal recibido, sin redondeo intermedio.</p>
+
+  <h2 id="s2-11">2.11 Rendimiento, calidad y restricciones (plantillas 3.3, 3.5 y 3.6)</h2>
+  <h3>Rendimiento y capacidad</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Enunciado</th><th style="width:20%">Fuente y prioridad</th></tr>
+    <tr><td><span class="id">REN-001</span></td><td>Bajo carga de la demostración (12 equipos, una lectura cada 10 s, 5 usuarios consultando), el sistema deberá mostrar una lectura válida nueva en la consulta en 5 s o menos, medido en el percentil 95 desde la recepción hasta la pantalla.</td><td>FUE-002, P2; <span class="sup">SUPUESTO</span> de umbral; A</td></tr>
+    <tr><td><span class="id">REN-002</span></td><td>Bajo la misma carga durante 30 minutos, el sistema deberá procesar el 100 % de los mensajes INT-001 válidos sin pérdida.</td><td>FUE-002, P2; <span class="sup">SUPUESTO</span>; A</td></tr>
+  </table>
+  <h3>Atributos de calidad</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Enunciado</th><th style="width:20%">Fuente y prioridad</th></tr>
+    <tr><td><span class="id">CAL-001</span></td><td>Cuando se intente borrar o sobrescribir un evento de auditoría, el sistema deberá rechazarlo y registrar el intento. La detección de alteración se verifica recalculando la cadena de hash; el alcance de protección se declara como límite (2.6).</td><td>FUE-002, P14; mecanismo <span class="sup">SUPUESTO</span>; A</td></tr>
+    <tr><td><span class="id">CAL-002</span></td><td>Cuando un mensaje o una orden se repita con el mismo identificador, el sistema deberá producir el mismo resultado sin duplicar efectos.</td><td>FUE-002, P10; <span class="sup">SUPUESTO</span>; A</td></tr>
+    <tr><td><span class="id">CAL-003</span></td><td>Cuando el modo manual o la falta de comunicación estén activos, el sistema deberá mostrar la bandera en la misma pantalla de la acción, con texto legible y sin depender del color.</td><td>FUE-002, P11, P12; <span class="sup">SUPUESTO</span>; M</td></tr>
+    <tr><td><span class="id">CAL-004</span></td><td>Cuando un usuario intente una acción, el servidor deberá verificar la sesión y el permiso antes de procesarla.</td><td>FUE-002, P7; medio de autenticación <span class="pend">PENDIENTE</span>; A</td></tr>
+  </table>
+  <h3>Restricciones de diseño e implementación</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Restricción</th><th style="width:20%">Fuente</th></tr>
+    <tr><td><span class="id">RES-001</span></td><td>No hay acceso a equipos reales. Toda verificación de comunicación y fallas se hace con simulador.</td><td>FUE-002, P1</td></tr>
+    <tr><td><span class="id">RES-002</span></td><td>Alcance de simulación: 3 instalaciones, 6 depósitos, 6 bombas. Requiere aprobación escrita del profesor y del cliente.</td><td>FUE-002, P1, P2</td></tr>
+    <tr><td><span class="id">RES-003</span></td><td>Lecturas cada 10 s de cada equipo con equipo, fecha y hora.</td><td>FUE-002, P2</td></tr>
+    <tr><td><span class="id">RES-004</span></td><td>No se implementan varios protocolos; la interfaz se documenta.</td><td>FUE-002, P3</td></tr>
+    <tr><td><span class="id">RES-005</span></td><td>Auditoría sin borrado ni sobrescritura por usuarios.</td><td>FUE-002, P14</td></tr>
+    <tr><td><span class="id">RES-006</span></td><td>Referencia de tiempo común en UTC, con hora local y zona por instalación.</td><td>FUE-002, P15</td></tr>
+  </table>
+  <h3>Recuperación</h3>
+  <p>RTO: <span class="pend">PENDIENTE</span> (no definido por el cliente). RPO: <span class="pend">PENDIENTE</span>. Respaldo: <span class="sup">SUPUESTO</span> de copia diaria en producción; en la demostración, la base se reinicia con datos ficticios. Prueba de restauración: CP-014 en producción.</p>
+
+  <h2 id="s2-12">2.12 Criterios de aceptación (Dado / Cuando / Entonces)</h2>
+  <p>Cada criterio tiene un caso de prueba en 2.12.1. Los datos son sintéticos y los equipos son el simulador.</p>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Dado</th><th>Cuando</th><th>Entonces</th></tr>
+    <tr><td><span class="id">CA-01</span> RF-002</td><td>Depósito INST-01-DEP-01 con última lectura válida a las 15:00:10 UTC.</td><td>Consulto el equipo a las 15:00:45 UTC.</td><td>Veo nivel, la hora de recepción en UTC y la hora local con zona, y la advertencia "desactualizada".</td></tr>
+    <tr><td><span class="id">CA-02</span> RF-004, RN-001</td><td>LIM-02 vigente (20 %); depósito en 19,9 %.</td><td>Llega una lectura de 19,9 %.</td><td>Se abre una alarma de nivel bajo asignada al operador de la instalación.</td></tr>
+    <tr><td><span class="id">CA-03</span> RF-008, RN-003</td><td>Alarma abierta por nivel alto; el depósito sigue en 95 %.</td><td>El operador solicita cerrarla.</td><td>La alarma sigue ABIERTA con el mensaje "condición activa"; no cambia a RESUELTA.</td></tr>
+    <tr><td><span class="id">CA-04</span> RF-007</td><td>Alarma generada a las 10:00:00 y sin reconocer.</td><td>Pasan 2 min.</td><td>El supervisor regional recibe notificación; la alarma sigue asignada al operador.</td></tr>
+    <tr><td><span class="id">CA-05</span> RF-011, RN-009</td><td>Supervisor S solicitó el arranque de BOM-02.</td><td>S intenta aprobar su propia orden.</td><td>Recibe ERR-010; la orden queda en EST-ORD-01.</td></tr>
+    <tr><td><span class="id">CA-06</span> RF-016, RN-005</td><td>Orden de arranque de BOM-02 enviada.</td><td>Llega INT-003 con "recibida" y después otro con "estado_confirmado".</td><td>La orden pasa a RECIBIDA y luego a EJECUTADA. Con solo el primer mensaje no pasa a EJECUTADA.</td></tr>
+    <tr><td><span class="id">CA-07</span> RF-017, RN-006</td><td>Orden enviada a las 15:05:00 UTC; sin confirmación.</td><td>Pasan 20 s.</td><td>Se muestra "sin confirmación", último estado y fecha, y no se reenvía.</td></tr>
+    <tr><td><span class="id">CA-08</span> RF-018, RN-013</td><td>BOM-01 en modo manual.</td><td>El operador solicita detener BOM-01.</td><td>La solicitud se bloquea con ERR-002, se registra con su motivo y la bomba no recibe INT-002.</td></tr>
+    <tr><td><span class="id">CA-09</span> RF-019, RF-020</td><td>BOM-01 encendida; última lectura a las 15:00:00 UTC.</td><td>Pasan 30 s sin lectura válida.</td><td>BOM-01 muestra "sin comunicación" y "estado desconocido". No se muestra apagada.</td></tr>
+    <tr><td><span class="id">CA-10</span> RF-021, RN-008</td><td>Orden programada para las 15:10:00 UTC; sin comunicación desde las 15:09:20 UTC.</td><td>Llega la hora 15:10:00 UTC.</td><td>La orden queda NO EJECUTADA por "falta de comunicación". Si la comunicación vuelve a las 15:12:00 UTC, no se ejecuta.</td></tr>
+    <tr><td><span class="id">CA-11</span> RF-022, CAL-001</td><td>Evento de auditoría registrado para una alarma.</td><td>Un usuario intenta modificar o borrar ese evento.</td><td>La operación se rechaza y queda registrado el intento. El evento original no cambia.</td></tr>
+    <tr><td><span class="id">CA-12</span> RF-024, RN-012</td><td>Eventos de dos instalaciones con zonas distintas.</td><td>Dirección nacional ordena eventos por tiempo.</td><td>El orden sigue el instante UTC; cada evento muestra su hora local y zona.</td></tr>
+    <tr><td><span class="id">CA-13</span> RF-003, RN-011</td><td>INT-001 válido con secuencia 4812 ya aceptada.</td><td>Llega el mismo mensaje otra vez.</td><td>No cambia la última lectura. Queda un contador de duplicados, sin evento nuevo de estado.</td></tr>
+    <tr><td><span class="id">CA-14</span> RF-003, RN-011</td><td>Última lectura aceptada con secuencia 4812.</td><td>Llega INT-001 con secuencia 4810 y sello actual.</td><td>Se guarda como atrasado sin cambiar la última lectura válida (ERR-007).</td></tr>
+    <tr><td><span class="id">CA-15</span> RF-026, RF-027</td><td>Simulador en modo normal, con 6 depósitos y 6 bombas.</td><td>Activo el escenario E1.</td><td>BOM-01 deja de emitir durante 60 s y el sistema muestra pérdida de comunicación según CA-09. El escenario se repite igual en cada ejecución.</td></tr>
+  </table>
+  <h3>2.12.1 Casos de prueba</h3>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Preparación</th><th>Pasos y resultado esperado</th></tr>
+    <tr><td><span class="id">CP-01</span></td><td>Reloj fijo; datos de CA-01.</td><td>1. Cargar lectura a 15:00:10 UTC. 2. Consultar a 15:00:45 UTC. Esperado: advertencia, ambas horas, nivel.</td></tr>
+    <tr><td><span class="id">CP-02</span></td><td>LIM-02 con 20 %.</td><td>1. Enviar 20,0 %. 2. Enviar 19,9 %. Esperado: sin alarma en 20,0 %; alarma en 19,9 %.</td></tr>
+    <tr><td><span class="id">CP-03</span></td><td>Alarma de CA-03.</td><td>1. Solicitar cierre con nivel 95 %. Esperado: sigue ABIERTA; 2. Enviar lectura de 85 %, solicitar cierre. Esperado: RESUELTA con esa lectura.</td></tr>
+    <tr><td><span class="id">CP-04</span></td><td>Reloj controlado.</td><td>1. Avanzar 119 s, verificar sin notificación. 2. Avanzar a 120 s. Esperado: notificación al supervisor.</td></tr>
+    <tr><td><span class="id">CP-05</span></td><td>Orden de S.</td><td>1. S aprueba. Esperado: ERR-010 y EST-ORD-01. Par de prueba con otro supervisor aprueba: EST-ORD-02.</td></tr>
+    <tr><td><span class="id">CP-06</span></td><td>Orden enviada.</td><td>1. Enviar INT-003 "recibida". Esperado: EST-ORD-04. 2. Enviar "estado_confirmado". Esperado: EST-ORD-05.</td></tr>
+    <tr><td><span class="id">CP-07</span></td><td>Orden enviada.</td><td>1. No enviar confirmación 19 s: sin bandera. 2. Llegar a 20 s. Esperado: bandera y último estado; ningún INT-002 adicional.</td></tr>
+    <tr><td><span class="id">CP-08</span></td><td>BOM-01 en modo manual.</td><td>1. Solicitar detención. Esperado: ERR-002, registro, sin INT-002.</td></tr>
+    <tr><td><span class="id">CP-09</span></td><td>BOM-01 encendida.</td><td>1. Escenario E1. 2. Revisar a 29 s y a 31 s. Esperado: sin comunicación a 31 s; estado desconocido.</td></tr>
+    <tr><td><span class="id">CP-10</span></td><td>Orden a las 15:10:00 UTC.</td><td>1. Escenario E2. 2. Reconectar a las 15:12:00. Esperado: NO EJECUTADA por comunicación; sin arranque.</td></tr>
+    <tr><td><span class="id">CP-11</span></td><td>Evento de auditoría.</td><td>1. Intentar UPDATE y DELETE desde la aplicación. Esperado: rechazo y registro del intento. 2. Recalcular hash. Esperado: cadena íntegra.</td></tr>
+    <tr><td><span class="id">CP-12</span></td><td>Dos instalaciones con zonas distintas.</td><td>1. Crear eventos alternados. 2. Consultar vista nacional. Esperado: orden por UTC; cada hora local con su zona.</td></tr>
+    <tr><td><span class="id">CP-13</span></td><td>Orden enviada; interrupción después de enviar.</td><td>1. Interrumpir la respuesta del envío. 2. Reintentar la consulta de estado. Esperado: sin duplicado; estado coherente con "sin confirmación".</td></tr>
+    <tr><td><span class="id">CP-14</span></td><td>Base con datos ficticios.</td><td>1. Restaurar respaldo de prueba. Esperado: mismos registros y hashes. Solo en producción (2.11).</td></tr>
+    <tr><td><span class="id">CP-15</span></td><td>Simulador en escenario E1.</td><td>1. Ejecutar tres veces. Esperado: mismos instantes relativos de falla.</td></tr>
+  </table>
+
+  <h2 id="s2-13">2.13 Pendientes y decisiones técnicas</h2>
+  <h3>Registro de pendientes (anexo D)</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Pregunta o dato faltante</th><th style="width:26%">Bloqueo</th><th style="width:16%">Responsable y fecha</th></tr>
+    <tr><td><span class="id">PEN-001</span></td><td>Detención programada: ¿requiere aprobación?</td><td>RF-012</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-002</span></td><td>Arranque pedido por supervisor: ¿quién lo aprueba?</td><td>RF-010, RF-011</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-003</span></td><td>Sensor sin lectura: ¿la alarma queda abierta o hay otro estado?</td><td>RF-008</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-004</span></td><td>Supervisor que no atiende el escalamiento: ¿se notifica a dirección?</td><td>RF-007</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-005</span></td><td>Copia de la lectura de cierre fuera del plazo de 30 días.</td><td>DAT-005, RF-022</td><td>Cliente y profesor · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-006</span></td><td>¿"Operación" y "dirección nacional" son la misma figura? ¿Quién fija los límites iniciales?</td><td>RF-009, PER-009</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-007</span></td><td>Medio de notificación de alarmas, autenticación y permisos técnicos.</td><td>RF-007, CAL-004, PER</td><td>Cliente y equipo · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-008</span></td><td>Estados de las tres instalaciones y sus zonas horarias.</td><td>RF-024, DAT-001</td><td>Cliente · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-009</span></td><td>Validación de límites, capacidad de 10 000 L y umbrales de la tabla 2.10.</td><td>RN-001, RN-004, LIM</td><td>Operación (cliente) · <span class="campo">[fecha]</span></td></tr>
+    <tr><td><span class="id">PEN-010</span></td><td>Aprobación del alcance de simulación por el profesor.</td><td>RES-002, RF-027</td><td>Profesor · <span class="campo">[fecha]</span></td></tr>
+  </table>
+  <h3>Decisiones técnicas (anexo E, por cerrar)</h3>
+  <table>
+    <tr><th style="width:12%">ID</th><th>Decisión</th><th style="width:24%">Estado</th></tr>
+    <tr><td><span class="id">DEC-001</span></td><td>Interfaz simulador-aplicación en JSON (2.3), por legibilidad y validación con esquema.</td><td><span class="sup">PROPUESTA</span>, para aprobación del equipo</td></tr>
+    <tr><td><span class="id">DEC-002</span></td><td>Auditoría con hash encadenado y tabla de solo inserción.</td><td><span class="sup">PROPUESTA</span></td></tr>
+    <tr><td><span class="id">DEC-003</span></td><td>Lenguaje, framework y base de datos del incremento 1.</td><td><span class="pend">PENDIENTE</span>, decidir en la semana 1</td></tr>
+    <tr><td><span class="id">DEC-004</span></td><td>Estados de la orden 06 y 07, y bandera "sin confirmación".</td><td><span class="sup">PROPUESTA</span>, pendiente de confirmar con el cliente</td></tr>
+  </table>
+
+  <h2 id="s2-14">2.14 Trazabilidad y cobertura (anexo C, resumen)</h2>
+  <table>
+    <tr><th style="width:26%">Requisitos</th><th>Criterios y pruebas</th></tr>
+    <tr><td>RF-001, RF-002, RF-003</td><td>CA-01, CA-13, CA-14; CP-01, CP-15</td></tr>
+    <tr><td>RF-004, RF-005, RF-006, RF-007, RF-008</td><td>CA-02, CA-03, CA-04; CP-02, CP-03, CP-04</td></tr>
+    <tr><td>RF-009</td><td>Pendiente de caso específico (CP-16 por crear con PEN-006)</td></tr>
+    <tr><td>RF-010 a RF-017</td><td>CA-05, CA-06, CA-07; CP-05, CP-06, CP-07</td></tr>
+    <tr><td>RF-018, RF-019, RF-020, RF-021</td><td>CA-08, CA-09, CA-10; CP-08, CP-09, CP-10</td></tr>
+    <tr><td>RF-022, RF-023, RF-024</td><td>CA-11, CA-12; CP-11, CP-12</td></tr>
+    <tr><td>RF-026, RF-027, RF-028</td><td>CA-15; CP-13, CP-15</td></tr>
+  </table>
+  <p><b>Cobertura de especificación:</b> 28 de 28 RF con criterio o caso asignado, salvo RF-009 (caso por crear). <b>Cobertura de ejecución (actualizada al 30 de noviembre de 2026):</b> 35 de 35 criterios automatizados ejecutados y aprobados, más 11 de 11 comprobaciones de los controles en pantalla. Brecha que sigue abierta: RF-009 y su caso CP-16, que dependen de cerrar PEN-006.</p>
+</section>
+
+<!-- 3 -->
+
+<section class="sec" id="s7">
+  <h1>7. Referencias</h1>
+  <p><b>Diapositivas del curso</b> (Ingeniería de Software, UTM 2022-A, Dr. Mario Alberto Moreno Rocha):</p>
+  <ul>
+    <li>Moreno Rocha, M. A. Presentación del curso [diapositivas]. Universidad Tecnológica de la Mixteca.</li>
+    <li>Moreno Rocha, M. A. (2021). 1. Introducción a la Ingeniería de Software [diapositivas]. UTM, octubre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 2. Administración de Proyectos de Software [diapositivas]. UTM, octubre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 3. Análisis de Requerimientos [diapositivas]. UTM, noviembre 2021.</li>
+    <li>Moreno Rocha, M. A. (2021). 4. Diseño e Implementación de Software [diapositivas]. UTM, noviembre 2021.</li>
+  </ul>
+  <p><b>Bibliografía:</b></p>
+  <ul>
+    <li>Sommerville, I. (2011). <i>Ingeniería de Software</i> (9.ª ed.). Pearson.</li>
+    <li>IEEE Computer Society. (2014). <i>Guide to the Software Engineering Body of Knowledge (SWEBOK), versión 3.0</i>. IEEE.</li>
+    <li>IEEE. (1998). <i>IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications</i>. IEEE.</li>
+    <li>ISO/IEC/IEEE. (2011). <i>ISO/IEC/IEEE 29148:2011: Systems and software engineering. Life cycle processes. Requirements engineering</i>. ISO/IEC/IEEE.</li>
+  </ul>
+  <p class="nota">Las citas de diapositivas se usan para las técnicas de obtención, tipos de requerimientos, validación, planeación, análisis de riesgo, calidad y métricas. Las referencias a Sommerville y SWEBOK se toman de las mismas diapositivas; no se consultó el texto completo de esas obras.</p>
+</section>
+
+</body>
+</html>
+
+
+</body>
+</html>
