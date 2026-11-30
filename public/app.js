@@ -145,13 +145,19 @@ function vOrdenes(id) {
 
 function botonesOrden(x) {
   if (x.estado === 'PENDIENTE DE APROBACIÓN') return `<button class="btn pequeno prim" data-accion="/api/ordenes/${x.id}/aprobar">Aprobar</button><button class="btn pequeno peligro" data-rechazar="/api/ordenes/${x.id}/rechazar">Rechazar</button>`;
-  if (x.estado === 'SIN CONFIRMACIÓN') return `${x.intento < 2 ? `<button class="btn pequeno prim" data-accion="/api/ordenes/${x.id}/reintentar">Reintentar</button>` : ''}<button class="btn pequeno peligro" data-accion="/api/ordenes/${x.id}/cancelar">Cancelar</button>`;
+  // CD-03: sin comprobar con el simulador no se ofrece el reintento (acuerdo del 29 nov 2026)
+  if (x.estado === 'SIN CONFIRMACIÓN') {
+    if (!x.comprobacion_resultado) return `<button class="btn pequeno prim" data-accion="/api/ordenes/${x.id}/comprobar">Comprobar con el simulador</button><button class="btn pequeno peligro" data-accion="/api/ordenes/${x.id}/cancelar">Cancelar</button>`;
+    if (x.comprobacion_resultado === 'desconocido' && !x.seguimiento_cerrado_en) return `<button class="btn pequeno" data-accion="/api/ordenes/${x.id}/cerrar-seguimiento" data-pide="motivo">Cerrar seguimiento</button><button class="btn pequeno peligro" data-accion="/api/ordenes/${x.id}/cancelar">Cancelar</button>`;
+    return `${x.reintento_habilitado && x.intento < 2 ? `<button class="btn pequeno prim" data-accion="/api/ordenes/${x.id}/reintentar">Reintentar (una vez)</button>` : ''}<button class="btn pequeno peligro" data-accion="/api/ordenes/${x.id}/cancelar">Cancelar</button>`;
+  }
   return '';
 }
 
 function detalleOrden(o) {
   return `<div class="entre"><h2>Orden ${esc(o.id.slice(0, 8))}</h2>${chipEstado(o.estado)}</div>
-  ${o.estado === 'SIN CONFIRMACIÓN' ? `<div class="caja mal"><b>Sin confirmación.</b> No se marca como ejecutada. Último estado conocido: ${esc(o.ultimo_estado)} (${local(o.ultimo_estado_en)}). Lo atiende el supervisor regional: reintentar una vez o cancelar.</div>` : ''}
+  ${o.estado === 'SIN CONFIRMACIÓN' ? `<div class="caja mal"><b>Sin confirmación.</b> No se marca como ejecutada. Último estado conocido: ${esc(o.ultimo_estado)} (${local(o.ultimo_estado_en)}). ${o.comprobacion_resultado ? '' : 'El supervisor regional debe <b>comprobar primero con el simulador</b> qué pasó con la orden original; sin esa comprobación no se permite reintentar.'}</div>` : ''}
+  ${o.comprobacion_resultado ? `<div class="caja"><b>Comprobación con el simulador:</b> ${esc(o.comprobacion_resultado)} · ${esc(o.comprobacion_detalle || '')} <small>(${esc(o.comprobacion_por)}, ${local(o.comprobada_en)})</small>${o.comprobacion_resultado === 'ejecutada' ? `<br><b>Ejecutó:</b> ${o.ejecucion_hora_desconocida ? 'hora desconocida' : local(o.ejecutada_en)} · <b>se supo:</b> ${local(o.confirmacion_tardia_en)}` : ''}${o.seguimiento_cerrado_en ? `<br><b>Seguimiento cerrado:</b> ${esc(o.seguimiento_motivo)} (${local(o.seguimiento_cerrado_en)})` : ''}</div>` : ''}
   ${o.motivo ? `<div class="caja ${o.estado === 'CANCELADA' ? 'alerta' : 'mal'}"><b>Motivo:</b> ${esc(o.motivo)}</div>` : ''}
   <dl class="ficha">
     <dt>orden_id</dt><dd><code>${esc(o.id)}</code></dd>
@@ -250,7 +256,15 @@ async function cargar() {
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-accion], [data-rechazar], [data-falla], [data-tarde], [data-ir]');
   if (!t) return;
-  if (t.dataset.accion) { ev.stopPropagation(); return accion(t.dataset.accion); }
+  if (t.dataset.accion) {
+    ev.stopPropagation();
+    // CD-03: el cierre de seguimiento necesita un motivo, que queda en la bitácora
+    if (t.dataset.pide === 'motivo') {
+      const motivo = prompt('Motivo del cierre de seguimiento (queda en la bitácora)');
+      return motivo && accion(t.dataset.accion, { motivo }, 'Seguimiento cerrado');
+    }
+    return accion(t.dataset.accion);
+  }
   if (t.dataset.rechazar) {
     ev.stopPropagation();
     const motivo = prompt('Motivo del rechazo');

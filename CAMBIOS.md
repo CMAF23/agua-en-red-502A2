@@ -12,6 +12,14 @@ Dirección de Operación del 29 de noviembre de 2026. Cuando difieren, manda lo 
 - PEN-006: el supervisor propone límites, Dirección Nacional los aprueba; sin aprobar no generan alarmas.
 - PEN-008 (**decisión acordada con Dirección de Operación**, no supuesto del equipo): el supervisor regional atiende la orden SIN CONFIRMACIÓN. Desde el acuerdo del 29 nov 2026, antes de reintentar **tiene que comprobar con el simulador** qué pasó con la orden original (ver abajo).
 
+## CD-03 · ACEPTADO por el cliente (29 nov 2026)
+
+Dirección de Operación aceptó CD-03 por escrito el 29 de noviembre de 2026 y dio por cerrada la
+verificación de PEN-008, con base en el commit `5ee689f` y el informe `b69f7d0`. **CD-03 queda como
+caso aceptado**, y **PEN-007 y PEN-008 como decisiones acordadas**, no como supuestos del equipo.
+Resolución completa y trazabilidad en `minuta/resolucion-cd03-29nov.md`; aceptación en
+`evidencias/aceptacion/`. Repositorio: https://github.com/CMAF23/agua-en-red-502A2
+
 ## CD-03 · Comprobación previa al reintento (acuerdo del 29 nov 2026)
 
 Dirección de Operación señaló que el supervisor podía reintentar sin comprobar antes qué había
