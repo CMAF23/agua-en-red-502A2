@@ -82,3 +82,22 @@ Dirección de Operación confirmó el cierre y fijó cómo debe entregarse la tr
 | Cómo se comprobaron los controles en pantalla, por separado | `entrega/cd03-verificacion-pantalla.md`, 11 de 11 comprobaciones, con clics reales en el navegador y capturas en `evidencias/cd03-pantalla/` |
 
 La resolución de referencia para el cierre sigue siendo la de las **21:24 sobre `5ee689f`**.
+
+## Cierre de la revisión (30 nov 2026, 00:06)
+
+Dirección de Operación dio por cerrada la revisión de CD-03, incluida la interfaz del supervisor:
+
+> «Doy por cerrada la revisión de CD-03, incluida la interfaz del supervisor, para el piloto simulado
+> de Agua en Red. El informe distingue correctamente la evidencia de cada versión. 5ee689f
+> corresponde al servicio que acepté en mi resolución de las 21:24. 6e0fa1e incorpora los controles
+> del supervisor y documenta 11 de 11 comprobaciones en navegador, por separado de las 35 pruebas del
+> servicio que reportan como aprobadas en cada versión. La verificación en pantalla cubre lo que
+> pedí: el supervisor debe comprobar el resultado de la orden original antes de poder reintentar,
+> puede cerrar el seguimiento con un motivo si el resultado sigue siendo desconocido y puede
+> distinguir la hora de ejecución de la hora de confirmación. La documentación de cierre en c5b4511
+> deja trazable mi decisión. Pueden dar por concluida esta revisión en la minuta y el SRS, con CD-03
+> aceptado y PEN-007 y PEN-008 como decisiones acordadas.»
+>
+> — Patricia Ríos, Dirección de Operación · Agua en Red, 30 de noviembre de 2026
+
+**Estado final: CD-03 aceptado y revisión cerrada.** No queda ningún punto abierto de esta revisión.

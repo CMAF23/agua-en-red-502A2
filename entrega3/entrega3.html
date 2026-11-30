@@ -86,6 +86,9 @@ td.firma { height: 34px; }
 .kpi b { font-size: 13pt; color: var(--agua-900); display: block; }
 </style>
 <style>
+  blockquote.cita { border-left: 3px solid #9fc0d0; margin: 10px 0; padding: 6px 0 6px 12px; font-size: 9pt; color: #233; }
+  blockquote.cita .quien { display: block; margin-top: 6px; font-size: 8.2pt; color: #567; }
+
   .fig { margin: 14px 0 18px; page-break-inside: avoid; }
   .fig img { width: 100%; border: 1px solid #cfdbe2; border-radius: 6px; display: block; }
   .fig figcaption { font-size: 8.4pt; color: #456; margin-top: 5px; line-height: 1.45; }
@@ -108,7 +111,7 @@ td.firma { height: 34px; }
     <tr><td>Docente</td><td>Dr. Mario Alberto Moreno Rocha</td></tr>
     <tr><td>Cliente</td><td>Patricia Ríos, Dirección de Operación (personaje simulado con IA)</td></tr>
     <tr><td>Líder de equipo</td><td>Carlos Manuel Acevedo Flores</td></tr>
-    <tr><td>Integrantes</td><td>Carlos Manuel Acevedo Flores (líder), Samantha Noyola Contreras (administradora del proyecto), David Jonathan Vázquez (programador)</td></tr>
+    <tr><td>Integrantes</td><td>Carlos Manuel Acevedo Flores (líder), Samantha Noyola Contreras (administradora del proyecto), Jonatan David Vázquez (programador)</td></tr>
     <tr><td>Periodo que cubre</td><td>Del 2 de noviembre al 30 de noviembre de 2026</td></tr>
     <tr><td>Fecha de entrega</td><td>30 de noviembre de 2026</td></tr>
     <tr><td>Versión</td><td>1.0, entregable del incremento 1 con el SRS actualizado</td></tr>
@@ -246,6 +249,10 @@ td.firma { height: 34px; }
   </ol>
   <h2>5.2 Qué cambió en el SRS</h2>
   <p>El SRS actualizado va completo en el Anexo A. Lo que cambió respecto de la línea base está en la sección 6. En resumen: <b>PEN-007 y PEN-008 dejaron de ser supuestos del equipo y quedaron como decisiones acordadas con Dirección de Operación</b>, la regla RN-A4 incorporó la comprobación previa al reintento con sus tres caminos, y la bitácora pasó a distinguir la hora de ejecución de la hora de confirmación.</p>
+  <h2>5.3 Cierre de la revisión</h2>
+  <p>El 30 de noviembre de 2026, Dirección de Operación dio por cerrada la revisión de CD-03, incluida la interfaz del supervisor, y autorizó al equipo a darla por concluida en la minuta y en el SRS.</p>
+  <blockquote class="cita">«Doy por cerrada la revisión de CD-03, incluida la interfaz del supervisor, para el piloto simulado de Agua en Red. El informe distingue correctamente la evidencia de cada versión. 5ee689f corresponde al servicio que acepté en mi resolución de las 21:24. 6e0fa1e incorpora los controles del supervisor y documenta 11 de 11 comprobaciones en navegador, por separado de las 35 pruebas del servicio que reportan como aprobadas en cada versión. La verificación en pantalla cubre lo que pedí [...]. La documentación de cierre en c5b4511 deja trazable mi decisión. Pueden dar por concluida esta revisión en la minuta y el SRS, con CD-03 aceptado y PEN-007 y PEN-008 como decisiones acordadas.»<br><span class="quien">Patricia Ríos, Dirección de Operación · Agua en Red, 30 de noviembre de 2026</span></blockquote>
+  <p>Con esa resolución, CD-03 queda <b>aceptado y cerrado</b>, y PEN-007 y PEN-008 quedan asentados como decisiones acordadas con el cliente. No queda ningún punto abierto de esta revisión.</p>
   <figure class="fig"><img src="img/patricia-acepta-cd03.png" alt="Aceptación del cliente"><figcaption><b>Aceptación del cliente, 29 de noviembre de 2026.</b> Resolución por escrito sobre el commit <code>5ee689f</code>.</figcaption></figure>
   <figure class="fig"><img src="img/patricia-cierre-trazabilidad.png" alt="Cierre y trazabilidad"><figcaption><b>Cierre del punto e indicaciones de trazabilidad.</b> El cliente pide separar las dos versiones y verificar los controles en pantalla por separado.</figcaption></figure>
 </section>
@@ -291,7 +298,7 @@ td.firma { height: 34px; }
     <tr><td>Versión de la trazabilidad final</td><td><code>c5b4511</code></td></tr>
     <tr><td>Resultado de pruebas</td><td>35 de 35 sobre el servicio; 11 de 11 en pantalla</td></tr>
     <tr><td>Decisiones acordadas</td><td>PEN-007 y PEN-008</td></tr>
-    <tr><td>Estado del caso</td><td><b>Aceptado por el cliente, por escrito, el 29 de noviembre de 2026</b></td></tr>
+    <tr><td>Estado del caso</td><td><b>Aceptado el 29 de noviembre de 2026 y con la revisión cerrada por el cliente el 30 de noviembre de 2026</b></td></tr>
     <tr><td>Pendiente declarado</td><td>RF-009 y su caso CP-16, sujetos a cerrar PEN-006</td></tr>
   </table>
   <p>El equipo declara que lo contenido en este documento corresponde a lo efectivamente construido y ejecutado, y que las cifras reportadas se obtienen de las herramientas incluidas en el repositorio.</p>
@@ -311,7 +318,7 @@ td.firma { height: 34px; }
   <table>
     <tr><th style="width:30%">Campo</th><th>Valor</th></tr>
     <tr><td>Proyecto</td><td>Agua en Red. Supervisión de depósitos y bombas de instalaciones de abastecimiento de agua, con alarmas con responsable y cierre verificado, y órdenes programadas con resultado explicado.</td></tr>
-    <tr><td>Equipo e integrantes</td><td>502_A_2 · Líder: Carlos Manuel Acevedo Flores · Integrantes: Samantha Noyola Contreras (administradora del proyecto), David Jonathan Vázquez (programador)</td></tr>
+    <tr><td>Equipo e integrantes</td><td>502_A_2 · Líder: Carlos Manuel Acevedo Flores · Integrantes: Samantha Noyola Contreras (administradora del proyecto), Jonatan David Vázquez (programador)</td></tr>
     <tr><td>Cliente o representante</td><td>Patricia Ríos, directora de operación. <b>Personaje simulado con IA.</b></td></tr>
     <tr><td>Docente</td><td>Dr. Mario Alberto Moreno Rocha</td></tr>
     <tr><td>Versión del SRS y fecha</td><td>0.1 · 2026-11-03</td></tr>
@@ -777,7 +784,7 @@ td.firma { height: 34px; }
     <tr><td><span class="id">ERR-010</span></td><td>Aprobación de una solicitud propia.</td><td>"No puede aprobar su propia solicitud". Sin cambio de estado.</td></tr>
     <tr><td><span class="id">ERR-011</span></td><td>Fallo interno antes de confirmar.</td><td>"No se pudo completar la operación; reintente". Rollback completo y registro técnico con referencia.</td></tr>
   </table>
-  <p><b>Operación con efectos externos:</b> el envío de INT-002 puede terminar localmente bien y no llegar al simulador. Regla de consistencia: la orden queda ENVIADA con <code>orden_id</code> y sin confirmación; la conciliación es la consulta de estado y no un reenvío. Responsable de conciliación: <span class="sup">SUPUESTO</span> David Jonathan Vázquez (programador), por validar en equipo. Pruebas de interrupción: CP-013.</p>
+  <p><b>Operación con efectos externos:</b> el envío de INT-002 puede terminar localmente bien y no llegar al simulador. Regla de consistencia: la orden queda ENVIADA con <code>orden_id</code> y sin confirmación; la conciliación es la consulta de estado y no un reenvío. Responsable de conciliación: <span class="sup">SUPUESTO</span> Jonatan David Vázquez (programador), por validar en equipo. Pruebas de interrupción: CP-013.</p>
 
   <h3 id="s2-9-2">2.9.2 Las cinco fallas, en el orden pedido por el cliente</h3>
   <p class="leyenda">Orden de FUE-002, P16. La falla 1 tiene dos casos. Para cada caso: qué ve el operador, qué permite el sistema y qué evidencia queda. Cada falla tiene un escenario que el simulador puede provocar (RF-026).</p>
